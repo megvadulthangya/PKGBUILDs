@@ -1,5 +1,5 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
-# Maintainer: Philip Müller <philm@manjaro.org>
+# Contributor: Philip Müller <philm@manjaro.org>
 # Contributor: Helmut Stult
 
 pkgbase=libpamac
@@ -8,23 +8,19 @@ pkgname=(
   'libpamac-snap-plugin'
   'libpamac-flatpak-plugin'
 #  'libpamac-aur-plugin'
-#  'libpamac-appstream-plugin'
 )
-pkgver=11.7.4+42+g3b3fe0d
+pkgver=12.0.0
 pkgrel=1
-_sover=11.7
 pkgdesc="Library for Pamac package manager based on libalpm"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/libpamac"
 license=('GPL-3.0-or-later')
 depends=(
   'appstream'
-  # 'dbus-glib'  ## deprecated, is this still needed?
   'git'
   'glib2'
   'glibc'
   'json-glib'
-  'libalpm.so=16'
   'libsoup3'
   'pacman'
   'pacman-mirrors'
@@ -39,30 +35,14 @@ makedepends=(
   'vala'
 )
 options=('debug')
-_commit=3b3fe0d148ddf6503b17b208a1151e1383a6c2e4
-source=("git+https://github.com/manjaro/libpamac.git#commit=${_commit}")
-sha256sums=('5dc74118146fd1041a63288fd002cf5bdd9276dd6a25bfb6a4144d6e74ad375a')
+source=("git+https://github.com/manjaro/libpamac.git#tag=$pkgver")
+sha256sums=('051e1101ef03b3ff161d6f934f49dfdc46e6661f6dfeabcc01879e189ee9979d')
 
 _backports=(
 )
 
 _reverts=(
 )
-
-_create_links() {
-  # create soname links
-  find "$pkgdir" -type f -name '*.so*' ! -path '*xorg/*' -print0 | while read -d $'\0' _lib; do
-      _soname=$(dirname "${_lib}")/$(readelf -d "${_lib}" | grep -Po 'SONAME.*: \[\K[^]]*' || true)
-      _base=$(echo ${_soname} | sed -r 's/(.*)\.so.*/\1.so/')
-      [[ -e "${_soname}" ]] || ln -sv $(basename "${_lib}") "${_soname}"
-      [[ -e "${_base}" ]] || ln -sv $(basename "${_soname}") "${_base}"
-  done
-}
-
-pkgver() {
-  cd "$pkgbase"
-  git describe --tags --abbrev=7 | sed 's/-/+/g'
-}
 
 prepare() {
   cd "$pkgbase"
@@ -92,7 +72,18 @@ build() {
   meson compile -C build
 }
 
+_pick() {
+  local p="$1" f d; shift
+  for f; do
+    d="$srcdir/$p/${f#$pkgdir/}"
+    mkdir -p "$(dirname "$d")"
+    mv "$f" "$d"
+    rmdir -p --ignore-fail-on-non-empty "$(dirname "$f")"
+  done
+}
+
 package_libpamac() {
+  depends+=('libalpm.so=16')
   provides=(
     "libpamac.so.${pkgver//.*/}"
     'pamac-common'
@@ -105,27 +96,16 @@ package_libpamac() {
     'libpamac-aur-plugin'
     'libpamac-appstream-plugin'
   )
-  replaces=(
-    'pamac-common'
-  )
+  replaces=('pamac-common')
   backup=('etc/pamac.conf')
   install="$pkgname.install"
 
   meson install -C build --no-rebuild --destdir "$pkgdir"
 
-  cd "$pkgbase"
-
-  # remove libpamac-snap
-  rm -v "$pkgdir/usr/lib/$pkgbase-snap".{so,so.*}
-
-  # remove libpamac-flatpak
-  rm -v "$pkgdir/usr/lib/$pkgbase-flatpak".{so,so.*}
-
-  # remove libpamac-appstream
-  #rm -v "$pkgdir/usr/lib/$pkgbase-appstream".{so,so.*}
-
-  # remove libpamac-aur
-  #rm -v "$pkgdir/usr/lib/$pkgbase-aur".{so,so.*}
+  cd "$pkgdir"
+  _pick snap "usr/lib/$pkgbase-snap".{so,so.*}
+  _pick flatpak "usr/lib/$pkgbase-flatpak".{so,so.*}
+  # _pick aur "usr/lib/$pkgbase-aur".{so,so.*}
 }
 
 package_libpamac-snap-plugin() {
@@ -141,9 +121,7 @@ package_libpamac-snap-plugin() {
   )
   replaces=('pamac-snap-plugin')
 
-  install -Dvm755 "build/src/$pkgbase-snap.so.${_sover}" -t "$pkgdir/usr/lib/"
-
-  _create_links
+  mv snap/* "$pkgdir"
 }
 
 package_libpamac-flatpak-plugin() {
@@ -157,29 +135,10 @@ package_libpamac-flatpak-plugin() {
     "libpamac-flatpak.so.${pkgver//.*/}"
     'pamac-flatpak-plugin'
   )
-  replaces=(
-    'pamac-flatpak-plugin'
-  )
+  replaces=('pamac-flatpak-plugin')
   install="$pkgname.install"
 
-  install -Dvm755 "build/src/$pkgbase-flatpak.so.${_sover}" -t "$pkgdir/usr/lib/"
-
-  _create_links
-}
-
-package_libpamac-appstream-plugin() {
-  pkgdesc="Appstream plugin for Pamac"
-  depends=(
-    'appstream'
-    'libpamac'
-  )
-  provides=(
-    "libpamac-appstream.so.${pkgver//.*/}"
-  )
-
-  install -Dvm755 "build/src/$pkgbase-appstream.so.${_sover}" -t "$pkgdir/usr/lib/"
-
-  _create_links
+  mv flatpak/* "$pkgdir"
 }
 
 package_libpamac-aur-plugin() {
@@ -188,11 +147,7 @@ package_libpamac-aur-plugin() {
     'git'
     'libpamac'
   )
-  provides=(
-    "libpamac-aur.so.${pkgver//.*/}"
-  )
+  provides=("libpamac-aur.so.${pkgver//.*/}")
 
-  install -Dvm755 "build/src/$pkgbase-aur.so.${_sover}" -t "$pkgdir/usr/lib/"
-
-  _create_links
+  mv aur/* "$pkgdir"
 }

@@ -1,0 +1,13 @@
+diff -Npur a/data/config/pamac.conf b/data/config/pamac.conf
+--- a/data/config/pamac.conf	2026-11-28 07:31:22.434736592 -0700
++++ b/data/config/pamac.conf	2026-11-28 11:05:24.133472248 -0700
+@@ -29,7 +29,7 @@ RefreshPeriod = 6
+ #CheckAURVCSUpdates
+ 
+ ## Repositories of the distribution, the others are shown as added repositories:
+-#OfficialRepos = core extra multilib core-testing extra-testing multilib-testing
++#OfficialRepos = core extra multilib
+ 
+ ## AUR build directory:
+ BuildDirectory = /var/tmp
+Binary files a/.git/index and b/.git/index differ

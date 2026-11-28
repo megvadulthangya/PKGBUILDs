@@ -10,7 +10,7 @@ pkgname=(
 #  'libpamac-aur-plugin'
 )
 pkgver=12.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Library for Pamac package manager based on libalpm"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/libpamac"
@@ -35,8 +35,10 @@ makedepends=(
   'vala'
 )
 options=('debug')
-source=("git+https://github.com/manjaro/libpamac.git#tag=$pkgver")
-sha256sums=('051e1101ef03b3ff161d6f934f49dfdc46e6661f6dfeabcc01879e189ee9979d')
+source=("git+https://github.com/manjaro/libpamac.git#tag=$pkgver"
+        'pamac.conf.patch')
+sha256sums=('051e1101ef03b3ff161d6f934f49dfdc46e6661f6dfeabcc01879e189ee9979d'
+            'f7ea8afdcfa42787511033f22c6892565d68df1106cb779b19927c4283f5b154')
 
 _backports=(
 )
@@ -61,6 +63,9 @@ prepare() {
 
   # /etc/dbus-1/system.d/org.manjaro.pamac.daemon.conf should be in /usr/share/dbus-1/system.d/
   sed -i "s/sysconfdir'), 'dbus-1/datadir'), 'dbus-1/g" data/dbus/meson.build
+
+  # Remove Arch Testing repos
+  patch -Np1 -i ../pamac.conf.patch
 }
 
 build() {

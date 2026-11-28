@@ -10,7 +10,7 @@ pkgname=(
 #  'libpamac-aur-plugin'
 )
 pkgver=12.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Library for Pamac package manager based on libalpm"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/libpamac"
@@ -83,13 +83,13 @@ _pick() {
 }
 
 package_libpamac() {
-  depends+=('libalpm.so=16')
+  depends+=('libalpm.so')
   provides=(
-    "libpamac.so.${pkgver//.*/}"
+    'libpamac.so'
     'pamac-common'
-    "libpamac-appstream.so.${pkgver//.*/}"
+    'libpamac-appstream.so'
     'libpamac-appstream-plugin'
-    "libpamac-aur.so.${pkgver//.*/}"
+    'libpamac-aur.so'
     'libpamac-aur-plugin'
   )
   conflicts=(
@@ -116,7 +116,7 @@ package_libpamac-snap-plugin() {
     'snapd-glib'
   )
   provides=(
-    "libpamac-snap.so.${pkgver//.*/}"
+    'libpamac-snap.so'
     'pamac-snap-plugin'
   )
   replaces=('pamac-snap-plugin')
@@ -132,7 +132,7 @@ package_libpamac-flatpak-plugin() {
     'libpamac'
   )
   provides=(
-    "libpamac-flatpak.so.${pkgver//.*/}"
+    'libpamac-flatpak.so'
     'pamac-flatpak-plugin'
   )
   replaces=('pamac-flatpak-plugin')
@@ -147,7 +147,7 @@ package_libpamac-aur-plugin() {
     'git'
     'libpamac'
   )
-  provides=("libpamac-aur.so.${pkgver//.*/}")
+  provides=('libpamac-aur.so')
 
   mv aur/* "$pkgdir"
 }

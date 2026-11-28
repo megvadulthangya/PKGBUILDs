@@ -4,7 +4,7 @@
 
 pkgname=manjaro-cinnamon-settings
 pkgver=20261128
-pkgrel=1
+pkgrel=2
 arch=('any')
 url="https://code.manjaro.org/profiles/desktop-settings"
 license=('GPL')
@@ -30,9 +30,9 @@ optdepends=(
 )
 provides=('manjaro-desktop-settings')
 conflicts=('manjaro-desktop-settings')
-_commit=189920419540d7c2fe9b717fb698eaa39e921f55
+_commit=18571f35903bca9f8c17d3b061a0c6f6e2675956
 source=("git+$url.git#commit=${_commit}")
-sha256sums=('56a7a9f6bfa5687140b1da23a892fdf2781a672c65314cad73535e8a9b70c2b6')
+sha256sums=('f5fac272df2cfebfb3729d559eeab7fe02a8eb66905c51fed76a53e611e1ddb7')
 
 pkgver() {
   cd desktop-settings

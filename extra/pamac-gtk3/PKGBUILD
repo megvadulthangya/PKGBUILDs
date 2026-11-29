@@ -3,7 +3,7 @@
 # Contributor: Helmut Stult
 
 pkgname=pamac-gtk3
-pkgver=10.6.0+6+g2c572e0
+pkgver=10.8.0
 pkgrel=1
 pkgdesc="A Package Manager based on libalpm with AUR and Appstream support (GTK3)"
 arch=('x86_64' 'aarch64')
@@ -17,41 +17,35 @@ depends=(
   'gtk3'
   'libhandy'
   'libnotify'
-  'libpamac>=11.7.0'
-  'pamac-cli>=11.7.0'
+  'libpamac'
+  'pamac-cli'
 )
 makedepends=(
   'git'
   'meson'
   'vala'
 )
-options=('debug')
+checkdepends=('desktop-file-utils')
 optdepends=(
+  # 'libpamac-aur-plugin: for AUR support'
   'libpamac-flatpak-plugin: for Flatpak support'
   'libpamac-snap-plugin: for Snap support'
-#  'libpamac-aur-plugin: for AUR support'
-#  'libpamac-appstream-plugin: for Appstream support'
 )
 provides=(
+  'libpamac-gtk.so'
   'pamac'
   'pamac-gtk'
 )
 conflicts=('pamac-gtk')
 options=('debug')
-_commit=2c572e0d541d787a93d3406251bde376b8f0afdc  # branch/gtk3
-source=("git+https://github.com/manjaro/pamac.git#commit=${_commit}")
-sha256sums=('69da8366d70c8ccce82d33724096e053e19c78b8b622707ac8f78e0b9d700668')
+source=("git+https://github.com/manjaro/pamac.git#tag=v$pkgver")
+sha256sums=('952e9fbda0b64547512d19aceccbb763e4b00246beea2299d2b9dfee4eb6baa7')
 
 _backports=(
 )
 
 _reverts=(
 )
-
-pkgver() {
-  cd pamac
-  git describe --tags --abbrev=7 | sed 's/^v//;s/-/+/g'
-}
 
 prepare() {
   cd pamac
@@ -91,6 +85,8 @@ check() {
 }
 
 package() {
+  depends+=('libpamac.so')
+
   meson install -C build --no-rebuild --destdir "$pkgdir"
 
   # remove GNOME Shell extension

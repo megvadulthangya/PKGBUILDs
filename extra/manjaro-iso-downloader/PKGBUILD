@@ -2,12 +2,13 @@
 
 pkgname=manjaro-iso-downloader
 pkgver=0.3.6
-pkgrel=3
+pkgrel=4
 pkgdesc="Download and verify Manjaro ISOs"
 arch=('any')
 url="https://code.manjaro.org/applications/manjaro-iso-downloader"
 license=('GPL-3.0-or-later')
 depends=(
+  '7zip'
   'aria2'
   'curl'
   'manjaro-icons'
@@ -20,6 +21,13 @@ conflicts=('manjaro-downloader-images')
 replaces=('manjaro-downloader-images')
 source=("git+https://code.manjaro.org/applications/manjaro-iso-downloader.git#tag=$pkgver")
 sha256sums=('f738dce480b4d14ca8f98d7848891be46fe04d6d0211ca622bafb0bbe3e6ce27')
+
+prepare() {
+  cd "$pkgname"
+
+  # Remove i3
+  git cherry-pick -n 41fc4dc6a3bae3e99a0c917c64ce997d38bd1e15
+}
 
 package() {
 	cd "$pkgname"

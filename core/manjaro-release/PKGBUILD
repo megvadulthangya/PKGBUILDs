@@ -2,7 +2,7 @@
 # Contributor: Guinux <nuxgui@gmail.com>
 
 pkgname=manjaro-release
-pkgver=27.0
+pkgver=27.1
 pkgrel=1
 pkgdesc="Manjaro release definition"
 arch=('any')
@@ -10,7 +10,7 @@ url="https://manjaro.org/"
 license=('GPL-2.0-or-later')
 depends=('lsb-release')
 source=('lsb-release')
-sha256sums=('7467ba9db022cda3ee6726ee08dc3bcbf5970dfca1a3f3618f44414601c5f84f')
+sha256sums=('e6ceb47cd04621df643ae10f9386bc6929b1f6dcf0ff54cd72e8f3f759c11f6e')
 
 package() {
   install -Dm644 ${srcdir}/lsb-release -t "${pkgdir}/etc/"

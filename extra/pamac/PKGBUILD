@@ -1,5 +1,5 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
-# Maintainer: Philip Müller <philm@manjaro.org>
+# Contributor: Philip Müller <philm@manjaro.org>
 # Contributor: Guillaume Benoit <guillaume@manjaro.org>
 # Contributor: Helmut Stult
 
@@ -8,7 +8,7 @@ pkgname=(
   'pamac-gtk'
   'pamac-gnome-integration'
 )
-pkgver=11.7.5+23+ge8b91d5
+pkgver=12.0.0
 pkgrel=1
 pkgdesc="A Package Manager based on libalpm with AUR and Appstream support (GTK4)"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ depends=(
 #  'jemalloc' ## causes glib error & coredump
   'libadwaita'
   'libnotify'
-  'libpamac>=11.7.4'
-  'pamac-cli>=11.7.4'
+  'libpamac'
+  'pamac-cli'
 )
 makedepends=(
   'asciidoc'
@@ -34,21 +34,16 @@ makedepends=(
   'meson'
   'vala'
 )
+checkdepends=('desktop-file-utils')
 options=('debug')
-_commit=e8b91d5d770bbb787b49d2c61e4a804f8b127946
-source=("git+https://github.com/manjaro/pamac.git#commit=${_commit}")
-sha256sums=('5bd1c9cb109a97229567512942cc17167e51922bc7a7de1242484eea5dc51827')
+source=("git+https://github.com/manjaro/pamac.git#tag=$pkgver")
+sha256sums=('01ca2514ea9ba93aab4a474b4059f8b5aed899742e2b05ffbaeb867ed1eb9601')
 
 _backports=(
 )
 
 _reverts=(
 )
-
-pkgver() {
-  cd "$pkgbase"
-  git describe --tags --abbrev=7 | sed 's/^v//;s/-/+/g'
-}
 
 prepare() {
   cd "$pkgbase"
@@ -88,31 +83,39 @@ check() {
   desktop-file-validate data/applications/*.desktop || :
 }
 
+_pick() {
+  local p="$1" f d; shift
+  for f; do
+    d="$srcdir/$p/${f#$pkgdir/}"
+    mkdir -p "$(dirname "$d")"
+    mv "$f" "$d"
+    rmdir -p --ignore-fail-on-non-empty "$(dirname "$f")"
+  done
+}
+
 package_pamac-gtk() {
+  depends+=('libpamac.so')
   optdepends=(
     'pamac-gnome-integration: Software Updates integration on GNOME'
     'pamac-tray-icon-plasma: Tray icon on Plasma'
+    # 'libpamac-aur-plugin: AUR support'
     'libpamac-flatpak-plugin: Flatpak support'
     'libpamac-snap-plugin: Snap support'
-#  'libpamac-aur-plugin: AUR support'
-#  'libpamac-appstream-plugin: Appstream support'
-    'xapp: Required for tray icon in Cinnamon Wayland sessions'
+    'xapp: Tray icon in Cinnamon Wayland sessions'
   )
   provides=(
-    'pamac'
     'libpamac-gtk.so'
+    'pamac'
   )
-  conflicts=(
-    'pamac-gtk3'
-  )
+  conflicts=('pamac-gtk3')
   install="$pkgname.install"
 
   meson install -C build --no-rebuild --destdir "$pkgdir"
 
-  # remove pamac-gnome-integration
-  rm -v "$pkgdir/usr/bin/gnome-software"
-  rm -v "$pkgdir/usr/share/applications/org.gnome.Software.desktop"
-  rm -v "$pkgdir/usr/share/dbus-1/services/org.gnome.Software.service"
+  cd "$pkgdir"
+  _pick gnome usr/bin/gnome-software
+  _pick gnome usr/share/applications/org.gnome.Software.desktop
+  _pick gnome usr/share/dbus-1/services/org.gnome.Software.service
 }
 
 package_pamac-gnome-integration() {
@@ -120,9 +123,5 @@ package_pamac-gnome-integration() {
   depends=('pamac-gtk')
   conflicts=('gnome-software')
 
-  install -Dvm644 "build/data/dbus/org.gnome.Software.service" \
-    "$pkgdir/usr/share/dbus-1/services/org.gnome.Software.service"
-  install -Dvm755 "build/src/gnome-software" "$pkgdir/usr/bin/gnome-software"
-  install -Dvm644 "$pkgbase/data/applications/org.gnome.Software.desktop" \
-    "$pkgdir/usr/share/applications/org.gnome.Software.desktop"
+  mv gnome/* "$pkgdir"
 }

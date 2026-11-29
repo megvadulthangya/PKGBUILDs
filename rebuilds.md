@@ -67,6 +67,14 @@ libjxl
 - pix
 
 
+libpamac
+
+- pamac-cli
+- pamac-gtk
+- pamac-gtk3
+- pamac-tray-icon-plasma
+
+
 libpeas
 
 - xviewer

@@ -8,16 +8,12 @@ pkgname=(
   'backintime-qt'
 )
 pkgbase=backintime
-pkgver=1.6.2
+pkgver=1.7.0
 pkgrel=1
 pkgdesc="Simple backup system inspired from the Flyback Project and TimeVault."
 arch=('any')
 url="https://github.com/bit-team/backintime"
-license=(
-  'CC0-1.0'
-  'GPL-2.0-or-later'
-  'GPL-3.0-or-later'
-)
+license=('GPL-2.0-or-later')
 depends=(
   'cron'
   'fuse2'
@@ -45,11 +41,11 @@ makedepends=(
 #  'python-sphinx_rtd_theme'  ## build HTML docs
 )
 checkdepends=(
-  # 'python-pyfakefs'
-  # 'python-pytest'
+  'python-pyfakefs'
+  'python-pytest'
 )
 source=("git+https://github.com/bit-team/backintime.git#tag=v$pkgver")
-sha256sums=('722a2d46bd8ea95238f3310d8a4d714e08dc206a2cd73927e1d7ec304e18f790')
+sha256sums=('b267d28a2a907bfdae51ad047742f47eb262fb91a6a771690566866aaf9a79c1')
 
 prepare() {
   cd "$pkgbase"
@@ -88,19 +84,18 @@ build() {
 
 check() {
   cd "$pkgbase"
-#   rm common/test/test_tools.py
-#   rm common/test/test_sshtools.py
-#   rm common/test/test_lint.py qt/test/test_lint.py
-#
-#   pushd common
-#   python -m venv --clear --without-pip --system-site-packages test-env
-#   test-env/bin/python -I -m pytest
-#   popd
-#
-#   pushd qt
-#   python -m venv --clear --without-pip --system-site-packages test-env
-#   test-env/bin/python -I -m pytest
-#   popd
+  rm common/test/test_tools.py
+  rm common/test/test_sshtools.py
+
+  pushd common
+  python -m venv --clear --without-pip --system-site-packages test-env
+  test-env/bin/python -I -m pytest
+  popd
+
+  pushd qt
+  python -m venv --clear --without-pip --system-site-packages test-env
+  test-env/bin/python -I -m pytest
+  popd
 
   desktop-file-validate "common/$pkgbase.desktop"
   desktop-file-validate qt/*.desktop
@@ -108,7 +103,7 @@ check() {
 
 package_backintime() {
   depends=(
-    'cron'
+    'cronie'
     'fuse2'
     'openssh'
     'python-dbus'
@@ -116,11 +111,15 @@ package_backintime() {
     'python-packaging'
     'rsync'
     'sshfs'
+    'xorg-xdpyinfo'
   )
   optdepends=(
     'backintime-qt: Qt frontend'
     'encfs: used for encryption in local profiles (deprecated)'
+    'gnome-keyring: option for SSH key storage'
     'gocryptfs: used for encryption in local profiles'
+    'kwallet: option for SSH key storage'
+    'python-secretstorage: option for SSH key storage'
   )
   conflicts=("$pkgbase-cli")
   replaces=("$pkgbase-cli")
@@ -141,14 +140,11 @@ package_backintime-qt() {
     'polkit'
     'python-dbus'
     'python-pyqt6'
-    'xorg-xdpyinfo'
+    'qt6-svg'
   )
   optdepends=(
-    'gnome-keyring: option for SSH key storage'
     'kompare: option for comparing files'
-    'kwallet: option for SSH key storage'
     'meld: option for comparing files'
-    'python-secretstorage: option for SSH key storage'
   )
 
   cd "$pkgbase"

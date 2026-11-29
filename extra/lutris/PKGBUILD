@@ -6,7 +6,7 @@
 
 pkgname=lutris
 pkgver=0.5.23
-pkgrel=1
+pkgrel=2
 pkgdesc="Open Gaming Platform"
 arch=('any')
 url="https://lutris.net"
@@ -84,6 +84,15 @@ optdepends=(
 )
 source=("git+https://github.com/lutris/lutris.git#tag=v$pkgver")
 sha256sums=('871e4cbbf5bee32df7e24dae0b2ed1347a2b020530e41f199ddcfffa7dc2785a')
+
+prepare() {
+  cd "$pkgname"
+
+  # Fix startup crash
+  # https://github.com/lutris/lutris/issues/7029
+  # https://github.com/lutris/lutris/pull/7031
+  git cherry-pick -n -m 1 ba28f51c1381f107a60a2275bc49dab7adad0c4d
+}
 
 build() {
   arch-meson "$pkgname" build

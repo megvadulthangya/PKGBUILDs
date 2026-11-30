@@ -11,15 +11,15 @@ pkgname=(
 )
 pkgbase=manjaro-live
 pkgver=20261130
-pkgrel=1
+pkgrel=2
 pkgdesc="Manjaro Linux live session"
 arch=('any')
 url="https://code.manjaro.org/tools/manjaro-tools-livecd"
 license=('GPL-3.0-or-later')
 makedepends=('git')
-_commit=4f80c1b79099ffe4e5e5f69da3a019be78e5c2b5
+_commit=210d7f48d1e6d20c80c14972ecdd3a8c45d6fe32
 source=("git+https://code.manjaro.org/tools/manjaro-tools-livecd.git#commit=${_commit}")
-sha256sums=('6f9ff927ee7c62b7feaf41810c61ee5b0cc25b5b0cbdc21861a523017404c391')
+sha256sums=('a9b41b107cff7c9c1239121fdb4ca5e28949697f024a00a04823353af0ea4ece')
 
 pkgver() {
   cd manjaro-tools-livecd

@@ -10,16 +10,16 @@ pkgname=(
   'manjaro-live-portable-efi'
 )
 pkgbase=manjaro-live
-pkgver=20260802
-pkgrel=2
+pkgver=20261130
+pkgrel=1
 pkgdesc="Manjaro Linux live session"
 arch=('any')
 url="https://code.manjaro.org/tools/manjaro-tools-livecd"
 license=('GPL-3.0-or-later')
 makedepends=('git')
-_commit=d57b80a50fa8ecb901754074a226166769f30e54
+_commit=4f80c1b79099ffe4e5e5f69da3a019be78e5c2b5
 source=("git+https://code.manjaro.org/tools/manjaro-tools-livecd.git#commit=${_commit}")
-sha256sums=('cc6edcf3d6275e9647b0bd93d49cfa496dbd8c8b626bcbb09651b39fb89592d5')
+sha256sums=('6f9ff927ee7c62b7feaf41810c61ee5b0cc25b5b0cbdc21861a523017404c391')
 
 pkgver() {
   cd manjaro-tools-livecd
@@ -41,7 +41,10 @@ package_manjaro-live-base() {
 
 package_manjaro-live-openrc() {
   pkgdesc="Manjaro Linux live openrc init scripts"
-  depends=('openrc' 'manjaro-live-base')
+  depends=(
+    'manjaro-live-base'
+    'openrc'
+  )
 
   cd manjaro-tools-livecd
   make PREFIX='/usr' DESTDIR="${pkgdir}" install_rc
@@ -49,7 +52,10 @@ package_manjaro-live-openrc() {
 
 package_manjaro-live-systemd() {
   pkgdesc="Manjaro Linux live systemd units"
-  depends=('systemd' 'manjaro-live-base')
+  depends=(
+    'manjaro-live-base'
+    'systemd'
+  )
 
   cd manjaro-tools-livecd
   make PREFIX='/usr' DESTDIR="${pkgdir}" install_sd

@@ -9,7 +9,7 @@ pkgname=(
   'pamac-gnome-integration'
 )
 pkgver=12.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A Package Manager based on libalpm with AUR and Appstream support (GTK4)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"
@@ -40,6 +40,8 @@ source=("git+https://github.com/manjaro/pamac.git#tag=$pkgver")
 sha256sums=('01ca2514ea9ba93aab4a474b4059f8b5aed899742e2b05ffbaeb867ed1eb9601')
 
 _backports=(
+  00c21efda7806bdc229bd2ff7e7f8f9be57439a5
+  f527a9e9b5ce871e61d5e6b00a1d5e7ffde5dc36
 )
 
 _reverts=(

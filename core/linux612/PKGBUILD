@@ -1,4 +1,3 @@
-
 # Maintainer: Philip Müller <philm[at]manjaro[dot]org>
 # Contributor: Bernhard Landauer <bernhard@manjaro.org>
 # Contributor: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
@@ -9,7 +8,7 @@ _kernelname=-MANJARO
 _commit=
 _rc=
 pkgbase=linux${_basever}
-pkgver=6.12.119
+pkgver=6.12.120
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"

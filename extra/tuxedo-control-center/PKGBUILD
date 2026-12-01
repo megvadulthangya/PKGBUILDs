@@ -2,8 +2,8 @@
 
 pkgname=tuxedo-control-center
 _app_id=com.tuxedocomputers.tcc
-pkgver=3.1.3
-pkgrel=2
+pkgver=3.1.4
+pkgrel=1
 _nodeversion=24
 pkgdesc="A tool to help you control performance, energy, fan and comfort settings on TUXEDO laptops."
 arch=('x86_64')
@@ -32,7 +32,7 @@ options=('!strip')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz"
         "${_app_id}.desktop")
-sha256sums=('5197ac584f1f99e12752977a46e885ad705819e07a9ccfc221b74bf4639af7d7'
+sha256sums=('d5ebf7850f301159bf92deb18de69401110f7a6244a049d466dd62190e33588a'
             'faf33f0f2f8cb9e62e6ef8afe292ba615964d1941d07d9a08cd770507f40162a')
 
 _ensure_local_nvm() {

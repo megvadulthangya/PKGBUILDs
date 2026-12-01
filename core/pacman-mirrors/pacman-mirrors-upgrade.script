@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Skip pacman-mirrors configuration in chroot
-if systemd-detect-virt --quiet --chroot; then
+# Skip pacman-mirrors configuration in chroot unless forced
+if systemd-detect-virt --quiet --chroot && [[ -z "${FORCE_CHROOT}" ]]; then
     echo "Skipping pacman-mirrors configuration in chroot"
     exit 0
 else

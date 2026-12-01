@@ -5,7 +5,7 @@
 # https://ocean.surfshark.com/debian/dists/stretch/main/binary-arm64/Packages
 
 pkgname=surfshark-client
-pkgver=3.14.0
+pkgver=3.15.2
 pkgrel=1
 pkgdesc="Surfshark VPN client"
 arch=('x86_64' 'aarch64')
@@ -31,17 +31,13 @@ depends=(
   'polkit'
   'zip'
 )
-optdepends=(
-  'polkit-gnome: Polkit agent for GNOME'
-  'polkit-kde-agent: Polkit agent for KDE Plasma'
-)
 conflicts=('surfshark-gui-bin')
 replaces=('surfshark-gui-bin')
 install=surfshark.install
 source_x86_64=("https://ocean.surfshark.com/debian/pool/main/s/surfshark_${pkgver}_amd64.deb")
 source_aarch64=("https://ocean.surfshark.com/debian/pool/main/s/surfshark_${pkgver}_arm64.deb")
-sha256sums_x86_64=('61e20cf567da917a038f40dc6e4a3cb0006a32cac3e212a62f8cb7fe349540b6')
-sha256sums_aarch64=('8f94d761277e88953d117f16b9b742a472f852af805bc544a5e28e0d5e6b19fb')
+sha256sums_x86_64=('11ac2cd2efed733dd6323836c14ecae16bafb77cf40792e3cee9b9822669eaf2')
+sha256sums_aarch64=('30fe839c4deab3383c188ca11cf45cf6b5610954f33b8a580ef0a6b78ff0dbd1')
 
 package(){
 

@@ -4,7 +4,7 @@
 
 pkgname=mhwd-db
 pkgver=20261202
-pkgrel=1
+pkgrel=2
 pkgdesc="Manjaro Linux Hardware Detection Database"
 arch=('any')
 url="https://code.manjaro.org/applications/mhwd-db"
@@ -21,9 +21,9 @@ depends=(
 )
 makedepends=('git')
 install="$pkgname.install"
-_commit=f8ea5f2b6e9f064f47adc8833b4b2177040432bc
+_commit=88fff8a1698ceedc2aba2a32ea7bb4b3672a24ff
 source=("git+https://code.manjaro.org/applications/mhwd-db.git#commit=${_commit}")
-sha256sums=('841223a3b6932b87e46fdb5ad98e77fff9c42466c1163635f9d226e16eed73db')
+sha256sums=('0fdaa4369bba435fec29c96500cc969a39d294a61fe22678d45a1288c6684891')
 
 pkgver() {
   cd "$pkgname"

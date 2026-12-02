@@ -3,8 +3,8 @@
 # Contributor: Roland Singer
 
 pkgname=mhwd-db
-pkgver=20260305
-pkgrel=2
+pkgver=20261202
+pkgrel=1
 pkgdesc="Manjaro Linux Hardware Detection Database"
 arch=('any')
 url="https://code.manjaro.org/applications/mhwd-db"
@@ -13,19 +13,17 @@ depends=(
   'libnotify'
   'mhwd-amdgpu'
   'mhwd-ati'
-  'mhwd-nvidia>=455'
+  'mhwd-nvidia'
   'mhwd-nvidia-390xx'
   'mhwd-nvidia-470xx'
   'mhwd-nvidia-580xx'
   'nvidia-driver-assistant'
 )
-makedepends=(
-  'git'
-)
+makedepends=('git')
 install="$pkgname.install"
-_commit=bc2cd37156b368a4f37b0919646cb1d0d2043f49
+_commit=f8ea5f2b6e9f064f47adc8833b4b2177040432bc
 source=("git+https://code.manjaro.org/applications/mhwd-db.git#commit=${_commit}")
-sha256sums=('f82cec36f0bd5a6743531e9b6f780b93868027b45d71779dac1532b207e88a00')
+sha256sums=('841223a3b6932b87e46fdb5ad98e77fff9c42466c1163635f9d226e16eed73db')
 
 pkgver() {
   cd "$pkgname"

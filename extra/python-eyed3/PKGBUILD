@@ -5,38 +5,35 @@
 
 pkgname=python-eyed3
 _name=eyeD3
-pkgver=0.9.9
-pkgrel=2
+pkgver=0.9.10
+pkgrel=1
 epoch=1
 pkgdesc="A Python module and program for processing information about mp3 files"
 arch=('any')
-url="http://eyed3.nicfit.net/"
+url="https://eyed3.readthedocs.io"
 license=('GPL-3.0-or-later')
 depends=(
   'python-deprecation'
   'python-filetype'
-  'python-magic'
 )
 makedepends=(
   'python-build'
-  'python-poetry-core'
   'python-installer'
+  'python-setuptools'
   'python-wheel'
 )
 checkdepends=(
   'python-factory-boy'
-  'python-nose'
   'python-pytest'
 )
 optdepends=(
   'python-pillow: art plugin'
   'python-requests: art plugin'
-  'python-ruamel-yaml: yamltag plugin'
-  'python-pyaml: yamltag plugin'
-  'python-pylast: lastfm plugin'
+  'python-yaml: yaml plugin'
+  'python-pylast: art plugin'
 )
 source=("$_name-$pkgver.tar.gz::https://github.com/nicfit/eyeD3/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('872d57edbde3f81748df4a581951c20f78c77f02384ee104a2ae8a283f3b084e')
+sha256sums=('b38d98208160fce9f22007df04b6f7a6f08e340f959a945b8e601f161986c898')
 
 build() {
   cd "$_name-$pkgver"
@@ -45,12 +42,9 @@ build() {
 
 check() {
   cd "$_name-$pkgver"
-
-  # Ignore tests which require:
-  # - test data (test_classic_plugin.py, test_core.py, id3/test_frames.py,
-  # id3_test_rva.py, test_issues.py)
-#  pytest --ignore=tests/{test_classic_plugin.py,test_core.py,id3/test_frames.py,test_jsonyaml_plugin.py,id3/test_rva.py,test_issues.py}
-  pytest
+  python -m venv --clear --without-pip --system-site-packages test-env
+  test-env/bin/python -m installer dist/*.whl
+  test-env/bin/python -I -m pytest
 }
 
 package() {

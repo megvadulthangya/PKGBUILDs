@@ -1,0 +1,5 @@
+[zfs-utils]
+source = "aur"
+# source = "git"
+# git = "https://github.com/zfsonlinux/zfs.git"
+# prefix = "zfs-"

@@ -7,7 +7,7 @@ pkgname=(
   'mint-artwork-styles'
 )
 pkgbase=mint-artwork
-pkgver=1.9.9
+pkgver=2.0.0
 pkgrel=1
 epoch=1
 pkgdesc="Linux Mint Artwork and Resources"
@@ -16,7 +16,7 @@ url="https://www.linuxmint.com"
 license=('GPL-3.0-or-later')
 source=("http://packages.linuxmint.com/pool/main/m/$pkgbase/${pkgbase}_${pkgver}.tar.xz")
 noextract=("${pkgbase}_${pkgver}.tar.xz")
-sha256sums=('d2b4de6e84665bed9282f2bede2fb70faf0d9b4e7a25e5435c1d89ae338ad57a')
+sha256sums=('38ba749644482a73b8cc5c5eba03c2dfe71c8cc883b52e23daab31ec25903acc')
 
 prepare() {
   mkdir -p "$pkgbase-$pkgver"

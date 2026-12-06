@@ -48,7 +48,6 @@ source=(https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${_basekernel}.tar.xz
         0001-add-sysctl-to-allow-disabling-unprivileged-CLONE_NEWUSER.patch
         0002-drm_i915_dp:-On-DPCD-init-wake-the-DPRx-for-eDP.patch
         # Upstream Patches
-        0000-drm-amdgpu-fix-race-condition-in-amdgpu_vm_wait_idle-during-process-kill.patch
         # Turn off custom brightness-curve when nonsense is found in BIOS
         0001-drm-amd-Sanity-check-custom-brightness-curve-data-po.patch
         # From Valve for Upstream (fixes suspend on deck target in inputplumber)
@@ -84,7 +83,6 @@ sha256sums=('87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953'
             'd049031e13b768f18678383a70401de58403e123f5c37a008f28dbf45b441584'
             '798a5e6f880b742748420a39d06b5c8b3632eb61d4bba43032d1e5ad3ac38049'
             '70fa06c09c5a3648e9b8e04e6576803cc8e04d8d49bdb3e884e34561c2e1f00a'
-            '37f3222fafbe67dec3740933be37867e0c378468f71e9a6d5d6a07c2a2a568fe'
             'cacb08b2f43a9fd09053bffaacc4b7bdf8381772f26e61825fb696ded100af57'
             '103688f3fceff664c919d94faab7a6948880710641110eaa71fe107ee06c37e9'
             '9628a67ac23beaf2de7194d2934386944adc64cb2a4a90e4c38b867b868654b4')

@@ -8,7 +8,7 @@ _kernelname=-MANJARO
 _commit=
 _rc=
 pkgbase=linux${_basever}
-pkgver=6.18.66
+pkgver=6.18.67
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
@@ -138,7 +138,7 @@ else
 fi
 
 sha256sums=('9106a4605da9e31ff17659d958782b815f9591ab308d03b0ee21aad6c7dced4b'
-            'd50f05dd95c169d3cd7808c4beabe1b68205b024962e64d566209ceb7a4bfb91'
+            '1dc56099d73a57411cf6e783e88e9da88bb233170c10bd277a74c2d17c08ebe7'
             '74d93114252251d3b40cdc2ed478d6d53f16c8f5ff15245dcfdb087f877f7e1d'
             'cacb08b2f43a9fd09053bffaacc4b7bdf8381772f26e61825fb696ded100af57'
             '17314afeea1c80984eb8d7ff2c06adedd78655bf795a6a232992ee3082b773b6'

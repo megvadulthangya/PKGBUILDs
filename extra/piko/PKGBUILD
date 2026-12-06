@@ -16,15 +16,14 @@ depends=(
   'zstd'
 )
 makedepends=(
-  'cargo'
   'git'
+  'rust'
 )
 source=("git+https://github.com/guinux/piko.git#tag=v$pkgver")
 sha256sums=('9739073201035519cc3c8cbf8245ecd600e76f67b4aba096a274ea43d7f92865')
 
 prepare() {
   cd "$pkgname"
-  export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target host-tuple
 }
 
@@ -32,7 +31,6 @@ build() {
   cd "$pkgname"
   CFLAGS+=" -ffat-lto-objects"
   export ZSTD_SYS_USE_PKG_CONFIG=1
-  export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release
 }

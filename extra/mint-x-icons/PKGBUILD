@@ -4,7 +4,7 @@
 # Contributor: Sam Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=mint-x-icons
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc="A mint/metal theme based on mintified versions of Clearlooks Revamp, Elementary and Faenza."
 arch=('any')
@@ -15,7 +15,7 @@ options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 #source=("http://packages.linuxmint.com/pool/main/m/$pkgname/${pkgname}_${pkgver}.tar.xz")
 #noextract=("${pkgname}_${pkgver}.tar.xz")
-sha256sums=('77683dc2c93366b37da828c8581d265aee995941d16623adaf9209190a702aa6')
+sha256sums=('c5aeb60f371f6a1bbae8e73831f7feff114eb8387a93c1d0cacd783af49e44cf')
 
 prepare() {
   return 0
@@ -26,5 +26,5 @@ prepare() {
 
 package() {
   cd "$pkgname-$pkgver"
-  cp -r usr "$pkgdir"
+  cp -r usr "$pkgdir/"
 }

@@ -103,6 +103,8 @@ b2sums=('cf40f930d92ba79ee8ad1facb774ead1d899ea77b44fcd46d646580af499ad1917e2fcc
 
 
 _backports=(
+  # grub-editenv: canonicalize path for default grubenv probe
+  '88eb5db35cc68f717f54675f3ce7781f1c238393'
 )
 
 _reverts=(

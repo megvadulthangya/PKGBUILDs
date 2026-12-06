@@ -7,15 +7,15 @@ pkgname=(
   'manjaro-gnome-extension-settings'
 )
 pkgbase=manjaro-gnome-settings
-pkgver=20261015
+pkgver=20261206
 pkgrel=1
 arch=('any')
 url="https://code.manjaro.org/profiles/manjaro-gnome-settings"
 license=('GPL-3.0-or-later')
 makedepends=('git')
-_commit=a83692b9b1c8fe852c9bbdd404f3d6651836df2f
+_commit=5c4ec82a7b592f492d76896169f181382bc0aad6
 source=("git+https://code.manjaro.org/profiles/manjaro-gnome-settings.git#commit=${_commit}?signed")
-sha256sums=('75b6e870234c2bee34a4fff8b548f02a0730f25486fd13c1b60f2ef513c58038')
+sha256sums=('503fd9599eeb3678c3912469e3fcf362a84a86a347b31a65a64588d38ff7152f')
 validpgpkeys=('688E8F82879D0E25CE541426150C200743ED46D8') # Mark Wagie <mark@manjaro.org>
 
 pkgver() {

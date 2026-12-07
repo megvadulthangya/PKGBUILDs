@@ -10,7 +10,7 @@
 pkgbase=nvidia-580xx-utils
 pkgname=('nvidia-580xx-utils' 'opencl-nvidia-580xx' 'nvidia-580xx-dkms' 'nvidia-580xx-open-dkms' 'nvidia-580xx-settings' 'mhwd-nvidia-580xx')
 pkgver=580.196.11
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('LicenseRef-NVIDIA-Driver-License-Agreement')
@@ -362,7 +362,7 @@ package_nvidia-580xx-open-dkms() {
 
 package_nvidia-580xx-settings() {
     pkgdesc="Tool for configuring the NVIDIA 580 graphics driver"
-    depends=('nvidia-utils-580xx' 'gtk3')
+    depends=('nvidia-580xx-utils' 'gtk3')
 
     cd "$_pkg"
 

@@ -7,7 +7,7 @@
 # Contributor: Thomas Baechler <thomas@archlinux.org>
 
 pkgbase=nvidia-580xx-utils
-pkgname=('nvidia-580xx-utils' 'opencl-nvidia-580xx' 'nvidia-580xx-dkms' 'nvidia-580xx-open-dkms' 'mhwd-nvidia-580xx')
+pkgname=('nvidia-580xx-utils' 'opencl-nvidia-580xx' 'nvidia-580xx-dkms' 'nvidia-580xx-open-dkms' 'nvidia-580xx-settings' 'mhwd-nvidia-580xx')
 pkgver=580.196.07
 pkgrel=3
 arch=('x86_64')
@@ -164,7 +164,7 @@ package_nvidia-580xx-utils() {
     pkgdesc="NVIDIA 580 drivers utilities"
     depends=('libglvnd' 'egl-wayland' 'egl-wayland2' 'egl-gbm' 'egl-x11')
     optdepends=(
-        "nvidia-settings=${pkgver}: configuration tool"
+        'nvidia-580xx-settings: configuration tool'
         'xorg-server: Xorg support'
         'xorg-server-devel: nvidia-xconfig'
         "opencl-nvidia=${pkgver}: OpenCL support"
@@ -357,6 +357,22 @@ package_nvidia-580xx-open-dkms() {
   mv "${pkgdir}/usr/src/nvidia-$pkgver/kernel-open/dkms.conf" "${pkgdir}/usr/src/nvidia-$pkgver/dkms.conf"
 
   install -Dm644 "${srcdir}/${_pkg_open}/COPYING" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
+
+package_nvidia-580xx-settings() {
+    pkgdesc="Tool for configuring the NVIDIA 580 graphics driver"
+    depends=('nvidia-utils-580xx' 'gtk3')
+
+    cd "$_pkg"
+
+    install -Dm755 "${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
+    install -Dm644 "${pkgname}.1.gz" "${pkgdir}/usr/share/man/man1/${pkgname}.1.gz"
+    install -Dm644 "${pkgname}.png" "${pkgdir}/usr/share/pixmaps/${pkgname}.png"
+    install -Dm644 "${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+    install -Dm755 "libnvidia-gtk3.so.${pkgver}"  "${pkgdir}/usr/lib/libnvidia-gtk3.so.${pkgver}"
+    install -Dm755 "libnvidia-wayland-client.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-wayland-client.so.${pkgver}"
+
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
 package_mhwd-nvidia-580xx() {

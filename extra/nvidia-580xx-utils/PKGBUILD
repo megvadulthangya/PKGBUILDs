@@ -30,6 +30,7 @@ source=('mhwd-nvidia'
         '0002-Add-IBT-support.patch'
         'limit-vram-usage'
         'fix-hw-cursor-kde.patch'
+        '0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch'
         'Fix-build-on-Linux-7.4.patch')
 sha256sums=('ee7012863c5945d1e09e96a8196a1a0efe2077b133f46aa2ccb822d1772f0652'
             'be99ff3def641bb900c2486cce96530394c5dc60548fc4642f19d3a4c784134d'
@@ -44,6 +45,7 @@ sha256sums=('ee7012863c5945d1e09e96a8196a1a0efe2077b133f46aa2ccb822d1772f0652'
             '40a520b34d55807e6fae54567f41f582235f1a4b22538795a38253ea9df9791d'
             'b14f7a65359c05c373ddfc750cd4cf086a48e815489d93ad5cbe1dbf84bf8f5a'
             'c1a1cf05dd12efd67858180461ad97a6ebe206b55b56df207854b322ce734613'
+            'e5ed3b47e03065115b1dcb82f45b7f4f64fa7739570e563ceaf1338f5835c564'
             '44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532')
 
 create_links() {
@@ -68,7 +70,14 @@ prepare() {
     patch -Np1 -i "${srcdir}/0001-Enable-atomic-kernel-modesetting-by-default.patch" -d "${srcdir}/${_pkg}/kernel/"
     patch -Np1 -i "${srcdir}/fix-hw-cursor-kde.patch" -d "${srcdir}/${_pkg}/kernel/"
 
+    # Fix nvidia_uvm NULL pointer dereference on suspend on GPUs without
+    # replayable fault support (Maxwell)
+    # https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1340
+    patch -Np1 -i "${srcdir}/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
+    patch -Np1 -i "${srcdir}/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch" -d "${srcdir}/${_pkg}/kernel/"
+
     # Fix for https://bugs.archlinux.org/task/74886
+
     # NVIDIA-open
     patch -Np1 -i "${srcdir}/0001-Enable-atomic-kernel-modesetting-by-default.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
     patch -Np1 -i "${srcdir}/0002-Add-IBT-support.patch" -d "${srcdir}/${_pkg_open}/"

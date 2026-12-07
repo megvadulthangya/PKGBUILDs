@@ -2,8 +2,8 @@
 # Contributor: Sam Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=mint-l-theme
-pkgver=2.0.11
-pkgrel=2
+pkgver=2.0.13
+pkgrel=1
 pkgdesc="A collection of legacy Mint themes."
 arch=('any')
 url="https://github.com/linuxmint/mint-l-theme"
@@ -14,7 +14,7 @@ options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 #source=("http://packages.linuxmint.com/pool/main/m/$pkgname/${pkgname}_${pkgver}.tar.xz")
 noextract=("${pkgname}_${pkgver}.tar.xz")
-sha256sums=('285be35be69210fcc9469e0112f7fc06742fe5f7a20d3a8f897b8d3ad7febac5')
+sha256sums=('bd148b3397e319133fe51e3f299a66341ffd0ab92e85dc55cddc1ac3436e8fc0')
 
 prepare() {
   return 0

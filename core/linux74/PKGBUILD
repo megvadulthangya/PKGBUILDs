@@ -48,8 +48,6 @@ source=(#https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${_basekernel}.tar.x
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         0002-drivers-firmware-skip-simpledrm-if-nvidia-drm.modese.patch
         # Upstream Patches
-        # Turn off custom brightness-curve when nonsense is found in BIOS
-        0001-drm-amd-Sanity-check-custom-brightness-curve-data-po.patch
         # From Valve for Upstream (fixes suspend on deck target in inputplumber)
         # 0000-usb-vhci-hcd-Unconditionally-allow-system-suspend.patch
         # Manjaro Patches
@@ -77,7 +75,6 @@ sha256sums=('f0571c1b8c3d456aba382c78b3e797ff586532074f06a4650bf4a5347c490899'
             '7a5497f671e62b2961422344fb6b741aa2d89740af7cb3cf7bbfbedc758b9f0d'
             '50fab29230e2901740e315a6b63a1477fca4994409c9aa084e5d007b92f438c9'
             'c21170eba77438abb8b8ab02aeccf16bfb2467a01303509945aa6b3a0fd16d31'
-            'cacb08b2f43a9fd09053bffaacc4b7bdf8381772f26e61825fb696ded100af57'
             '103688f3fceff664c919d94faab7a6948880710641110eaa71fe107ee06c37e9'
             '9628a67ac23beaf2de7194d2934386944adc64cb2a4a90e4c38b867b868654b4')
 

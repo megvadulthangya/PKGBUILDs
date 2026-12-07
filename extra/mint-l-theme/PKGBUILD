@@ -3,13 +3,13 @@
 
 pkgname=mint-l-theme
 pkgver=2.0.11
-pkgrel=1
+pkgrel=2
 pkgdesc="A collection of legacy Mint themes."
 arch=('any')
 url="https://github.com/linuxmint/mint-l-theme"
 license=('GPL-3.0-or-later')
 makedepends=('python-libsass')
-optdepends=('mint-l-icons')
+depends=('mint-l-icons')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 #source=("http://packages.linuxmint.com/pool/main/m/$pkgname/${pkgname}_${pkgver}.tar.xz")

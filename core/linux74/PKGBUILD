@@ -6,9 +6,9 @@ _basekernel=7.4
 _basever=${_basekernel//.}
 _kernelname=-MANJARO
 _commit=
-_rc=rc5
+_rc=rc6
 pkgbase=linux${_basever}
-pkgver=7.4.0rc5
+pkgver=7.4.0rc6
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
@@ -48,20 +48,17 @@ source=(#https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${_basekernel}.tar.x
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         0002-drivers-firmware-skip-simpledrm-if-nvidia-drm.modese.patch
         # Upstream Patches
-        0000-drm-amdgpu-fix-race-condition-in-amdgpu_vm_wait_idle-during-process-kill.patch
-        # Turn off custom brightness-curve when nonsense is found in BIOS
-        0001-drm-amd-Sanity-check-custom-brightness-curve-data-po.patch
         # From Valve for Upstream (fixes suspend on deck target in inputplumber)
-        0000-usb-vhci-hcd-Unconditionally-allow-system-suspend.patch
+        # 0000-usb-vhci-hcd-Unconditionally-allow-system-suspend.patch
         # Manjaro Patches
         # Realtek patch
         0999-patch_realtek.patch
         # ROG ALLY Patches
         # https://github.com/OpenGamingCollective/linux/tree/features/asus
         # OrangePi Neo patches
-        0001-iio-imu-bmi270-Match-PNP-ID-found-on-newer-OrangePi-NEO-firmware.patch
+        # 0001-iio-imu-bmi270-Match-PNP-ID-found-on-newer-OrangePi-NEO-firmware.patch
         # Steamdeck (OLED)
-        0001-steam-deck.patch
+        # 0001-steam-deck.patch
         #iwlwifi: Fix firmware version handling
         0000-iwlwifi-fix.patch
 )
@@ -74,16 +71,11 @@ else
   _srcdir="linux-${_basekernel}"
 fi
 
-sha256sums=('f0571c1b8c3d456aba382c78b3e797ff586532074f06a4650bf4a5347c490899'
-            '7a5497f671e62b2961422344fb6b741aa2d89740af7cb3cf7bbfbedc758b9f0d'
+sha256sums=('82992140f2ad30987797e29b35a68e84dcbd6a51d4e66815ebb26952429eb825'
+            '03fca545358f6fe2af3cff7c8230e18ea053772bca12f9f577d40f0ec69946a8'
             '50fab29230e2901740e315a6b63a1477fca4994409c9aa084e5d007b92f438c9'
             'c21170eba77438abb8b8ab02aeccf16bfb2467a01303509945aa6b3a0fd16d31'
-            '37f3222fafbe67dec3740933be37867e0c378468f71e9a6d5d6a07c2a2a568fe'
-            'cacb08b2f43a9fd09053bffaacc4b7bdf8381772f26e61825fb696ded100af57'
-            '512032c6b93fce24254da6cace7bf101c8f7c824761a0f99deed4b7724ac6f3e'
             '103688f3fceff664c919d94faab7a6948880710641110eaa71fe107ee06c37e9'
-            'fc358dd3b574e4f47d25952417107ca0e743d33125ed93866697a266cde9b76e'
-            'f8cf8ad3e17857b51c3f7dd954eb5ac7ba44bfe0302a40e70b2c496573407edf'
             '9628a67ac23beaf2de7194d2934386944adc64cb2a4a90e4c38b867b868654b4')
 
 export KBUILD_BUILD_HOST=manjaro

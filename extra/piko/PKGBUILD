@@ -1,0 +1,42 @@
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+
+pkgname=piko
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="A simple, secure ALPM package manager"
+arch=('x86_64')
+url="https://github.com/guinux/piko"
+license=('Apache-2.0 AND MIT')
+depends=(
+  'glibc'
+  'gpgme'
+  'libgcc'
+  'libgpg-error'
+  'libseccomp'
+  'zstd'
+)
+makedepends=(
+  'git'
+  'rust'
+)
+source=("git+https://github.com/guinux/piko.git#tag=v$pkgver")
+sha256sums=('9739073201035519cc3c8cbf8245ecd600e76f67b4aba096a274ea43d7f92865')
+
+prepare() {
+  cd "$pkgname"
+  cargo fetch --locked --target host-tuple
+}
+
+build() {
+  cd "$pkgname"
+  CFLAGS+=" -ffat-lto-objects"
+  export ZSTD_SYS_USE_PKG_CONFIG=1
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+package() {
+  cd "$pkgname"
+  install -Dm755 "target/release/${pkgname%-git}" -t "$pkgdir/usr/bin/"
+  install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

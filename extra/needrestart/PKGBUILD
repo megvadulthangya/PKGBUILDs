@@ -3,7 +3,7 @@
 
 pkgname=needrestart
 pkgver=3.11.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Restart daemons after kernel, library and CPU microcode updates."
 arch=('any')
 url="https://github.com/liske/needrestart"
@@ -39,6 +39,10 @@ prepare() {
   # core: add override for plasmalogin services
   # https://github.com/liske/needrestart/issues/367
   git cherry-pick -n 7d57c2ce5348a6a59e2da00beab9d635d4bdea7d
+
+  # core: Do not restart fstrim
+  # https://github.com/liske/needrestart/pull/375 (merged)
+  git cherry-pick -n 42452958e2739b1c7d1ccb262a7e8cf1f451da0d
 
   find . -type f -exec sed -i 's|usr/sbin|usr/bin|' {} \;
   sed -i 's|sbin/init|bin/init|g' "$pkgname"

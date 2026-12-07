@@ -4,8 +4,8 @@
 # Contributor: Sam Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=mint-y-icons
-pkgver=1.9.8
-pkgrel=2
+pkgver=1.9.9
+pkgrel=1
 pkgdesc="A flat, colorful, and modern theme based on Paper and Moka."
 arch=('any')
 url="https://github.com/linuxmint/mint-y-icons"
@@ -15,7 +15,7 @@ options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 #source=("http://packages.linuxmint.com/pool/main/m/$pkgname/${pkgname}_${pkgver}.tar.xz")
 #noextract=("${pkgname}_${pkgver}.tar.xz")
-sha256sums=('911185c178842425b924d948f2c086d50006785a3fe0ade02e1f9ccf47987145')
+sha256sums=('ad23724cdfbe08fb317d901fa315605f2073de3e566d78bef096a52d43c1870b')
 
 prepare() {
   return 0
@@ -26,5 +26,5 @@ prepare() {
 
 package() {
   cd "$pkgname-$pkgver"
-  cp -r usr "$pkgdir"
+  cp -r usr "$pkgdir/"
 }

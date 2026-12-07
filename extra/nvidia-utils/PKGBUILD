@@ -103,8 +103,9 @@ BUILT_MODULE_LOCATION[3]="kernel-open"
 BUILT_MODULE_LOCATION[4]="kernel-open"
 EOF
 
-    # nvidia-settings desktop file Exec
-    desktop-file-edit --set-key=Exec --set-value=nvidia-settings nvidia-settings.desktop
+    # nvidia-settings desktop file Exec & hardcoded icon
+    desktop-file-edit --set-key=Exec --set-value=nvidia-settings \
+      --set-icon=nvidia-settings nvidia-settings.desktop
 }
 
 package_opencl-nvidia() {

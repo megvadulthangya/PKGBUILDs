@@ -3,8 +3,8 @@
 # Contributor: Helmut Stult
 
 pkgname=manjaro-cinnamon-settings
-pkgver=20261128
-pkgrel=2
+pkgver=20261206
+pkgrel=1
 arch=('any')
 url="https://code.manjaro.org/profiles/desktop-settings"
 license=('GPL')
@@ -30,9 +30,9 @@ optdepends=(
 )
 provides=('manjaro-desktop-settings')
 conflicts=('manjaro-desktop-settings')
-_commit=18571f35903bca9f8c17d3b061a0c6f6e2675956
+_commit=74575ff02aca627b00dbc9a78f21a832b5d2404f
 source=("git+$url.git#commit=${_commit}")
-sha256sums=('f5fac272df2cfebfb3729d559eeab7fe02a8eb66905c51fed76a53e611e1ddb7')
+sha256sums=('6397009f02e5a10f2902e010d43f3a2d914a2a56dfada9b35374ac0b3c1a3753')
 
 pkgver() {
   cd desktop-settings

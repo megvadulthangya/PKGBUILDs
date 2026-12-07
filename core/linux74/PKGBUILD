@@ -6,9 +6,9 @@ _basekernel=7.4
 _basever=${_basekernel//.}
 _kernelname=-MANJARO
 _commit=
-_rc=rc5
+_rc=rc6
 pkgbase=linux${_basever}
-pkgver=7.4.0rc5
+pkgver=7.4.0rc6
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
@@ -71,8 +71,8 @@ else
   _srcdir="linux-${_basekernel}"
 fi
 
-sha256sums=('f0571c1b8c3d456aba382c78b3e797ff586532074f06a4650bf4a5347c490899'
-            '7a5497f671e62b2961422344fb6b741aa2d89740af7cb3cf7bbfbedc758b9f0d'
+sha256sums=('82992140f2ad30987797e29b35a68e84dcbd6a51d4e66815ebb26952429eb825'
+            '03fca545358f6fe2af3cff7c8230e18ea053772bca12f9f577d40f0ec69946a8'
             '50fab29230e2901740e315a6b63a1477fca4994409c9aa084e5d007b92f438c9'
             'c21170eba77438abb8b8ab02aeccf16bfb2467a01303509945aa6b3a0fd16d31'
             '103688f3fceff664c919d94faab7a6948880710641110eaa71fe107ee06c37e9'

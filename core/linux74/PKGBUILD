@@ -58,9 +58,9 @@ source=(#https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${_basekernel}.tar.x
         # ROG ALLY Patches
         # https://github.com/OpenGamingCollective/linux/tree/features/asus
         # OrangePi Neo patches
-        0001-iio-imu-bmi270-Match-PNP-ID-found-on-newer-OrangePi-NEO-firmware.patch
+        # 0001-iio-imu-bmi270-Match-PNP-ID-found-on-newer-OrangePi-NEO-firmware.patch
         # Steamdeck (OLED)
-        0001-steam-deck.patch
+        # 0001-steam-deck.patch
         #iwlwifi: Fix firmware version handling
         0000-iwlwifi-fix.patch
 )
@@ -80,8 +80,6 @@ sha256sums=('f0571c1b8c3d456aba382c78b3e797ff586532074f06a4650bf4a5347c490899'
             'cacb08b2f43a9fd09053bffaacc4b7bdf8381772f26e61825fb696ded100af57'
             '512032c6b93fce24254da6cace7bf101c8f7c824761a0f99deed4b7724ac6f3e'
             '103688f3fceff664c919d94faab7a6948880710641110eaa71fe107ee06c37e9'
-            'fc358dd3b574e4f47d25952417107ca0e743d33125ed93866697a266cde9b76e'
-            'f8cf8ad3e17857b51c3f7dd954eb5ac7ba44bfe0302a40e70b2c496573407edf'
             '9628a67ac23beaf2de7194d2934386944adc64cb2a4a90e4c38b867b868654b4')
 
 export KBUILD_BUILD_HOST=manjaro

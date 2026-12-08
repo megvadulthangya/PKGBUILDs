@@ -6,10 +6,13 @@
 # Contributor: Peter Jung <ptr1337@archlinux.org>
 
 pkgbase=nvidia-580xx-settings
-pkgname=('nvidia-580xx-settings' 'libxnvctrl-580xx')
+pkgname=(
+  # 'nvidia-580xx-settings'  ## Temporarily part of nvidia-580xx-utils package
+  'libxnvctrl-580xx'
+)
 pkgver=580.196.07
 pkgrel=1
-pkgdesc='Tool for configuring the NVIDIA graphics driver (580xx)'
+pkgdesc='Tool for configuring the NVIDIA 580 graphics driver'
 url='https://github.com/NVIDIA/nvidia-settings'
 arch=('x86_64')
 license=('GPL-2.0-only')
@@ -22,10 +25,13 @@ sha512sums=('37f5ecef1686de23efaa59fd35f7eac3c148f446026ee51c5577641d9b9f949f193
             '0303fe615d6ef4e14112998c531a17613b94776f9a6a027ddb81e400fddd5f2ff15583da8b8631c2306aca854edf2f54a8007eb36f1732b4c064c857aaf268ae'
             '92aaddab8a2aa65be7e29468070d7165832b7bd14bd912e7f5b5c981c38c7c7532f07c1338fabaf1a5cbc2d8b7ef8b849aec824fc51192ab83f1c60f0883e398')
 
+_make_opts=(
+  PREFIX=/usr
+  OUTPUTDIR=out
+  NV_USE_BUNDLED_LIBJANSSON=0
+)
+
 prepare() {
-  export PREFIX=/usr
-  export NV_USE_BUNDLED_LIBJANSSON=0
-  export OUTPUTDIR=out
 
   cd nvidia-settings-${pkgver}
   patch -Np1 -i "${srcdir}"/nvidia-settings-libxnvctrl_so.patch
@@ -39,11 +45,11 @@ prepare() {
 build() {
   cd nvidia-settings-${pkgver}
   export CFLAGS+=" -ffat-lto-objects"
-  make
+  make "${_make_opts[@]}"
 }
 
 package_nvidia-580xx-settings() {
-  depends=('jansson' 'gtk3' 'libxv' 'libvdpau' "nvidia-utils=${pkgver}" "libxnvctrl=${pkgver}")
+  depends=('jansson' 'gtk3' 'libxv' 'libvdpau' 'nvidia-580xx-utils' 'libxnvctrl-580xx')
   provides=("nvidia-settings=${pkgver}")
   conflicts=('nvidia-settings' 'nvidia-570xx-settings' 'nvidia-575xx-settings')
   replaces=('nvidia-570xx-settings' 'nvidia-575xx-settings')

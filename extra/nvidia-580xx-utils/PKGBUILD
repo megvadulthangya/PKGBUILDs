@@ -1,4 +1,5 @@
-# Maintainer: Philip Mueller <philm@manjaro.org>
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Philip Mueller <philm@manjaro.org>
 # Contributor: Vasiliy Stelmachenok <ventureo@cachyos.org>
 # Contributor: Sven-Hendrik Haase <svenstaro@archlinux.org>
 # Contributor: Peter Jung <ptr1337@archlinux.org>
@@ -7,9 +8,9 @@
 # Contributor: Thomas Baechler <thomas@archlinux.org>
 
 pkgbase=nvidia-580xx-utils
-pkgname=('nvidia-580xx-utils' 'opencl-nvidia-580xx' 'nvidia-580xx-dkms' 'nvidia-580xx-open-dkms' 'mhwd-nvidia-580xx')
-pkgver=580.196.07
-pkgrel=3
+pkgname=('nvidia-580xx-utils' 'opencl-nvidia-580xx' 'nvidia-580xx-dkms' 'nvidia-580xx-open-dkms' 'nvidia-580xx-settings' 'mhwd-nvidia-580xx')
+pkgver=580.196.11
+pkgrel=2
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('LicenseRef-NVIDIA-Driver-License-Agreement')
@@ -30,6 +31,7 @@ source=('mhwd-nvidia'
         '0002-Add-IBT-support.patch'
         'limit-vram-usage'
         'fix-hw-cursor-kde.patch'
+        '0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch'
         'Fix-build-on-Linux-7.4.patch')
 sha256sums=('ee7012863c5945d1e09e96a8196a1a0efe2077b133f46aa2ccb822d1772f0652'
             'be99ff3def641bb900c2486cce96530394c5dc60548fc4642f19d3a4c784134d'
@@ -38,12 +40,13 @@ sha256sums=('ee7012863c5945d1e09e96a8196a1a0efe2077b133f46aa2ccb822d1772f0652'
             'c5aa7b8abe69e72bfdc6b9ee8afbfd350bcc557e894558f2e6e4087fa9aa0dd8'
             '1d053c5078387021338cfc3a732bed61be1a20a549775573788e9134775c8149'
             'edf8418e3965e42f004583ec2c6fc1207f468aac4d064f6e7d1fa5f4020ee193'
-            '0aab0518db53cf73c412dc7f32bbc850ca95e839d8923d0de4bff42c1c9169ce'
-            '21914a460f17190c43cffb75f0c35aef957e267bfefea267bc18638beae17084'
+            'ffc99e852d31cc0d01d246a35374c8ff18035b4adb328ead4cd06ef878dac57e'
+            '9294efc38f0eda91b42cd226ecc7eab0f7ad6781970435592695f6b97dac031b'
             '163c57160cc1033020680f638b44ebd94b496152dcd8951e87d5077d4d5c2009'
             '40a520b34d55807e6fae54567f41f582235f1a4b22538795a38253ea9df9791d'
             'b14f7a65359c05c373ddfc750cd4cf086a48e815489d93ad5cbe1dbf84bf8f5a'
             'c1a1cf05dd12efd67858180461ad97a6ebe206b55b56df207854b322ce734613'
+            'e5ed3b47e03065115b1dcb82f45b7f4f64fa7739570e563ceaf1338f5835c564'
             '44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532')
 
 create_links() {
@@ -68,7 +71,14 @@ prepare() {
     patch -Np1 -i "${srcdir}/0001-Enable-atomic-kernel-modesetting-by-default.patch" -d "${srcdir}/${_pkg}/kernel/"
     patch -Np1 -i "${srcdir}/fix-hw-cursor-kde.patch" -d "${srcdir}/${_pkg}/kernel/"
 
+    # Fix nvidia_uvm NULL pointer dereference on suspend on GPUs without
+    # replayable fault support (Maxwell)
+    # https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1340
+    patch -Np1 -i "${srcdir}/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
+    patch -Np1 -i "${srcdir}/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch" -d "${srcdir}/${_pkg}/kernel/"
+
     # Fix for https://bugs.archlinux.org/task/74886
+
     # NVIDIA-open
     patch -Np1 -i "${srcdir}/0001-Enable-atomic-kernel-modesetting-by-default.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
     patch -Np1 -i "${srcdir}/0002-Add-IBT-support.patch" -d "${srcdir}/${_pkg_open}/"
@@ -155,7 +165,7 @@ package_nvidia-580xx-utils() {
     pkgdesc="NVIDIA 580 drivers utilities"
     depends=('libglvnd' 'egl-wayland' 'egl-wayland2' 'egl-gbm' 'egl-x11')
     optdepends=(
-        "nvidia-settings=${pkgver}: configuration tool"
+        'nvidia-580xx-settings: configuration tool'
         'xorg-server: Xorg support'
         'xorg-server-devel: nvidia-xconfig'
         "opencl-nvidia=${pkgver}: OpenCL support"
@@ -348,6 +358,22 @@ package_nvidia-580xx-open-dkms() {
   mv "${pkgdir}/usr/src/nvidia-$pkgver/kernel-open/dkms.conf" "${pkgdir}/usr/src/nvidia-$pkgver/dkms.conf"
 
   install -Dm644 "${srcdir}/${_pkg_open}/COPYING" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
+
+package_nvidia-580xx-settings() {
+    pkgdesc="Tool for configuring the NVIDIA 580 graphics driver"
+    depends=('nvidia-580xx-utils' 'gtk3')
+
+    cd "$_pkg"
+
+    install -Dm755 "nvidia-settings" "${pkgdir}/usr/bin/nvidia-settings"
+    install -Dm644 "nvidia-settings.1.gz" "${pkgdir}/usr/share/man/man1/nvidia-settings.1.gz"
+    install -Dm644 "nvidia-settings.png" "${pkgdir}/usr/share/pixmaps/nvidia-settings.png"
+    install -Dm644 "nvidia-settings.desktop" "${pkgdir}/usr/share/applications/nvidia-settings.desktop"
+    install -Dm755 "libnvidia-gtk3.so.${pkgver}"  "${pkgdir}/usr/lib/libnvidia-gtk3.so.${pkgver}"
+    install -Dm755 "libnvidia-wayland-client.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-wayland-client.so.${pkgver}"
+
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/nvidia-settings/LICENSE"
 }
 
 package_mhwd-nvidia-580xx() {

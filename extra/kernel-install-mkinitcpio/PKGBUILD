@@ -15,6 +15,7 @@ conflicts=(
   'kernel-install-for-dracut'
   'systemd-boot-manager'
 )
+backup=("etc/$pkgname.conf")
 source=("eos-systemd-boot-$pkgver.tar.gz::$url/-/archive/$pkgver/eos-systemd-boot-$pkgver.tar.gz")
 sha256sums=('3fd4ff6226be20e08778b3b47fb9fe620ec110462e865445e22cbe6d1111fb29')
 

@@ -1,0 +1,25 @@
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+
+pkgname=kernel-install-for-dracut
+pkgver=1.14.4
+pkgrel=2
+pkgdesc="Enables systemd-boot automation using kernel-install with dracut"
+arch=('any')
+url="https://gitlab.com/dalto.8/kernel-install-for-dracut"
+license=('GPL-2.0-or-later')
+depends=(
+  'dracut'
+  'systemd'
+)
+conflicts=(
+  'kernel-install-mkinitcpio'
+  'systemd-boot-manager'
+)
+backup=("etc/$pkgname.conf")
+source=("$pkgname-$pkgver.tar.gz::$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('02aa91cbae71f4b0c03c49a3e03e4f7de1544abd68d2a5517f7da01384bcd196')
+
+package() {
+  cd "$pkgname-$pkgver"
+  cp -a src/{usr,etc} "$pkgdir/"
+}

@@ -1,0 +1,25 @@
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+
+pkgname=kernel-install-mkinitcpio
+pkgver=1.8
+pkgrel=2
+pkgdesc="A framework for enabling systemd-boot automation using kernel-install with mkinitcpio"
+arch=('any')
+url="https://gitlab.com/dalto.8/eos-systemd-boot"
+license=(GPL-2.0-or-later)
+depends=(
+  'mkinitcpio'
+  'systemd'
+)
+conflicts=(
+  'kernel-install-for-dracut'
+  'systemd-boot-manager'
+)
+backup=("etc/$pkgname.conf")
+source=("eos-systemd-boot-$pkgver.tar.gz::$url/-/archive/$pkgver/eos-systemd-boot-$pkgver.tar.gz")
+sha256sums=('3fd4ff6226be20e08778b3b47fb9fe620ec110462e865445e22cbe6d1111fb29')
+
+package() {
+  cd "eos-systemd-boot-$pkgver"
+  cp -a src/{usr,etc} "$pkgdir/"
+}

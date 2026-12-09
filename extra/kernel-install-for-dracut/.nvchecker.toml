@@ -1,0 +1,3 @@
+[kernel-install-for-dracut]
+source = "git"
+git = "https://gitlab.com/dalto.8/kernel-install-for-dracut.git"

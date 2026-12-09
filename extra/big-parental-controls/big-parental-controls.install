@@ -1,75 +1,181 @@
 post_install() {
-    # Create supervised accounts group
-    groupadd -r supervised 2>/dev/null || true
+  # Create supervised accounts group
+  groupadd -r supervised 2>/dev/null || true
 
-    # Enable the daemon (handles activity monitoring + time enforcement)
-    systemctl enable --now big-parental-daemon.service 2>/dev/null || true
+  # systemd learns of the package's units and drop-ins before they start.
+  systemctl daemon-reload 2>/dev/null || true
+
+  # The daemon (activity monitoring, time limits) starts at boot while an
+  # account is supervised, and when a program calls it. A removal in this
+  # boot left it masked.
+  systemctl unmask --runtime big-parental-daemon.service 2>/dev/null || true
+  systemctl enable --now big-parental-daemon-boot.service 2>/dev/null || true
+
+  # nftables rules do not survive a reboot; this puts the web filter back.
+  # A removal in this boot left it masked.
+  systemctl unmask --runtime big-parental-dns-restore.service 2>/dev/null || true
+  systemctl enable --now big-parental-dns-restore.service 2>/dev/null || true
+
+  # Mounts do not survive a reboot either; this blocks the programs each
+  # supervised child downloads again, and for a child supervised before this
+  # version, for the first time.
+  systemctl enable big-parental-downloads-restore.service 2>/dev/null || true
+
+  # Here rather than through the unit, which cannot read a home only its
+  # owner can: a child signed in now gets its media module folders too.
+  # A chroot has no system running there to mount for.
+  if [[ -d /run/systemd/system ]]; then
+    /usr/lib/big-parental-controls/group-helper downloads-restore ||
+      echo "The programs supervised children download may still run until the next boot." >&2
+  fi
 }
 
 post_upgrade() {
-    post_install
+  # An older version saved custom DNS addresses the redirect cannot take;
+  # such a filter never applied, so it goes and the page shows it off. The
+  # helper's web filter lock keeps a filter saved meanwhile from going too.
+  install -d -m 0700 /run/big-parental-controls
+  (
+    flock 9 || exit 0
+    for cfg in /etc/big-parental-controls/dns/*.json; do
+      [[ -f "$cfg" ]] || continue
+      if ! python3 -c 'import ipaddress, json, sys; ipaddress.IPv4Address(json.load(open(sys.argv[1]))["dns1"])' "$cfg" 2>/dev/null; then
+        echo "Web filter of uid $(basename "$cfg" .json) removed: its DNS address cannot be applied; choose it again." >&2
+        rm -f "$cfg"
+      fi
+    done
+  ) 9>>/run/big-parental-controls/dns.lock
+
+  # An older version started the daemon at every boot.
+  systemctl disable big-parental-daemon.service 2>/dev/null || true
+  # An older version's /dev/shm drop-in and home mount units. Its noexec
+  # /dev/shm passes to this helper, unless fstab asks for it.
+  if [[ -e /etc/systemd/system/dev-shm.mount.d/big-parental-noexec.conf &&
+    ,$(findmnt -rn -o OPTIONS --mountpoint /dev/shm | tail -n 1), == *,noexec,* &&
+    ,$(findmnt --fstab -rn -o OPTIONS /dev/shm), != *,noexec,* ]]; then
+    if ! { install -d -m 0700 /run/big-parental-controls/downloads &&
+      : >/run/big-parental-controls/downloads/.dev-shm; }; then
+      # Kept, so the next upgrade can hand it over
+      echo "The old /dev/shm block is kept until the next upgrade." >&2
+      legacy_shm=kept
+    fi
+  fi
+  if [[ ${legacy_shm-} != kept ]]; then
+    rm -f /etc/systemd/system/dev-shm.mount.d/big-parental-noexec.conf
+    rmdir /etc/systemd/system/dev-shm.mount.d 2>/dev/null || true
+  fi
+  for unit in /etc/systemd/system/home-*.mount; do
+    grep -qx 'Description=Noexec mount for supervised user .*' "$unit" 2>/dev/null || continue
+    # A home in use cannot be stopped; its noexec copy goes once the
+    # sessions on it end, so a later choice applies. A unit whose mount
+    # stays is kept, so the next upgrade tries again.
+    if ! systemctl disable --now "${unit##*/}" 2>/dev/null &&
+      systemctl is-active -q "${unit##*/}" &&
+      ! umount -l "$(sed -n 's/^Where=//p' "$unit")"; then
+      echo "$unit still holds a home without execution; it is kept until the next upgrade" >&2
+      continue
+    fi
+    rm -f "$unit"
+  done
+  post_install
+
+  # Only root reads the age ranges; apps ask the daemon about their own account.
+  chmod 600 /var/lib/big-parental-controls/user-profiles.json 2>/dev/null || true
+
+  # A supervised account is a minor's: an adult range stored by an older
+  # version becomes the most protective one.
+  for user in $(python3 -c 'import json; print(*(n for n, p in json.load(open("/var/lib/big-parental-controls/user-profiles.json")).items() if p.get("age_range") == "18+"))' 2>/dev/null); do
+    case " $(id -nG "$user" 2>/dev/null) " in
+    *" supervised "*) /usr/lib/big-parental-controls/group-helper set-age-profile "$user" 0-12 || true ;;
+    esac
+  done
+
+  # A running daemon keeps the replaced executable until it restarts.
+  systemctl try-restart big-parental-daemon.service 2>/dev/null || true
 }
 
 pre_remove() {
-    echo ">>> Cleaning up parental control enforcement..."
+  echo ">>> Cleaning up parental control enforcement..."
 
-    # Remove all ACLs from state file
-    ACL_STATE="/var/lib/big-parental-controls/acl-blocks.json"
-    if [[ -f "$ACL_STATE" ]]; then
-        python3 -c "
+  # Remove all ACLs from state file
+  ACL_STATE="/var/lib/big-parental-controls/acl-blocks.json"
+  if [[ -f "$ACL_STATE" ]]; then
+    python3 -c "
 import json, subprocess, os
 try:
-    with open('$ACL_STATE') as f:
-        state = json.load(f)
-    for user, paths in state.items():
-        for path in paths:
-            if os.path.exists(path):
-                subprocess.run(['setfacl', '-x', f'u:{user}', path], check=False)
+  with open('$ACL_STATE') as f:
+    state = json.load(f)
+  for user, paths in state.items():
+    for path in paths:
+      if os.path.exists(path):
+        subprocess.run(['setfacl', '-x', f'u:{user}', path], check=False)
 except Exception:
-    pass
+  pass
 " 2>/dev/null || true
-    fi
+  fi
 
-    # Disable and remove noexec mount units for supervised users
-    for unit in /etc/systemd/system/home-*.mount; do
-        [[ -f "$unit" ]] || continue
-        name=$(basename "$unit")
-        systemctl disable --now "$name" 2>/dev/null || true
-        rm -f "$unit"
-    done
+  # Downloaded programs run again
+  systemctl disable --now big-parental-downloads-restore.service 2>/dev/null || true
+  /usr/lib/big-parental-controls/group-helper downloads-release ||
+    echo "A home stays without execution for downloaded programs until the next boot." >&2
 
-    # Disable time check timer (replaced by daemon enforcement)
-    systemctl disable --now big-parental-time-check.timer 2>/dev/null || true
-    rm -f /etc/systemd/system/big-parental-time-check.timer
-    rm -f /etc/systemd/system/big-parental-time-check.service
+  # Disable time check timer (replaced by daemon enforcement)
+  systemctl disable --now big-parental-time-check.timer 2>/dev/null || true
+  rm -f /etc/systemd/system/big-parental-time-check.timer
+  rm -f /etc/systemd/system/big-parental-time-check.service
 
-    # Disable daemon
-    systemctl disable --now big-parental-daemon.service 2>/dev/null || true
+  # Disable daemon
+  systemctl disable big-parental-daemon-boot.service 2>/dev/null || true
+  # Masked until the next boot, so a call cannot start it again while the
+  # files go.
+  systemctl mask --runtime --now big-parental-daemon.service 2>/dev/null || true
+  systemctl disable big-parental-dns-restore.service 2>/dev/null || true
+  # Masked until the next boot, so neither a running restore nor nftables
+  # puts the rules back once they are gone.
+  systemctl mask --runtime --now big-parental-dns-restore.service 2>/dev/null || true
+  # Under the web filter lock, so a restore that already started does not
+  # put the rules back afterwards.
+  install -d -m 0700 /run/big-parental-controls
+  (
+    flock 9
+    nft delete table ip big_parental 2>/dev/null || true
+    nft delete table inet big_parental_guard 2>/dev/null || true
+  ) 9>>/run/big-parental-controls/dns.lock
 
-    rm -rf /etc/systemd/system/tmp.mount.d/big-parental-noexec.conf
-    rm -rf /etc/systemd/system/dev-shm.mount.d/big-parental-noexec.conf
-    rmdir /etc/systemd/system/tmp.mount.d 2>/dev/null || true
-    rmdir /etc/systemd/system/dev-shm.mount.d 2>/dev/null || true
+  rm -rf /etc/systemd/system/tmp.mount.d/big-parental-noexec.conf
+  rm -rf /etc/systemd/system/dev-shm.mount.d/big-parental-noexec.conf
+  rmdir /etc/systemd/system/tmp.mount.d 2>/dev/null || true
+  rmdir /etc/systemd/system/dev-shm.mount.d 2>/dev/null || true
 
-    systemctl daemon-reload 2>/dev/null || true
+  systemctl daemon-reload 2>/dev/null || true
 
-    # Remove pam_time entries for supervised users
-    if [[ -f /etc/security/time.conf ]]; then
-        # Remove lines matching our pattern: *;*;USERNAME;...
-        # Only remove entries for users in supervised group
-        if getent group supervised &>/dev/null; then
-            for user in $(getent group supervised | cut -d: -f4 | tr ',' ' '); do
-                sed -i "/^\\*;\\*;${user};/d" /etc/security/time.conf 2>/dev/null || true
-            done
-        fi
-    fi
+  # The accounts are listed once: a listing that fails is reported, never
+  # taken for no supervised account.
+  if ! supervised=$(/usr/lib/big-parental-controls/group-helper supervised-accounts); then
+    echo ">>> The supervised accounts could not be listed: their allowed hours and user namespace blocks stay." >&2
+    supervised=""
+  fi
 
-    # Remove polkit rules
-    rm -f /etc/polkit-1/rules.d/50-big-parental-controls.rules
+  # Remove the pam_time rules of supervised users
+  for user in $supervised; do
+    /usr/lib/big-parental-controls/group-helper time-schedule-remove "$user" ||
+      echo ">>> Some allowed hours stay in /etc/security/time.conf."
+  done
 
-    # Remove state directory
-    rm -rf /var/lib/big-parental-controls
+  # Show malcontent's parental controls panel again.
+  sed -i '/^NoDisplay=true$/d' /usr/share/applications/org.freedesktop.MalcontentControl.desktop 2>/dev/null || true
 
-    echo ">>> Note: The 'supervised' group and user configurations are preserved."
-    echo ">>> To fully remove, also run: groupdel supervised"
+  # Remove polkit rules
+  rm -f /etc/polkit-1/rules.d/50-big-parental-controls.rules
+
+  # Give user namespaces back to every supervised account.
+  for user in $supervised; do
+    setfacl -x "u:$user" /usr/bin/newuidmap /usr/bin/newgidmap 2>/dev/null || true
+  done
+
+  # Remove state directory
+  rm -rf /var/lib/big-parental-controls
+
+  echo ">>> Note: The 'supervised' group and user configurations are preserved."
+  echo ">>> To fully remove, also run: groupdel supervised"
 }

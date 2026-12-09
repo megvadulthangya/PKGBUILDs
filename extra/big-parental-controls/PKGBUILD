@@ -1,90 +1,99 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dot]org>
-# Maintainer: Bruno Goncalves <bigbruno@gmail.com>
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Bruno Goncalves <bigbruno@gmail.com>
 
 pkgname=big-parental-controls
-_tag=big-parental-controls-26.04.02-0200-x86_64
-_commit=6ab9085
-pkgver=26.04.02
+pkgver=26.12.08
 pkgrel=1
+_rel=2158
 arch=('x86_64')
-license=('GPL')
-url="https://github.com/biglinux/$pkgname"
+url="https://github.com/biglinux/big-parental-controls"
+license=('GPL-3.0-or-later')
 pkgdesc="Parental controls and supervised accounts for BigLinux — ECA Digital compliance"
 depends=(
-    'python'
-    'python-gobject'
-    'gtk4'
-    'libadwaita'
-    'libmalcontent'
-    'accountsservice'
-    'polkit'
-    'gettext'
-    'acl'
+  'accountsservice'
+  'acl'
+  'bash'
+  'gettext'
+  'malcontent'
+  'python'
+  'python-gobject'
+  'gtk4'
+  'libadwaita'
+  'libgcc'
+  'libmalcontent'
+  'nftables'
+  'polkit'
+  'systemd'
+  'util-linux'
 )
 makedepends=(
-    'git'
-    'rust'
-    'cargo'
+  'python-build'
+  'python-hatchling'
+  'python-installer'
+  'python-wheel'
+  'rust'
 )
-optdepends=(
-    'nftables: DNS redirect enforcement per supervised user (recommended)'
+checkdepends=(
+  'desktop-file-utils'
+  'nodejs'
+  'python-pytest'
 )
-source=("git+https://github.com/biglinux/$pkgname.git#commit=$_commit")
-sha256sums=('3ecde6dbaa3e9b57cea8f51fc61f6a222e7fb463cb3a26b7f6352c174bea6f0f')
 install=$pkgname.install
+source=("$pkgname-$pkgver-${_rel}.tar.gz::$url/archive/refs/tags/$pkgver-${_rel}.tar.gz"
+        'pyproject.patch')
+sha256sums=('1c13c9d60a7ca780a9ecc8c4cf1cf70a96ecc40f6d23fb7d0d9e81ce9d5bb6c5'
+            '6d23de598bfc82f358f1e318c72d2d1136c57b7b0c1f44c3025cd38ee44975a5')
+
+prepare() {
+  cd "$pkgname-$pkgver-${_rel}"
+
+  # Remove duplicate project script
+  patch -Np1 -i ../pyproject.patch
+
+  pushd big-age-signal
+  cargo fetch --locked --target host-tuple
+  popd
+}
 
 build() {
-    # Verify default folder
-    if [ -d "$srcdir/$pkgname/$pkgname" ]; then
-        InternalDir="$srcdir/$pkgname/$pkgname"
-    else
-        InternalDir="$srcdir/$pkgname"
-    fi
+  cd "$pkgname-$pkgver-${_rel}"
+  python -m build --wheel --no-isolation
 
-    # Build Rust unified daemon (age signal + parental monitor)
-    cd "$InternalDir/../big-age-signal"
-    cargo build --release
+  pushd big-age-signal
+  export CARGO_TARGET_DIR=target
+  export CARGO_PROFILE_RELEASE_LTO=true
+  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+  cargo build --frozen --release
+  popd
+}
+
+check() {
+  cd "$pkgname-$pkgver-${_rel}"
+  python -m venv --clear --without-pip --system-site-packages test-env
+  test-env/bin/python -m installer dist/*.whl
+  test-env/bin/python -I -m pytest
+
+  desktop-file-validate "$pkgname/usr/share/applications/$pkgname.desktop"
+  desktop-file-validate "$pkgname/etc/xdg/autostart/big-supervised-indicator.desktop"
 }
 
 package() {
-    # Verify default folder
-    if [ -d "$srcdir/$pkgname/$pkgname" ]; then
-        InternalDir="$srcdir/$pkgname/$pkgname"
-    else
-        InternalDir="$srcdir/$pkgname"
-    fi
+  cd "$pkgname-$pkgver-${_rel}"
+  python -m installer --destdir="$pkgdir" dist/*.whl
 
-    # Copy files
-    if [ -d "$InternalDir/usr" ]; then
-        cp -r "$InternalDir/usr" "$pkgdir/"
-    fi
+  install -Dm755 "$pkgname/usr/bin/big-supervised-indicator" -t "$pkgdir/usr/bin/"
+  install -Dm755 big-age-signal/target/release/big-parental-daemon -t \
+    "$pkgdir/usr/lib/$pkgname/"
+  install -Dm755 "$pkgname/usr/lib/$pkgname"/* -t "$pkgdir/usr/lib/$pkgname/"
+  install -d "$pkgdir"/usr/{lib/systemd,share}
+  cp -r "$pkgname"/usr/lib/systemd/* "$pkgdir/usr/lib/systemd/"
+  cp -r "$pkgname"/usr/share/* "$pkgdir/usr/share/"
 
-    # Install unified Rust daemon binary
-    install -Dm755 "$InternalDir/../big-age-signal/target/release/big-parental-daemon" \
-        "$pkgdir/usr/lib/big-parental-controls/big-parental-daemon"
+  # Symlink for backward compatibility (big-age-signal → big-parental-daemon)
+  ln -s /usr/lib/$pkgname/big-parental-daemon \
+    "$pkgdir/usr/bin/big-age-signal"
 
-    # Symlink for backward compatibility (big-age-signal → big-parental-daemon)
-    ln -sf /usr/lib/big-parental-controls/big-parental-daemon \
-        "$pkgdir/usr/bin/big-age-signal"
-
-    # Install Python package
-    local site_packages="$pkgdir/$(python -c 'import site; print(site.getsitepackages()[0])')"
-    install -dm755 "$site_packages/big_parental_controls"
-    cp -r "$InternalDir/../src/big_parental_controls/"* "$site_packages/big_parental_controls/"
-
-    # Set executable permissions
-    chmod +x "$pkgdir/usr/bin/big-parental-controls" 2>/dev/null || true
-    chmod +x "$pkgdir/usr/lib/big-parental-controls/group-helper" 2>/dev/null || true
-    chmod +x "$pkgdir/usr/lib/big-parental-controls/acl-reapply" 2>/dev/null || true
-    chmod +x "$pkgdir/usr/lib/big-parental-controls/time-check" 2>/dev/null || true
-    chmod +x "$pkgdir/usr/lib/big-parental-controls/pam-time-message" 2>/dev/null || true
-
-    # Create state directory (755 so the app user can read user-profiles.json)
-    install -dm755 "$pkgdir/var/lib/big-parental-controls"
-    install -dm700 "$pkgdir/var/lib/big-parental-controls/activity"
-
-    # Install compiled locale files
-    if [ -d "$InternalDir/../usr/share/locale" ]; then
-        cp -r "$InternalDir/../usr/share/locale" "$pkgdir/usr/share/"
-    fi
+  # The app reads the state directory; the age ranges in it are root-only
+  install -d "$pkgdir/var/lib/$pkgname"
+  install -dm700 "$pkgdir/var/lib/$pkgname/activity"
 }

@@ -1,0 +1,13 @@
+diff -Npur a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml	2026-12-08 13:47:19.000000000 -0700
++++ b/pyproject.toml	2026-12-09 08:42:30.948253999 -0700
+@@ -19,9 +19,6 @@ dev = [
+     "mypy>=1.10",
+ ]
+ 
+-[project.scripts]
+-big-parental-controls = "big_parental_controls.__main__:main"
+-
+ [project.gui-scripts]
+ big-parental-controls = "big_parental_controls.__main__:main"
+ 

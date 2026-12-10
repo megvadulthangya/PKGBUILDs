@@ -3,7 +3,7 @@
 # Contributor: Bernhard Landauer <bernhard@manjaro.org>
 
 pkgname=manjaro-kde-settings
-pkgver=20261206
+pkgver=20261210
 pkgrel=1
 epoch=1
 pkgdesc="Manjaro Linux KDE settings"
@@ -20,9 +20,9 @@ depends=(
 )
 optdepends=('sddm-breath-theme')
 install="$pkgname.install"
-_commit=91a8f2f2e56cbac025507a81ff1b72474170f975
+_commit=5205d64283a325a1f759fb94b7bee82b9bada20d
 source=("git+https://code.manjaro.org/profiles/manjaro-kde-settings.git#commit=${_commit}")
-sha256sums=('2d5cdc99b8ed34b8b69faec962a2ef074380008dfeebd210c54056f8b3d15bc6')
+sha256sums=('bdefda57d0668c7ee8d25fe6b8403f06d612976b525d523840d115a8c9e3d302')
 
 pkgver() {
   cd "$pkgname"

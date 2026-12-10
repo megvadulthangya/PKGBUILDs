@@ -4,8 +4,8 @@
 # Contributor: Patrick Brisbin <pbrisbin@gmail.com>
 
 pkgname=manjaro-downgrade
-pkgver=3.2
-pkgrel=2
+pkgver=3.3.1
+pkgrel=1
 pkgdesc="Bash script for downgrading one or more packages to a version in your cache or the M.L.A."
 arch=('any')
 url="https://codeberg.org/Ste74/manjaro-downgrade"
@@ -23,4 +23,4 @@ package() {
   make DESTDIR="$pkgdir" PREFIX=/usr install
 }
 
-sha256sums=('2f518503d54427d087f6959067acac3016d271a547a03320e3bc633421a6a1cf')
+sha256sums=('881b960ce427bac1194631a9759fa089088f56ec3fd0e2130ed231c3dbda8b21')

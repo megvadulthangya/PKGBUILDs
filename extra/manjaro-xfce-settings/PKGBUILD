@@ -8,7 +8,7 @@ pkgname=(
   'manjaro-xfce-minimal-settings'
 )
 pkgbase=manjaro-xfce-settings
-pkgver=20261206
+pkgver=20261210
 pkgrel=1
 pkgdesc="Manjaro Linux Xfce settings"
 arch=('any')
@@ -26,13 +26,13 @@ depends=('breeze-cursors5'
          'qt6ct'
          'xcape')
 makedepends=('git')
-_commit=db8a906b7abf87b1d638f67136cc0bfe1a410123  # branch/master
+_commit=4a4c506ca2e4040ed77ff010bfc7590d31b736d7
 source=("git+$url.git#commit=${_commit}"
         "${pkgbase}.hook"
         'mxs-bgd-sym'
         'xfce-pbw.sh'
         'xfce-panel-workaround.desktop')
-sha256sums=('2e51f3f6b314dcf0bdb96bf3c78b8811d5bfd4648d2e4aa516218362c00372f9'
+sha256sums=('c189019515ecc83ee6ee9cf1a6f88f35c6b93b1c18030cbdd5ad14a4745f8532'
             'b18b45c0b88a4e282aa7f75caa5ab245443beba5de004042df3cf7361c1e4a2e'
             '03770c4735b588bdee49f7e1e5d73d8500524d875603c473bdf0f4ffb862c152'
             'c2a09b24e47df963fae456df3286e0f1525eb16b48da5a020579e788037631da'

@@ -1,0 +1,30 @@
+From 046e999a15b04fec3d2cdae67eb5025f128af8eb Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Thu, 10 Dec 2026 22:38:21 +0100
+Subject: [PATCH] Fix Show Apps icon colors in normal view
+
+Apply the white icon color and transparent hover background only
+when the overview is visible, allowing the Show Apps icon to
+follow the current theme in the normal panel. This fixes the icon
+appearing white and becoming difficult to see on light panels.
+---
+ src/stylesheet.css | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/stylesheet.css b/src/stylesheet.css
+index 5addaaa9..33694852 100644
+--- a/src/stylesheet.css
++++ b/src/stylesheet.css
+@@ -52,10 +52,10 @@
+ .dashtopanelMainPanel .dash-item-container .show-apps:hover {
+ 	background-color: rgba(238, 238, 238, 0.1);
+ }
+-.dashtopanelMainPanel .dash-item-container .show-apps .overview-icon {
++.dashtopanelMainPanel:overview .dash-item-container .show-apps .overview-icon {
+ 	color: #FFF;
+ }
+-.dashtopanelMainPanel .dash-item-container .show-apps:hover .overview-icon {
++.dashtopanelMainPanel:overview .dash-item-container .show-apps:hover .overview-icon {
+ 	background: none;
+ }
+ 

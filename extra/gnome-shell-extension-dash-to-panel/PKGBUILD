@@ -4,7 +4,7 @@
 
 pkgname=gnome-shell-extension-dash-to-panel
 pkgver=74
-pkgrel=1
+pkgrel=2
 pkgdesc="Extension for GNOME shell to combine the dash and main panel"
 arch=('any')
 url="https://github.com/home-sweet-gnome/dash-to-panel"
@@ -12,20 +12,28 @@ license=('GPL-2.0-or-later')
 depends=('gnome-shell')
 makedepends=('git')
 source=("git+https://github.com/home-sweet-gnome/dash-to-panel.git#tag=v$pkgver"
-        'fix-crash-on-close.patch'
-        'fix-crash-on-shutdown.patch')
+        'apps-icon-light-style.patch'
+        'disable-panel-window-drag.patch'
+        'overview-panel.patch')
 sha256sums=('a4f785c7fedc71081848cf650f43870f4dc286be083661e29e41f2e241f16045'
-            '769621b453722543cdda0781bad73030adb6b37c5a6b773a698346708714f85f'
-            '4cd889549436fdaef40095247a27a533a5021be1320e5dbe5d60e027c94630db')
+            'a4d3673f14c8bcee1daef1784ff418a3ea7f829af0b445d7988b569fd973a0d9'
+            'c87720c0fe90e719950a76c028ad2f7d7f1a04d550e23b8957b8d49d39d80740'
+            '249a4f1093c4d7f097bca102893d488921454b090b2812ac68d41cf6492dc7e6')
 
 prepare() {
   cd dash-to-panel
 
-  # https://github.com/home-sweet-gnome/dash-to-panel/pull/1969
-  git apply -3 ../fix-crash-on-close.patch
+  # Add option to disable window dragging from empty panel areas
+  # https://github.com/home-sweet-gnome/dash-to-panel/pull/2610
+  git apply -3 ../disable-panel-window-drag.patch
 
-  # https://github.com/home-sweet-gnome/dash-to-panel/pull/2134
-  git apply -3 ../fix-crash-on-shutdown.patch
+  # Fix Show Apps icon colors in normal view
+  # https://github.com/home-sweet-gnome/dash-to-panel/pull/2611
+  git apply -3 ../apps-icon-light-style.patch
+
+  # Fix panel background in overview
+  # https://github.com/home-sweet-gnome/dash-to-panel/pull/2612
+  git apply -3 ../overview-panel.patch
 }
 
 build() {

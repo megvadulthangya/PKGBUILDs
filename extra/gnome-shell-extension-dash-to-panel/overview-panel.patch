@@ -1,0 +1,56 @@
+From 4fe2376473b8baac73948156e9848bce0ffb0bd1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Thu, 10 Dec 2026 23:54:21 +0100
+Subject: [PATCH] Fix panel background in overview
+
+When using a light theme, the panel background remains light in the
+overview, but GNOME Shell switches panel button foreground colors to light,
+making the icons difficult to see.
+
+Make the panel background transparent and disable the custom gradient while
+the overview is visible, matching GNOME Shell's default panel behavior.
+Restore the configured background opacity and gradient when the overview is
+closed.
+---
+ src/transparency.js | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/src/transparency.js b/src/transparency.js
+index 5acdd0f7..2c6a53ba 100644
+--- a/src/transparency.js
++++ b/src/transparency.js
+@@ -54,7 +54,11 @@ export const DynamicTransparency = class {
+   _bindSignals() {
+     this._signalsHandler.add(
+       [Utils.getStageTheme(), 'changed', () => this._updateAllAndSet()],
+-      [Main.overview, ['showing', 'hiding'], () => this._updateAlphaAndSet()],
++      [
++        Main.overview,
++        ['showing', 'hiding'],
++        () => (this._updateAlphaAndSet(), this._updateGradientAndSet()),
++      ],
+       [
+         SETTINGS,
+         ['changed::trans-use-custom-bg', 'changed::trans-bg-color'],
+@@ -176,9 +180,10 @@ export const DynamicTransparency = class {
+   }
+ 
+   _updateAlpha(themeBackground) {
+-    if (
++    if (Main.overview.visibleTarget) {
++      this.alpha = 0
++    } else if (
+       this._windowOverlap &&
+-      !Main.overview.visibleTarget &&
+       SETTINGS.get_boolean('trans-use-dynamic-opacity')
+     ) {
+       this.alpha = SETTINGS.get_double('trans-dynamic-anim-target')
+@@ -223,7 +228,7 @@ export const DynamicTransparency = class {
+   _updateGradient() {
+     this._gradientStyle = ''
+ 
+-    if (SETTINGS.get_boolean('trans-use-custom-gradient')) {
++    if (!Main.overview.visibleTarget && SETTINGS.get_boolean('trans-use-custom-gradient')) {
+       this._gradientStyle +=
+         'background-gradient-direction: ' +
+         (this._dtpPanel.geom.vertical ? 'horizontal;' : 'vertical;') +

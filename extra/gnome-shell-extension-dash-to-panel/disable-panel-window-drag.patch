@@ -1,0 +1,142 @@
+From 7113bb08e0988f268217676534463f2ce65d0e3f Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Thu, 10 Dec 2026 21:19:26 +0100
+Subject: [PATCH] Add option to disable window dragging from empty panel areas
+
+Allow users to prevent clicks and drags on empty panel areas from
+activating or moving maximized windows.
+
+Add a corresponding switch to the Fine-Tune preferences.
+---
+ ...shell.extensions.dash-to-panel.gschema.xml |  5 ++++
+ src/panel.js                                  | 24 +++++++++++++++++++
+ src/prefs.js                                  |  7 ++++++
+ ui/SettingsFineTune.ui                        | 11 +++++++++
+ 4 files changed, 47 insertions(+)
+
+diff --git a/schemas/org.gnome.shell.extensions.dash-to-panel.gschema.xml b/schemas/org.gnome.shell.extensions.dash-to-panel.gschema.xml
+index 29493475..b3a6982d 100644
+--- a/schemas/org.gnome.shell.extensions.dash-to-panel.gschema.xml
++++ b/schemas/org.gnome.shell.extensions.dash-to-panel.gschema.xml
+@@ -235,6 +235,11 @@
+       <summary>Panel menu buttons require click</summary>
+       <description>Whether to activate the panel menu buttons on hover or on click</description>
+     </key>
++    <key type="b" name="disable-panel-window-drag">
++      <default>false</default>
++      <summary>Ignore maximized windows on empty panel areas</summary>
++      <description>Whether to prevent empty panel clicks from activating or dragging maximized windows</description>
++    </key>
+     <key type="b" name="stockgs-force-hotcorner">
+       <default>false</default>
+       <summary>Force hot corner</summary>
+diff --git a/src/panel.js b/src/panel.js
+index 07194778..22e4e273 100644
+--- a/src/panel.js
++++ b/src/panel.js
+@@ -194,6 +194,9 @@ export const Panel = GObject.registerClass(
+         })
+       }
+ 
++      this._clickGesture = !isStandalone ? this.panel._clickGesture : null
++      this._clickGestureEnabled = this._clickGesture?.get_enabled() ?? false
++
+       this.geom = this.getGeometry()
+ 
+       // Create a wrapper around the real showAppsIcon in order to add a popupMenu. Most of
+@@ -373,6 +376,7 @@ export const Panel = GObject.registerClass(
+       )
+ 
+       this._bindSettingsChanges()
++      this._updateWindowDragGesture()
+ 
+       this.panelStyle.enable(this)
+ 
+@@ -413,6 +417,9 @@ export const Panel = GObject.registerClass(
+     }
+ 
+     disable() {
++      if (this._clickGesture)
++        this._clickGesture.set_enabled(this._clickGestureEnabled)
++
+       this.panelStyle.disable()
+ 
+       this._timeoutsHandler.destroy()
+@@ -665,6 +672,11 @@ export const Panel = GObject.registerClass(
+           ],
+           () => this._setShowDesktopButtonStyle(),
+         ],
++        [
++          SETTINGS,
++          'changed::disable-panel-window-drag',
++          () => this._updateWindowDragGesture(),
++        ],
+         [
+           DESKTOPSETTINGS,
+           'changed::clock-format',
+@@ -687,6 +699,15 @@ export const Panel = GObject.registerClass(
+       }
+     }
+ 
++    _updateWindowDragGesture() {
++      if (this._clickGesture) {
++        this._clickGesture.set_enabled(
++          this._clickGestureEnabled &&
++            !SETTINGS.get_boolean('disable-panel-window-drag'),
++        )
++      }
++    }
++
+     _setPanelMenu(propName, constr, container) {
+       if (!this.statusArea[propName]) {
+         this.statusArea[propName] = this._getPanelMenu(propName, constr)
+@@ -1255,6 +1276,9 @@ export const Panel = GObject.registerClass(
+         }
+       }
+ 
++      if (SETTINGS.get_boolean('disable-panel-window-drag'))
++        return Clutter.EVENT_PROPAGATE
++
+       let params = this.geom.vertical
+         ? [stageY, 'y', 'height']
+         : [stageX, 'x', 'width']
+diff --git a/src/prefs.js b/src/prefs.js
+index cf703459..b606aacb 100644
+--- a/src/prefs.js
++++ b/src/prefs.js
+@@ -3832,6 +3832,13 @@ const Preferences = class {
+       Gio.SettingsBindFlags.DEFAULT,
+     )
+ 
++    this._settings.bind(
++      'disable-panel-window-drag',
++      this._builder.get_object('disable_panel_window_drag_switch'),
++      'active',
++      Gio.SettingsBindFlags.DEFAULT,
++    )
++
+     this._settings.bind(
+       'stockgs-force-hotcorner',
+       this._builder.get_object('stockgs_hotcorner_switch'),
+diff --git a/ui/SettingsFineTune.ui b/ui/SettingsFineTune.ui
+index d77ef53d..5d3fd938 100644
+--- a/ui/SettingsFineTune.ui
++++ b/ui/SettingsFineTune.ui
+@@ -186,6 +186,17 @@
+             </child>
+           </object>
+         </child>
++        <child>
++          <object class="AdwActionRow">
++            <property name="subtitle" translatable="yes">Do not activate or drag maximized windows by clicking or dragging an empty area of the panel</property>
++            <property name="title" translatable="yes">Ignore maximized windows on empty panel areas</property>
++            <child>
++              <object class="GtkSwitch" id="disable_panel_window_drag_switch">
++                <property name="valign">center</property>
++              </object>
++            </child>
++          </object>
++        </child>
+         <child>
+           <object class="AdwActionRow">
+             <property name="title" translatable="yes">Force Activities hot corner on primary monitor</property>

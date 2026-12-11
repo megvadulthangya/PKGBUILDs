@@ -10,16 +10,16 @@ pkgname=(
   'manjaro-live-portable-efi'
 )
 pkgbase=manjaro-live
-pkgver=20261130
-pkgrel=2
+pkgver=20261211
+pkgrel=1
 pkgdesc="Manjaro Linux live session"
 arch=('any')
 url="https://code.manjaro.org/tools/manjaro-tools-livecd"
 license=('GPL-3.0-or-later')
 makedepends=('git')
-_commit=210d7f48d1e6d20c80c14972ecdd3a8c45d6fe32
+_commit=ed7ef8f6aed5a490558f5c9aa1fc7f70505df8a4
 source=("git+https://code.manjaro.org/tools/manjaro-tools-livecd.git#commit=${_commit}")
-sha256sums=('a9b41b107cff7c9c1239121fdb4ca5e28949697f024a00a04823353af0ea4ece')
+sha256sums=('3773e014944e3b05397f5d61511c8e62c9951da7aa12c0cf60b9574747d8de0b')
 
 pkgver() {
   cd manjaro-tools-livecd
@@ -54,6 +54,7 @@ package_manjaro-live-systemd() {
   pkgdesc="Manjaro Linux live systemd units"
   depends=(
     'manjaro-live-base'
+    'networkmanager'
     'systemd'
   )
 

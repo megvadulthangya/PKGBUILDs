@@ -1,10 +1,10 @@
 post_install() {
-  if [ ! -e /var/lib/sddm/.config/kdeglobals ]; then
-      install -d -o sddm -g sddm /var/lib/sddm/.config/
-      install -D -o sddm -g sddm /etc/skel/.config/kdeglobals /var/lib/sddm/.config/kdeglobals
-  fi
   if [ -e /etc/sddm.conf ]; then
-      sed -i -e 's/Current=breath2/Current=breath/g' /etc/sddm.conf
+    sed -i -e 's/Current=breath2/Current=breath/g' /etc/sddm.conf
+    if [ ! -e /var/lib/sddm/.config/kdeglobals ]; then
+        install -d -o sddm -g sddm /var/lib/sddm/.config/
+        install -D -o sddm -g sddm /etc/skel/.config/kdeglobals /var/lib/sddm/.config/kdeglobals
+    fi
   fi
 }
 

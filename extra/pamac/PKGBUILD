@@ -3,13 +3,13 @@
 # Contributor: Guillaume Benoit <guillaume@manjaro.org>
 # Contributor: Helmut Stult
 
-pkgbase=pamac
 pkgname=(
   'pamac-gtk'
   'pamac-gnome-integration'
 )
-pkgver=12.0.0
-pkgrel=2
+pkgbase=pamac
+pkgver=12.0.1
+pkgrel=1
 pkgdesc="A Package Manager based on libalpm with AUR and Appstream support (GTK4)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"
@@ -37,11 +37,9 @@ makedepends=(
 checkdepends=('desktop-file-utils')
 options=('debug')
 source=("git+https://github.com/manjaro/pamac.git#tag=$pkgver")
-sha256sums=('01ca2514ea9ba93aab4a474b4059f8b5aed899742e2b05ffbaeb867ed1eb9601')
+sha256sums=('fc19a87be6d51081e6fb835e6bc949ba88872850ab5af2b33eb65cbc29489503')
 
 _backports=(
-  00c21efda7806bdc229bd2ff7e7f8f9be57439a5
-  f527a9e9b5ce871e61d5e6b00a1d5e7ffde5dc36
 )
 
 _reverts=(
@@ -105,10 +103,7 @@ package_pamac-gtk() {
     'libpamac-snap-plugin: Snap support'
     'xapp: Tray icon in Cinnamon Wayland sessions'
   )
-  provides=(
-    'libpamac-gtk.so'
-    'pamac'
-  )
+  provides=('libpamac-gtk.so')
   conflicts=('pamac-gtk3')
   install="$pkgname.install"
 

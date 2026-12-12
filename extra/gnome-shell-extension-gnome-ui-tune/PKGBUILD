@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
 
 pkgname=gnome-shell-extension-gnome-ui-tune
-pkgver=1.13.0
+pkgver=1.13.1
 pkgrel=1
 pkgdesc="Tunes GNOME Overview UI to make it more usable."
 arch=('any')
@@ -13,7 +13,7 @@ makedepends=(
   'jq'
 )
 source=("git+https://github.com/axxapy/gnome-ui-tune.git#tag=v$pkgver")
-sha256sums=('54e34d59e3528aa7de107ec6475e0ffb56e0cb9bd46d62ea676d349c16ad3d19')
+sha256sums=('4cbbe48651f5a200f0abc64c42a2ac8a06dece751777669a601f379ad0c2692a')
 
 build() {
   cd gnome-ui-tune

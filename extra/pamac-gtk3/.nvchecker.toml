@@ -1,0 +1,7 @@
+[pamac-gtk3]
+source = "git"
+git = "https://github.com/manjaro/pamac.git"
+branch = "gtk3"
+prefix = "v"
+include_regex = "v10.*"
+exclude_regex = "v10.9.*"

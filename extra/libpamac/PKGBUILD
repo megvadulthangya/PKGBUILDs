@@ -2,15 +2,15 @@
 # Contributor: Philip Müller <philm@manjaro.org>
 # Contributor: Helmut Stult
 
-pkgbase=libpamac
 pkgname=(
   'libpamac'
   'libpamac-snap-plugin'
   'libpamac-flatpak-plugin'
 #  'libpamac-aur-plugin'
 )
-pkgver=12.0.0
-pkgrel=3
+pkgbase=libpamac
+pkgver=12.0.1
+pkgrel=1
 pkgdesc="Library for Pamac package manager based on libalpm"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/libpamac"
@@ -37,7 +37,7 @@ makedepends=(
 options=('debug')
 source=("git+https://github.com/manjaro/libpamac.git#tag=$pkgver"
         'pamac.conf.patch')
-sha256sums=('051e1101ef03b3ff161d6f934f49dfdc46e6661f6dfeabcc01879e189ee9979d'
+sha256sums=('c2cd792f5f0ca4147a5ee9675b7a72b9f1c38ea9b7808dec4833996556bf15aa'
             'f7ea8afdcfa42787511033f22c6892565d68df1106cb779b19927c4283f5b154')
 
 _backports=(

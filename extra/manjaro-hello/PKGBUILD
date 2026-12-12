@@ -4,7 +4,7 @@
 
 pkgname=manjaro-hello
 pkgver=0.8.4
-pkgrel=1
+pkgrel=2
 pkgdesc="A tool providing access to documentation and support for new Manjaro users."
 url="https://code.manjaro.org/applications/manjaro-hello"
 arch=('any')
@@ -29,6 +29,8 @@ validpgpkeys=('688E8F82879D0E25CE541426150C200743ED46D8') # Mark Wagie <mark@man
 prepare() {
   cd "$pkgname"
 
+  # Hide System Recovery button by default (only live systems)
+  git cherry-pick -n 9166740a0050a149e47d351e8db1a716393b5cbc
 }
 
 check() {

@@ -3,8 +3,8 @@
 # Contributor: Helmut Stult
 
 pkgname=pamac-gtk3
-pkgver=10.8.0
-pkgrel=2
+pkgver=10.8.1
+pkgrel=1
 pkgdesc="A Package Manager based on libalpm with AUR and Appstream support (GTK3)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"
@@ -27,9 +27,9 @@ makedepends=(
 )
 checkdepends=('desktop-file-utils')
 optdepends=(
-  # 'libpamac-aur-plugin: for AUR support'
-  'libpamac-flatpak-plugin: for Flatpak support'
-  'libpamac-snap-plugin: for Snap support'
+  # 'libpamac-aur-plugin: AUR support'
+  'libpamac-flatpak-plugin: Flatpak support'
+  'libpamac-snap-plugin: Snap support'
 )
 provides=(
   'libpamac-gtk.so'
@@ -38,7 +38,7 @@ provides=(
 conflicts=('pamac-gtk')
 options=('debug')
 source=("git+https://github.com/manjaro/pamac.git#tag=v$pkgver")
-sha256sums=('952e9fbda0b64547512d19aceccbb763e4b00246beea2299d2b9dfee4eb6baa7')
+sha256sums=('b382a2e2f954210184e74a0c084f518fe9d59e2166291e1b5c5e54f54769b2b2')
 
 _backports=(
 )
@@ -80,7 +80,8 @@ build() {
 
 check() {
   cd pamac
-  desktop-file-validate data/applications/*.desktop || :
+  desktop-file-validate data/applications/org.manjaro.pamac.manager.desktop || :
+  desktop-file-validate data/applications/pamac-installer.desktop
 }
 
 package() {

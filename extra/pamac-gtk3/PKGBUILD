@@ -5,7 +5,7 @@
 
 pkgname=pamac-gtk3
 pkgver=10.8.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Graphical Package Manager with ALPM, AUR, AppStream, Flatpak and Snap support (Legacy)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"
@@ -38,10 +38,8 @@ provides=(
 )
 conflicts=('pamac-gtk')
 options=('debug')
-_commit=f03d98063df260585892da87057dd5ae2d6a200e
-source=("git+https://github.com/manjaro/pamac.git#commit=${_commit}")
-# source=("git+https://github.com/manjaro/pamac.git#tag=v$pkgver")
-sha256sums=('b382a2e2f954210184e74a0c084f518fe9d59e2166291e1b5c5e54f54769b2b2')
+source=("git+https://github.com/manjaro/pamac.git#tag=v$pkgver")
+sha256sums=('1a971e0670cdc8565bda214e5fcfbb10ea6710f6e7dc0a4630da15bc0359eb98')
 
 _backports=(
 )

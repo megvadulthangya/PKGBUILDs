@@ -9,7 +9,7 @@ pkgname=(
 )
 pkgbase=pamac
 pkgver=12.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Graphical Package Manager with ALPM, AUR, AppStream, Flatpak and Snap support"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"

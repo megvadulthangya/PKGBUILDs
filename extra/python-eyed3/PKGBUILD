@@ -5,7 +5,7 @@
 
 pkgname=python-eyed3
 _name=eyeD3
-pkgver=0.9.10
+pkgver=0.9.11
 pkgrel=1
 epoch=1
 pkgdesc="A Python module and program for processing information about mp3 files"
@@ -27,13 +27,13 @@ checkdepends=(
   'python-pytest'
 )
 optdepends=(
-  'python-pillow: art plugin'
-  'python-requests: art plugin'
-  'python-yaml: yaml plugin'
-  'python-pylast: art plugin'
+  'python-pillow: Art plugin'
+  'python-requests: Art plugin'
+  'python-yaml: YAML plugin'
+  'python-pylast: LastFM plugin'
 )
 source=("$_name-$pkgver.tar.gz::https://github.com/nicfit/eyeD3/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b38d98208160fce9f22007df04b6f7a6f08e340f959a945b8e601f161986c898')
+sha256sums=('c719e41d4167e15d608b215d184f99c2848fcf3db9a33b717f8aa31110c6937b')
 
 build() {
   cd "$_name-$pkgver"
@@ -44,7 +44,9 @@ check() {
   cd "$_name-$pkgver"
   python -m venv --clear --without-pip --system-site-packages test-env
   test-env/bin/python -m installer dist/*.whl
-  test-env/bin/python -I -m pytest
+
+  # OSError: file not found: tests/data/id3_chapters_example.mp3
+  test-env/bin/python -I -m pytest -k "not test_tag"
 }
 
 package() {

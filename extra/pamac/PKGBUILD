@@ -9,8 +9,8 @@ pkgname=(
 )
 pkgbase=pamac
 pkgver=12.0.1
-pkgrel=1
-pkgdesc="A Package Manager based on libalpm with AUR and Appstream support (GTK4)"
+pkgrel=2
+pkgdesc="Graphical Package Manager with ALPM, AUR, AppStream, Flatpak and Snap support"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"
 license=('GPL-3.0-or-later')
@@ -116,7 +116,7 @@ package_pamac-gtk() {
 }
 
 package_pamac-gnome-integration() {
-  pkgdesc="Pamac GNOME integration"
+  pkgdesc="Pamac Software Updates integration on GNOME"
   depends=('pamac-gtk')
   conflicts=('gnome-software')
 

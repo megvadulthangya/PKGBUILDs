@@ -1,11 +1,12 @@
-# Maintainer: Guillaume Benoit <guillaume@manjaro.org>
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Guillaume Benoit <guillaume@manjaro.org>
 # Contributor: Philip Müller <philm@manjaro.org>
 # Contributor: Helmut Stult
 
 pkgname=pamac-gtk3
 pkgver=10.8.1
 pkgrel=1
-pkgdesc="A Package Manager based on libalpm with AUR and Appstream support (GTK3)"
+pkgdesc="Graphical Package Manager with ALPM, AUR, AppStream, Flatpak and Snap support (Legacy)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"
 license=('GPL-3.0-or-later')
@@ -80,8 +81,7 @@ build() {
 
 check() {
   cd pamac
-  desktop-file-validate data/applications/org.manjaro.pamac.manager.desktop || :
-  desktop-file-validate data/applications/pamac-installer.desktop
+  desktop-file-validate data/applications/*.desktop || :
 }
 
 package() {
@@ -89,6 +89,6 @@ package() {
 
   meson install -C build --no-rebuild --destdir "$pkgdir"
 
-  # remove GNOME Shell extension
-  rm -rfv "$pkgdir/usr/share/gnome-shell/extensions/"
+  # remove GNOME Shell extension & search provider
+  rm -rfv "$pkgdir/usr/share/gnome-shell/"
 }

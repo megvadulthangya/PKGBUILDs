@@ -5,8 +5,8 @@
 # Contributor: Nate Simon <njsimon10@gmail.com>
 
 pkgname=xviewer
-pkgver=3.4.20
-pkgrel=1.0
+pkgver=3.4.21
+pkgrel=0.1
 pkgdesc="Simple image viewer"
 arch=('x86_64')
 url="https://github.com/linuxmint/xviewer"
@@ -54,7 +54,7 @@ optdepends=(
   'yelp: for viewing the help manual'
 )
 source=("git+https://github.com/linuxmint/xviewer.git#tag=$pkgver")
-sha256sums=('a56b9cfca90e108f8fd9a22654fdc17e8c3d74c9c4a60b38c7370fa536b64b9f')
+sha256sums=('a64e8870d15a2b6a3b49deb2d7ad9cf6acc8d605da7abd318481dc10b10b3e5d')
 
 build() {
   arch-meson "$pkgname" build

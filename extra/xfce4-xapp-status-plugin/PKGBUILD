@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
 
 pkgname=xfce4-xapp-status-plugin
-pkgver=0.4.7
+pkgver=0.4.8
 pkgrel=1
 pkgdesc="XappStatus panel applet for Xfce4"
 arch=('x86_64')
@@ -15,13 +15,13 @@ depends=(
 )
 makedepends=('meson')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('9a0c1aa912197131afe74297c80ddb000b9b8d1a642a9247428892ccfc04d9ff')
+sha256sums=('ed4216b1e9edee87ff24600be88cb1e3e96306f61d9f4cd08508b44944f535f4')
 
 prepare() {
   cd "$pkgname-$pkgver"
 
   # panel-applets icon only available in mint-y-icons
-  # Use matching cs-applets icon available in papirus-icon-theme
+  # Use matching cs-applets icon available in papirus-icon-theme and others
   sed -i 's/Icon=panel-applets/Icon=cs-applets/g' plugin/xapp-status-plugin.desktop.in
 }
 

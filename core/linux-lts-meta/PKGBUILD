@@ -1,5 +1,5 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dot]org>
 # Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Philip Müller <philm[at]manjaro[dot]org>
 
 pkgname=(
   'linux-lts-meta'

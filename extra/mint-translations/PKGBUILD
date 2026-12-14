@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
 
 pkgname=mint-translations
-pkgver=2026.11.25
+pkgver=2026.12.14
 pkgrel=1
 pkgdesc="Translation files for some Linux Mint programs"
 arch=('any')
@@ -9,7 +9,7 @@ url="https://github.com/linuxmint/mint-translations"
 license=('GPL-3.0-or-later')
 source=("http://packages.linuxmint.com/pool/main/m/${pkgname}/${pkgname}_${pkgver}.tar.xz")
 noextract=("${pkgname}_${pkgver}.tar.xz")
-sha256sums=('09ce6bc97f6389e184d865247fd5b6b8b0eba3f82b736d909dff9921e9179d53')
+sha256sums=('a7d429cc2d0b3a286db9cf5f2748bf1550f057d2baa191cefcf0388b53ae9ec1')
 
 prepare() {
   mkdir -p "$pkgname-$pkgver"

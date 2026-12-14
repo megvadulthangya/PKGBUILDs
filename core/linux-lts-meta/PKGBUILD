@@ -1,8 +1,11 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dot]org>
 # Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Philip Müller <philm[at]manjaro[dot]org>
 
+pkgname=(
+  'linux-lts-meta'
+  'linux-lts-headers-meta'
+)
 pkgbase=linux-lts-meta
-pkgname=('linux-lts-meta' 'linux-lts-headers-meta')
 pkgdesc="Manjaro LTS kernel meta package"
 pkgver=6.1
 _pkgver="${pkgver//./}"
@@ -16,8 +19,8 @@ _eol=(
   '414'
   '419'
   '54'
-  '510' ## Dec 2026 Note: doesn't compile zfs-module
-  '515' ## Dec 2026 Note: doesn't compile with GCC16
+  '510'
+  '515'
 #  '61' ## Dec 2027
 #  '66' ## Dec 2027
 #  '612 ## Dec 2028

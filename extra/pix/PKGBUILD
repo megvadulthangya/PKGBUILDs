@@ -3,7 +3,7 @@
 # Contributor: Nate Simon <njsimon10@gmail.com>
 
 pkgname=pix
-pkgver=3.4.14
+pkgver=3.4.15
 pkgrel=1
 pkgdesc="Image viewer and browser utility."
 arch=('x86_64')
@@ -48,7 +48,7 @@ optdepends=(
 )
 checkdepends=('desktop-file-utils')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('9e179f42c10d6b21ada7d8767b22314246fe34669b795bc81d52ffb01852b6db')
+sha256sums=('c5798d0247b30f7733dae782163df96eb1e7bf7a0d70e6d39c56e1f832d06c00')
 
 build() {
 

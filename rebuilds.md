@@ -61,6 +61,11 @@ hwinfo
 - manjaro-settings-manager-qt6
 - mhwd
 
+kpmcore
+
+- calamares
+- calamares-git
+
 
 libjxl
 

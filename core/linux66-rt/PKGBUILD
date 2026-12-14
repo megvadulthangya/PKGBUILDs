@@ -4,8 +4,8 @@
 pkgbase=linux66-rt
 pkgname=("$pkgbase" "$pkgbase-headers")
 _basekernel=6.6
-_sub=163
-_rtpatchver=rt85
+_sub=164
+_rtpatchver=rt86
 _basever=${pkgbase//linux}
 _kernelname=-MANJARO
 if [[ "$_sub" == "0" ]]; then
@@ -13,7 +13,7 @@ if [[ "$_sub" == "0" ]]; then
 else
     _pkgver=${_basekernel}.${_sub}
 fi
-pkgver=6.6.163_rt85
+pkgver=6.6.164_rt86
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org"
@@ -36,12 +36,12 @@ source=("https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${_basekernel}.tar.x
 _srcdir="linux-${_basekernel}"
 
 sha256sums=('d926a06c63dd8ac7df3f86ee1ffc2ce2a3b81a2d168484e76b5b389aba8e56d0'
-            'de6833b52698dcae26acd3f9f7304553bbea2cf498bf68b1870a2717989bbc27'
+            '5d080e26cbaabe7ea842be15334ba9565e75068a00529566f24dbfd1d7daf12f'
             '05f04019d4a2ee072238c32860fa80d673687d84d78ef436ae9332b6fb788467'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             'b88d42565ce771cb6c8f98b7c05aada6b8024578a1985e5772dc5a2d07facee0'
-            'aa9c328ae93c3b8b656f2532dede540140a9675704e563ce3e8a0f824a5f2979'
-            '69de6938877e4dabb5bea50a0b32b14608732afae6bed60b5f5c0ddc68bb48f5')
+            '5436f9c316100e1b42633494f02a03d1037a79836bda614962804eb63ef26438'
+            '458db160737932e23328fb03f87642c8395597dfd0f79b7a42a3b469220108d7')
 if [[ ! "$_sub" == "0" ]]; then
   source+=("$url/pub/linux/kernel/v6.x/patch-${_pkgver}.xz")
 fi

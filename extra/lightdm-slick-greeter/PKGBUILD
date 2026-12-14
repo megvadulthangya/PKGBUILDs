@@ -14,7 +14,7 @@
 
 pkgname=lightdm-slick-greeter
 _pkgname=${pkgname#lightdm-}
-pkgver=2.2.13
+pkgver=2.2.14
 pkgrel=1
 pkgdesc="A slick-looking LightDM greeter"
 arch=('x86_64')
@@ -25,9 +25,11 @@ depends=(
   'freetype2'
   'gtk3'
   'libcanberra'
+  'libx11'
   'libxext'
   'lightdm'
   'pixman'
+  'python'
   'python-gobject'
   'xapp'
   'xapp-symbolic-icons'
@@ -43,7 +45,7 @@ optdepends=(
   'onboard: On-screen keyboard'
 )
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('31bf223c7b5a3e61e9b6a700f1052f69101fe02ee16e165c03f308606bbea379')
+sha256sums=('b1420c2a54f88315ac948a3c899b304637ea2b9ae18c20e3d3e55439b427c5c7')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"

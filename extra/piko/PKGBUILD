@@ -1,8 +1,12 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
 
-pkgname=piko
-pkgver=1.0.0
-pkgrel=2
+pkgname=(
+  'piko'
+  'piko-gui'
+)
+pkgbase=piko
+pkgver=1.1.0
+pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
 url="https://github.com/guinux/piko"
@@ -13,30 +17,57 @@ depends=(
   'libgcc'
   'libgpg-error'
   'libseccomp'
+  'polkit'
   'zstd'
 )
 makedepends=(
   'git'
+  'gtk4'
+  'just'
+  'libadwaita'
   'rust'
 )
+checkdepends=('desktop-file-utils')
 source=("git+https://github.com/guinux/piko.git#tag=v$pkgver")
-sha256sums=('9739073201035519cc3c8cbf8245ecd600e76f67b4aba096a274ea43d7f92865')
+sha256sums=('4d7c07f874f88afd4193e27863e6f29959db48b8ddaca55d461c19e48cc92e74')
 
 prepare() {
-  cd "$pkgname"
+  cd "$pkgbase"
   cargo fetch --locked --target host-tuple
 }
 
 build() {
-  cd "$pkgname"
+  cd "$pkgbase"
   CFLAGS+=" -ffat-lto-objects"
   export ZSTD_SYS_USE_PKG_CONFIG=1
   export CARGO_TARGET_DIR=target
-  cargo build --frozen --release -p "$pkgname"
+  just build --frozen
 }
 
-package() {
-  cd "$pkgname"
-  install -Dm755 "target/release/${pkgname%-git}" -t "$pkgdir/usr/bin/"
+check() {
+  cd "$pkgbase"
+  desktop-file-validate "crates/$pkgbase-gui/data/org.manjaro.Piko.desktop"
+}
+
+package_piko() {
+  pkgdesc+=" (daemon and CLI)"
+
+  cd "$pkgbase"
+  just destdir="$pkgdir" _piko-copy _daemon-copy _updates-copy
+
+  install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
+
+package_piko-gui() {
+  pkgdesc+=" (desktop application)"
+  depends=(
+    'gtk4'
+    'libadwaita'
+    'piko'
+  )
+
+  cd "$pkgbase"
+  just destdir="$pkgdir" _gui-copy
+
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }

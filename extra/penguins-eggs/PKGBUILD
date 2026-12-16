@@ -2,86 +2,64 @@
 # Contributor: Piero Proietti <piero.proietti@gmail.com>
 
 pkgname=penguins-eggs
-pkgver=26.11.26
-pkgrel=1
-pkgdesc="penguins-eggs universal Linux remastering"
+pkgver=26.12.15
+pkgrel=2
+_rel=1811
+pkgdesc="penguins-eggs universal Linux remastering (Go rewrite)"
 arch=('x86_64')
 url="https://penguins-eggs.net"
 license=('GPL3')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/pieroproietti/penguins-eggs/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('807ce3f805c24bf3756053954095b91fc8d688889750bb8de3a500565b893096')
-options=('!debug')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/pieroproietti/penguins-eggs/archive/refs/tags/v${pkgver}-${_rel}.tar.gz")
+sha256sums=('53734bab338d23da4dd9e3862a0630fb6b3f18b8160c34cf1a29579dbbad45b9')
+
 depends=(
     'arch-install-scripts'
     'btrfs-progs'
-    'curl'
     'dosfstools'
     'e2fsprogs'
     'efibootmgr'
-    'gnupg'
+    'erofs-utils'
+    'findutils'
     'grub'
+    'jq'
     'libarchive'
-    'libisoburn'
+    'lvm2'
+    'mkinitcpio-nfs-utils'
     'mtools'
+    'nbd'
+    'parted'
+    'procps-ng'
     'pv'
     'rsync'
     'squashfs-tools'
-    'sudo'
+    'util-linux'
+    'xdg-utils'
     'yq'
-    'manjaro-tools-iso'
 )
 makedepends=(
     'base-devel'
-    'go'
+    'gcc'
     'git'
+    'go'
+    'make'
 )
 optdepends=(
-    'bash-completion: for bash shell autocompletion'
-    'mkinitcpio-nfs-utils: for NFS boot support'
-    'nbd: for Network Block Device support'
-    'qemu-guest-agent: useful only if you run the tool inside a QEMU VM'
+    'bash-completion: eggs autocomplete'
+    'calamares: system installer GUI'
+    'zsh-completions: eggs autocomplete'
 )
 
+options=('!strip')
+
 build() {
-    cd "$pkgname-$pkgver"
-
-    export OA_BUILD_DIR="$srcdir/oa-build-dir"
-    export GOFLAGS="-trimpath" # used for remove reference to $srcdir
-
-    # Compiling build_oa + build_coa + docs
-    make build_oa build_coa docs
+    cd "$pkgname-${pkgver}${_rel:+-$_rel}"
+    make
 }
 
 package() {
-    cd "$pkgname-$pkgver"
+    cd "$pkgname-${pkgver}${_rel:+-$_rel}"
 
-    local build_dir="$srcdir/oa-build-dir"
-
-    # --- binary ---
-    install -Dm755 "$build_dir/oa"  "${pkgdir}/usr/bin/oa"
-    install -Dm755 "$build_dir/coa" "${pkgdir}/usr/bin/coa"
-    ln -s coa "${pkgdir}/usr/bin/eggs"
-
-    # --- config ---
-    install -Dm644 coa/pkg/assets/configs/custom.yaml         "${pkgdir}/etc/penguins-eggs.d/custom.yaml"
-    install -Dm644 coa/pkg/assets/configs/custom.exclude.list "${pkgdir}/etc/penguins-eggs.d/custom.exclude.list"
-
-    mkdir -p "${pkgdir}/etc/penguins-eggs.d/scripts"
-    cp -a coa/pkg/assets/configs/scripts/. "${pkgdir}/etc/penguins-eggs.d/scripts/"
-
-    mkdir -p "${pkgdir}/etc/penguins-eggs.d/brain.d"
-    cp -a coa/brain.d/. "${pkgdir}/etc/penguins-eggs.d/brain.d/"
-
-    # --- man page ---
-    for f in "$build_dir"/docs/man/*.1; do
-        [ -e "$f" ] && install -Dm644 "$f" "${pkgdir}/usr/share/man/man1/$(basename "$f")"
-    done
-
-    # --- completions ---
-    install -Dm644 "$build_dir/docs/completion/coa.bash"  "${pkgdir}/usr/share/bash-completion/completions/coa.bash"
-    install -Dm644 "$build_dir/docs/completion/coa.fish"  "${pkgdir}/usr/share/fish/vendor_completions.d/coa.fish"
-    install -Dm644 "$build_dir/docs/completion/coa.zsh"   "${pkgdir}/usr/share/zsh/vendor-completions/_coa"
-    install -Dm644 "$build_dir/docs/completion/eggs.bash" "${pkgdir}/usr/share/bash-completion/completions/eggs.bash"
-    install -Dm644 "$build_dir/docs/completion/eggs.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/eggs.fish"
-    install -Dm644 "$build_dir/docs/completion/eggs.zsh"  "${pkgdir}/usr/share/zsh/vendor-completions/_eggs"
+    install -Dm755 eggs   "${pkgdir}/usr/bin/eggs"
+    install -Dm755 chef   "${pkgdir}/usr/bin/chef"
+    install -Dm755 wizard "${pkgdir}/usr/bin/wizard"
 }

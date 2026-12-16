@@ -2,15 +2,15 @@
 # Contributor: Piero Proietti <piero.proietti@gmail.com>
 
 pkgname=penguins-eggs
-pkgver=26.12.15
-pkgrel=2
-_rel=1811
+pkgver=26.12.16
+pkgrel=1
+_rel=1035
 pkgdesc="penguins-eggs universal Linux remastering (Go rewrite)"
 arch=('x86_64')
 url="https://penguins-eggs.net"
 license=('GPL3')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/pieroproietti/penguins-eggs/archive/refs/tags/v${pkgver}-${_rel}.tar.gz")
-sha256sums=('53734bab338d23da4dd9e3862a0630fb6b3f18b8160c34cf1a29579dbbad45b9')
+sha256sums=('e80b747b62a74d04d074f4b906a140b0d9bd14a11158ced10cccf2c0d63a81b9')
 
 depends=(
     'arch-install-scripts'

@@ -2,9 +2,9 @@
 # Contributor: Bruno Goncalves <bigbruno@gmail.com>
 
 pkgname=big-parental-controls
-pkgver=26.12.08
+pkgver=26.12.15
 pkgrel=1
-_rel=2158
+_rel=2231
 arch=('x86_64')
 url="https://github.com/biglinux/big-parental-controls"
 license=('GPL-3.0-or-later')
@@ -41,7 +41,7 @@ checkdepends=(
 install=$pkgname.install
 source=("$pkgname-$pkgver-${_rel}.tar.gz::$url/archive/refs/tags/$pkgver-${_rel}.tar.gz"
         'pyproject.patch')
-sha256sums=('1c13c9d60a7ca780a9ecc8c4cf1cf70a96ecc40f6d23fb7d0d9e81ce9d5bb6c5'
+sha256sums=('96647f5418177fcb8491ec9211cc2ad5bb32f78bd9725653fa3298db9df3d577'
             '6d23de598bfc82f358f1e318c72d2d1136c57b7b0c1f44c3025cd38ee44975a5')
 
 prepare() {
@@ -61,8 +61,6 @@ build() {
 
   pushd big-age-signal
   export CARGO_TARGET_DIR=target
-  export CARGO_PROFILE_RELEASE_LTO=true
-  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
   cargo build --frozen --release
   popd
 }

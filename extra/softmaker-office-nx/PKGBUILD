@@ -4,8 +4,8 @@
 # Contributor: WorMzy Tykashi <wormzy.tykashi@gmail.com>
 
 pkgname=softmaker-office-nx
-pkgver=1506
-pkgrel=2
+pkgver=1508
+pkgrel=1
 pkgdesc="GDPR-compliant alternative to Microsoft Office (subscription only version)"
 url="https://www.softmaker.com"
 arch=('x86_64')
@@ -36,7 +36,7 @@ source=(
         'presentationsnx'
         'textmakernx'
         "${pkgname}.xml")
-sha256sums=('290c77705d026188a5b0c068af92d7a6f770a70416bfd16b8161d544bd3f9f2f'
+sha256sums=('1f728b0a99f5dbc227369f2ef68492ed35c592bf069c0adb015f990cd79edae9'
             'a4b21d28263f5dbcb554323d8db541e94659c60bc93a5320d3133ea610c72677'
             '253435e65dfab5c99699e91e9d7f20f09dbd2d8de03449d920caace9583a1235'
             'ca0ff84fb7eb5daa5db06cd1f7606b36e8490933498c69d880aa78fb203c1e58'

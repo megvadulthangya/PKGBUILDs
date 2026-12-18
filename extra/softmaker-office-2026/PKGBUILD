@@ -7,9 +7,9 @@
 ## https://www.softmaker.com/download/servicepacks
 
 pkgname=softmaker-office-2026
-_revision=1506
+_revision=1508
 pkgver=2026.${_revision}
-pkgrel=2
+pkgrel=1
 pkgdesc="GDPR-compliant alternative to Microsoft Office"
 arch=('x86_64')
 url="https://www.softmaker.com/"
@@ -40,7 +40,7 @@ source=( "https://www.softmaker.net/down/${pkgname}-${_revision}-amd64.tgz"
         'presentations26'
         'textmaker26'
         "${pkgname}.xml")
-sha256sums=('79e008afe625c5db853f99c622c45064ef65de06be5c1992e44eff8cce4ca995'
+sha256sums=('596e69809db1ac0a61a870ff991114e7b6c540bbcf10fd61a7891117baf09fce'
             'b135b417f8e2b9e65220e7d287e595883808790e3440d8bfb1d25bc4ed36953a'
             '9ac15887ce2d0c748b78bf8768b6fe6e30d32f04d44c41408a3020502ec9d90e'
             'b687de5abaae701249e27e66da3a76756ae007f5b639a67b0f58c76a2e562b09'

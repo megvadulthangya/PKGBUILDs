@@ -9,7 +9,7 @@ pkgname=(
 )
 pkgbase=pamac
 pkgver=12.0.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Graphical Package Manager with ALPM, AUR, AppStream, Flatpak and Snap support"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"
@@ -21,7 +21,7 @@ depends=(
   'glib2'
   'gtk3'
   'gtk4'
-#  'jemalloc' ## causes glib error & coredump
+  'jemalloc'
   'libadwaita'
   'libnotify'
   'libpamac'
@@ -72,7 +72,6 @@ prepare() {
 build() {
   local meson_options=(
     -Denable-fake-gnome-software=true
-    -Djemalloc=false
   )
   arch-meson "$pkgbase" build "${meson_options[@]}"
   meson compile -C build

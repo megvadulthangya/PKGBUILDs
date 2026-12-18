@@ -10,7 +10,6 @@ pkgname=(
   'linux-lts-nvidia-580xx-meta'
   'linux-lts-nvidia-580xx-open-meta'
   'linux-lts-r8168-meta'
-  'linux-lts-rtl8723bu-meta'
   'linux-lts-tp_smapi-meta'
   'linux-lts-vhba-module-meta'
   'linux-lts-virtualbox-host-modules-meta'

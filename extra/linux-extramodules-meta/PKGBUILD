@@ -7,8 +7,6 @@ pkgname=(
   'linux-broadcom-wl-meta'
   'linux-nvidia-meta'
   'linux-nvidia-open-meta'
-  'linux-nvidia-390xx-meta'
-  'linux-nvidia-470xx-meta'
   'linux-nvidia-580xx-meta'
   'linux-nvidia-580xx-open-meta'
   'linux-r8168-meta'

@@ -1,36 +1,87 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
 
-pkgname=gnome-shell-extension-gtk4-desktop-icons-ng
-pkgver=100.33
+pkgname=(
+  'gnome-shell-extension-gtk4-desktop-icons-ng'
+  'app-adw-ding'
+)
+pkgbase=gnome-shell-extension-gtk4-desktop-icons-ng
+pkgver=100.34
 pkgrel=1
 epoch=1
-pkgdesc="Desktop Icons NG fork ported to Libadwaita and Gtk4 with several enhancements."
+pkgdesc="Desktop Icons NG fork with Desktop Widget support"
 arch=('any')
 url="https://gitlab.com/smedius/desktop-icons-ng"
 license=('GPL-3.0-or-later')
 depends=(
+  'gjs'
+  'gnome-autoar'
+  'gnome-desktop-4'
   'gnome-shell'
+  'gsettings-desktop-schemas'
+  'gtk4'
+  'gtk4-layer-shell'
+  'libadwaita'
   'nautilus'
+  'xdg-user-dirs'
 )
 makedepends=(
   'git'
   'meson'
+  'python'
 )
-optdepends=(
-  'file-roller: Work with compressed files'
-  'libgtop: System monitor widget support'
-  'webkitgtk-6.0: HTML widget support'
-)
-provides=('gnome-shell-extension-desktop-icons' 'gnome-shell-extension-desktop-icons-ng')
-conflicts=('gnome-shell-extension-desktop-icons' 'gnome-shell-extension-desktop-icons-ng')
+checkdepends=('desktop-file-utils')
 source=("git+https://gitlab.com/smedius/desktop-icons-ng.git#tag=Gtk4-$pkgver")
-sha256sums=('ea6815a7e13193cb580d74de2889f8b562c388b5b944864ffddaad55d89c9803')
+sha256sums=('c2ce84c78a89f119d269422f9fe28b54d21a1a70088f003269272fadf6bb750f')
 
 build() {
-  arch-meson desktop-icons-ng build
-  meson compile -C build
+  arch-meson desktop-icons-ng build-extension -Dinstall_mode=extension
+  meson compile -C build-extension
+
+  arch-meson desktop-icons-ng build-app -Dinstall_mode=app
+  meson compile -C build-app
 }
 
-package() {
-  meson install -C build --no-rebuild --destdir "$pkgdir"
+check() {
+  desktop-file-validate build-app/data/com.desktop.ding.desktop
+  desktop-file-validate build-extension/data/com.desktop.ding.desktop
+}
+
+package_gnome-shell-extension-gtk4-desktop-icons-ng() {
+  depends=(
+    'gnome-shell'
+    'nautilus'
+  )
+  optdepends=(
+    'file-roller: Work with compressed files'
+    'libgtop: System monitor widget support'
+  )
+  provides=(
+    'gnome-shell-extension-desktop-icons'
+    'gnome-shell-extension-desktop-icons-ng'
+  )
+  conflicts=(
+    'app-adw-ding'
+    'gnome-shell-extension-desktop-icons'
+    'gnome-shell-extension-desktop-icons-ng'
+  )
+
+  meson install -C build-extension --no-rebuild --destdir "$pkgdir"
+}
+
+package_app-adw-ding() {
+  pkgdesc="Desktop icons application for Wayland with GNOME Shell integration"
+  optdepends=(
+    'file-roller: Work with compressed files'
+    'poppler-glib: Fallback PDF thumbnails'
+    'sushi: File previews'
+    'zip: ZIP attachments'
+    'xdg-terminal-exec: Terminal integration'
+    'xdg-utils: Email integration'
+  )
+  provides=('gnome-shell-extension-gtk4-desktop-icons-ng')
+  conflicts=('gnome-shell-extension-gtk4-desktop-icons-ng')
+
+  meson install -C build-app --no-rebuild --destdir "$pkgdir"
+
+  python desktop-icons-ng/scripts/stage-app-extension.py "$pkgdir" /usr
 }

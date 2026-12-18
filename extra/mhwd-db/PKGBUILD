@@ -3,8 +3,8 @@
 # Contributor: Roland Singer
 
 pkgname=mhwd-db
-pkgver=20261202
-pkgrel=2
+pkgver=20261218
+pkgrel=1
 pkgdesc="Manjaro Linux Hardware Detection Database"
 arch=('any')
 url="https://code.manjaro.org/applications/mhwd-db"
@@ -14,16 +14,22 @@ depends=(
   'mhwd-amdgpu'
   'mhwd-ati'
   'mhwd-nvidia'
-  'mhwd-nvidia-390xx'
-  'mhwd-nvidia-470xx'
   'mhwd-nvidia-580xx'
   'nvidia-driver-assistant'
 )
+conflicts=(
+  'mhwd-nvidia-390xx'
+  'mhwd-nvidia-470xx'
+)
+replaces=(
+  'mhwd-nvidia-390xx'
+  'mhwd-nvidia-470xx'
+)
 makedepends=('git')
 install="$pkgname.install"
-_commit=88fff8a1698ceedc2aba2a32ea7bb4b3672a24ff
+_commit=90bba63d9f8afaeb26ef69c2f5aace080f870f0e
 source=("git+https://code.manjaro.org/applications/mhwd-db.git#commit=${_commit}")
-sha256sums=('0fdaa4369bba435fec29c96500cc969a39d294a61fe22678d45a1288c6684891')
+sha256sums=('5540f9d39c970328a738c0947ae9138d14d6526f2170ba45a61b346c3cea186a')
 
 pkgver() {
   cd "$pkgname"
@@ -40,5 +46,4 @@ package() {
   install -d "$pkgdir/etc/X11/mhwd.d"
 
   cp -r pci "$pkgdir/var/lib/mhwd/db/"
-  # cp -r usb "$pkgdir/var/lib/mhwd/db/"
 }

@@ -6,11 +6,11 @@ pkgname=(
   'manjaro-tools-base-git'
   'manjaro-tools-pkg-git'
   'manjaro-tools-iso-git'
-  'manjaro-tools-yaml-git'
+  # 'manjaro-tools-yaml-git'
 )
 pkgbase=manjaro-tools-git
 pkgver=0.15.13.r85.g6cbd8ce
-pkgrel=1
+pkgrel=2
 pkgdesc="Development tools for Manjaro Linux"
 arch=('any')
 url="https://code.manjaro.org/tools/manjaro-tools"
@@ -53,7 +53,7 @@ package_manjaro-tools-base-git() {
   optdepends=(
     'manjaro-tools-iso-git: Manjaro Linux iso tools'
     'manjaro-tools-pkg-git: Manjaro Linux package tools'
-    'manjaro-tools-yaml-git: Manjaro Linux yaml tools'
+    # 'manjaro-tools-yaml-git: Manjaro Linux yaml tools'
   )
   provides=("${pkgname%-git}")
   conflicts=("${pkgname%-git}")

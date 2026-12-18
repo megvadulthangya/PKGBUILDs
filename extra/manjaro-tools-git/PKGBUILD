@@ -10,7 +10,7 @@ pkgname=(
 )
 pkgbase=manjaro-tools-git
 pkgver=0.15.13.r85.g6cbd8ce
-pkgrel=2
+pkgrel=3
 pkgdesc="Development tools for Manjaro Linux"
 arch=('any')
 url="https://code.manjaro.org/tools/manjaro-tools"
@@ -98,7 +98,7 @@ package_manjaro-tools-iso-git() {
     'git'
     'grub'
     'libisoburn'
-    'manjaro-tools-yaml-git'
+    # 'manjaro-tools-yaml-git'
     'mkinitcpio'
     'mktorrent'
     'snapd'

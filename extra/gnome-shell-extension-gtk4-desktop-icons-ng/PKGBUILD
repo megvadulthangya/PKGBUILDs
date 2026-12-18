@@ -6,7 +6,7 @@ pkgname=(
 )
 pkgbase=gnome-shell-extension-gtk4-desktop-icons-ng
 pkgver=100.34
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="Desktop Icons NG fork with Desktop Widget support"
 arch=('any')
@@ -16,7 +16,6 @@ depends=(
   'gjs'
   'gnome-autoar'
   'gnome-desktop-4'
-  'gnome-shell'
   'gsettings-desktop-schemas'
   'gtk4'
   'gtk4-layer-shell'

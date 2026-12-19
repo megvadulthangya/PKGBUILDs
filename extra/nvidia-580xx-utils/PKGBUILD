@@ -332,6 +332,9 @@ package_nvidia-580xx-utils() {
     # distro specific files must be installed in /usr/share/X11/xorg.conf.d
     install -Dm644 "${srcdir}/nvidia-drm-outputclass.conf" "${pkgdir}/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf"
 
+    # xorg-server 26.1.0: Ignore ABI version until NVIDIA rebuilds driver on new ABI version
+    install -Dm644 "${srcdir}/99-ignore-abi.conf" "${pkgdir}/etc/X11/xorg.conf.d/99-ignore-abi.conf"
+
     install -Dm644 "${srcdir}/nvidia-utils.sysusers" "${pkgdir}/usr/lib/sysusers.d/$pkgname.conf"
 
     install -Dm644 "${srcdir}/nvidia.rules" "$pkgdir"/usr/lib/udev/rules.d/60-nvidia.rules
@@ -343,9 +346,6 @@ package_nvidia-580xx-utils() {
 
     # Lists NVIDIA driver files for container runtimes like nvidia-container-toolkit
     install -Dm644 sandboxutils-filelist.json "${pkgdir}/usr/share/nvidia/files.d/sandboxutils-filelist.json"
-
-    # xorg-server 26.1.0: Ignore ABI version until NVIDIA rebuilds driver on new ABI version
-    install -Dm644 "${srcdir}/99-ignore-abi.conf" "${pkgdir}/etc/X11/xorg.conf.d/99-ignore-abi.conf"
 
     create_links
 }

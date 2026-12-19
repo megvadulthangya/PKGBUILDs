@@ -10,7 +10,7 @@ pkgname=(
 )
 pkgbase=manjaro-tools-git
 pkgver=0.15.13.r85.g6cbd8ce
-pkgrel=3
+pkgrel=4
 pkgdesc="Development tools for Manjaro Linux"
 arch=('any')
 url="https://code.manjaro.org/tools/manjaro-tools"
@@ -101,9 +101,9 @@ package_manjaro-tools-iso-git() {
     # 'manjaro-tools-yaml-git'
     'mkinitcpio'
     'mktorrent'
-    'snapd'
     'squashfs-tools'
   )
+  optdepends=('snapd: Snap support')
   provides=("${pkgname%-git}")
   conflicts=("${pkgname%-git}")
 

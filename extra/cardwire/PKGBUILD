@@ -7,8 +7,8 @@ pkgname=(
 )
 pkgbase=cardwire
 _app_id="org.opengamingcollective.$pkgbase"
-pkgver=0.12.3
-pkgrel=2
+pkgver=0.12.4
+pkgrel=1
 pkgdesc="GPU manager for Linux using eBPF LSM hooks to block GPUs"
 arch=('x86_64')
 url="https://opengamingcollective.github.io/cardwire"
@@ -32,7 +32,7 @@ checkdepends=(
   'desktop-file-utils'
 )
 source=("$pkgbase-$pkgver.tar.gz::https://github.com/OpenGamingCollective/cardwire/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3cb5d7195806d07f3466b4bf29bd874a9519199442741c9d3cd4518633657fd6')
+sha256sums=('45e8c6120a9d5e8d29df1244a272a1d516033286848104aa6bc3e0d90b9608e4')
 
 prepare() {
   cd "$pkgbase-$pkgver"

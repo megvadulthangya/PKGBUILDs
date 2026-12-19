@@ -1,0 +1,12 @@
+
+post_install() {
+
+  # MHWD blacklists nouveau, remove the old file
+  if [ -f /etc/X11/xorg.conf.d/90-mhwd.conf ]; then
+    rm /etc/X11/xorg.conf.d/90-mhwd.conf
+  fi
+}
+
+post_upgrade() {
+  post_install
+}

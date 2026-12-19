@@ -1,5 +1,5 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
-# Maintainer: Philip Müller <philm[at]manjaro[dot]org>
+# Contributor: Philip Müller <philm[at]manjaro[dot]org>
 # Contributor: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 # Contributor: Sven-Hendrik Haase <svenstaro@archlinux.org>
 # Contributor: Peter Jung <ptr1337@archlinux.org>
@@ -10,7 +10,7 @@
 pkgbase=nvidia-utils
 pkgname=('nvidia-utils' 'opencl-nvidia' 'nvidia-dkms' 'nvidia-open-dkms' 'nvidia-settings' 'mhwd-nvidia')
 pkgver=620.85.02
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('LicenseRef-NVIDIA-Driver-License-Agreement')
@@ -30,7 +30,8 @@ source=('mhwd-nvidia'
         "https://us.download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/${_pkg}.run"
         "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/${_pkg_open}.tar.xz"
         'limit-vram-usage'
-        'cuda-no-stable-perf-limit')
+        'cuda-no-stable-perf-limit'
+        'fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch')
 
 sha512sums=('6d1e8b6e5fe62b1488a779b62b71a861f498d73eb1e0bba430a119edf7d03e047a112894bb54dced9742a555ccdc27cda280c292986870e31bbc3fc91c4c7f6e'
             'de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc5067748acf9afd66a3269a6e323461356592fdfc624c86523bf105ff8fe47d3770'
@@ -44,7 +45,8 @@ sha512sums=('6d1e8b6e5fe62b1488a779b62b71a861f498d73eb1e0bba430a119edf7d03e047a1
             '0148ef73ba6a8acb5da61270df610477fa529b875e096dcca291b2a98bb2faeb6bd6eb919ef12a3fb0cbf03af7aaf1de462086c1525bb7d0884900e5c1431072'
             '1c0a449adc61acd6596cca4b0e743f9e4bdc2215ad5a36c007e62a9a5d43d1c3bb818fd62402ecaea15b3a4715a9eae7c89b122a076e77cab0ea7c0711f61cf8'
             '9bb16a0d77bc66c6f885e31542d3e616aa3f778a3e693cb93d77ef76d112d05c89c3c3fc39723840f138a15fb33870840f3b61e57f8d0fc5688d41785dcc4cb9'
-            'e8bfc46134e9121e0375c841ee02513b9b55c861d8af57090fc4d43791a2481b3c1d282f02bc93b7d25026a2f2bcb6e1730365e64c9ca1e6db69b67b0e54051a')
+            'e8bfc46134e9121e0375c841ee02513b9b55c861d8af57090fc4d43791a2481b3c1d282f02bc93b7d25026a2f2bcb6e1730365e64c9ca1e6db69b67b0e54051a'
+            'ecfd2e7908601445c524b9a2618d4a2f0f862f8ff8132e887610f41d2d56918cdd735bfc2d3651969f2f087e3af7da3427e9ee5eae8032add7a67f91b8464c2c')
 
 
 create_links() {
@@ -68,6 +70,10 @@ prepare() {
     # https://us.download.nvidia.com/XFree86/Linux-x86_64/595.58.03/README/powermanagement.html
     # https://github.com/rpmfusion/xorg-x11-drv-nvidia/blob/25c2bd1dca174c84ec6050d116bb8b6d7aa50d17/systemd.patch
     patch -Np1 -i "${srcdir}/systemd.patch" -d "${srcdir}/${_pkg}"
+
+    # https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1540
+    # https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542
+    patch -Np1 -i "${srcdir}/fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch" -d "${srcdir}/${_pkg_open}/"
 
     # Attempt to make builds reproducible
     sed -i "s/^NV_BUILD_HOST.*/NV_BUILD_HOST ?= manjaro/" "${srcdir}/${_pkg_open}/utils.mk"

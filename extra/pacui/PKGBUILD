@@ -3,7 +3,7 @@
 # Contributor: Stefano Capitani <stefanoatmanjarodotorg>
 
 pkgname=pacui
-pkgver=r1379.295c9a2
+pkgver=r1380.f75798d
 pkgrel=1
 epoch=1
 pkgdesc="Bash script providing advanced Pacman and AUR helper functionality in a simple UI"
@@ -28,9 +28,9 @@ optdepends=(
   'snapd: Snap update support'
   'yay: Option for AUR support'
 )
-_commit=295c9a27c871ad72ad8e3eec97f1b2f2e050e8b4
+_commit=f75798d59f003d3cf2717b07f168af7d343d80a5
 source=("git+https://codeberg.org/excalibur1234/pacui.git#commit=${_commit}")
-sha256sums=('59e621c74720de3528114b0496bbb8af3ce9c0c0b58ceda8a01e30e2cb2eb1b2')
+sha256sums=('813c8008e4a220e62cc34f3768de4454df230a313d72da7ffb328a754b567a86')
 
 pkgver() {
   cd "$pkgname"

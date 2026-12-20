@@ -9,8 +9,8 @@ pkgname=(
   'manjaro-tools-yaml-git'
 )
 pkgbase=manjaro-tools-git
-pkgver=0.15.13.r85.g6cbd8ce
-pkgrel=5
+pkgver=0.15.13.r87.g46ac51d
+pkgrel=1
 pkgdesc="Development tools for Manjaro Linux"
 arch=('any')
 url="https://code.manjaro.org/tools/manjaro-tools"
@@ -20,9 +20,9 @@ makedepends=(
   'docbook2x'
   'git'
 )
-_commit=6cbd8ce79ee7fa8140b7c3543b1567a39e6b41b6
+_commit=46ac51df8effea7f661b95b64b5aedfd0e7861cf
 source=("git+$url.git#commit=${_commit}")
-sha256sums=('01621399de9610cdbd01274a12c83eac6393f0fbac8c17fe747bcba6826c7f63')
+sha256sums=('8e01cf54ac0b604ad3156dcd47dd1100e686b5cd31617b315565ef9f85566c01')
 
 pkgver() {
   cd "${pkgbase%-git}"
@@ -32,8 +32,6 @@ pkgver() {
 prepare() {
   cd "${pkgbase%-git}"
   sed -e "s/^Version=.*/Version=$pkgver/" -i Makefile
-
-  # patches here
 }
 
 build() {

@@ -4,11 +4,11 @@
 pkgname=ruby-kwalify
 _gemname=${pkgname#ruby-}
 pkgver=0.7.2
-pkgrel=5
+pkgrel=6
 pkgdesc='A parser, schema validator, and data binding tool for YAML and JSON.'
 arch=('any')
 #url="http://www.kuwata-lab.com/kwalify" (server error)
-url="https://github.com/mgallego/kwalify"
+url="https://github.com/sunaku/kwalify"
 license=('MIT')
 depends=('ruby')
 options=('!emptydirs')

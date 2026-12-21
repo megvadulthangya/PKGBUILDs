@@ -2,7 +2,7 @@
 # Contributor: Steven Seifried <gitlab@canox.net>
 
 pkgname=tuxedo-drivers-dkms
-pkgver=4.26.0
+pkgver=4.26.1
 pkgrel=1
 pkgdesc="TUXEDO Computers kernel module drivers for keyboard, keyboard backlight & general hardware I/O using the SysFS interface"
 arch=('x86_64')
@@ -27,7 +27,7 @@ conflicts=('tuxedo-keyboard-dkms' 'tuxedo-keyboard-ite-dkms')
 replaces=('tuxedo-keyboard-dkms' 'tuxedo-keyboard-ite-dkms')
 source=("$url/-/archive/v$pkgver/${pkgname%-dkms}-v$pkgver.tar.gz"
         'dkms.conf')
-sha256sums=('3ff8e85cfd739fd24be14a72bc5be29ad19222480103de813544e1b96fb6dce0'
+sha256sums=('37a91ba319c83ffb0dc7edb4fec5ced522b60eb95b17dbe1df195d29072813ec'
             '0b1f2ceb729b1944504d1227e39b202159076846aaa38f8b6237b9535e543a21')
 
 package() {

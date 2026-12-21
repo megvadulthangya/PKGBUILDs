@@ -68,13 +68,7 @@ build() {
     -Dwayland_security_context=enabled
   )
 
-  arch-meson "AppManager-$pkgver" build "${meson_options[@]}" \
-    -Dbundle_dwarfs=false \
-    -Dbundle_zsync=false \
-    -Dbundle_unsquashfs=false \
-    -Dbundle_squashfuse=false \
-    -Dseccomp=enabled \
-    -Dwayland_security_context=enabled
+  arch-meson "AppManager-$pkgver" build "${meson_options[@]}"
   meson compile -C build
 }
 

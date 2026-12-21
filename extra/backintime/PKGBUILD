@@ -8,14 +8,14 @@ pkgname=(
   'backintime-qt'
 )
 pkgbase=backintime
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 pkgdesc="Simple backup system inspired from the Flyback Project and TimeVault."
 arch=('any')
 url="https://github.com/bit-team/backintime"
 license=('GPL-2.0-or-later')
 depends=(
-  'cron'
+  'cronie'
   'fuse2'
   'libnotify'
   'openssh'
@@ -45,10 +45,11 @@ checkdepends=(
   'python-pytest'
 )
 source=("git+https://github.com/bit-team/backintime.git#tag=v$pkgver")
-sha256sums=('b267d28a2a907bfdae51ad047742f47eb262fb91a6a771690566866aaf9a79c1')
+sha256sums=('9a45de4df29e2f1eaa85027726671188f5b95568722d7b66515ee57c80253fc4')
 
 prepare() {
   cd "$pkgbase"
+  git clean -dfx
 
   # Fix documentation directories
   sed -i -e "s|$pkgbase-common|$pkgbase|g" common/configure

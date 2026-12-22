@@ -2,7 +2,7 @@
 
 pkgname=adw-gtk-theme
 pkgver=6.5
-pkgrel=1
+pkgrel=2
 pkgdesc="The theme from libadwaita ported to GTK-3"
 arch=('any')
 url="https://github.com/lassekongo83/adw-gtk3"
@@ -16,12 +16,17 @@ conflicts=('adw-gtk3')
 replaces=('adw-gtk3')
 install="$pkgname.install"
 source=("git+https://github.com/lassekongo83/adw-gtk3.git#tag=v$pkgver"
+        'https://github.com/lassekongo83/adw-gtk3/pull/336.patch'
         'maia-accent-support.patch')
 sha256sums=('0d942152e7b7f16bf9de62829e24be54f7c3866b8e6bf58068f08af7fef93bda'
+            '0d4a63b50e3e603723efaffd888967a77fbc7491f5b468a0fbd8b776423f243a'
             '4d82132ee8ce5bdb3af3d97d1fbcbab7d2eb722ecd5384f7542ea22438835986')
 
 prepare() {
   cd adw-gtk3
+
+  # revert(libadwaita-tweaks): remove hard-coded --accent-bg-color
+  patch -Np1 -i ../336.patch
 
   # accent colors
   patch -Np1 -i ../maia-accent-support.patch

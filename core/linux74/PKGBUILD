@@ -6,10 +6,10 @@ _basekernel=7.4
 _basever=${_basekernel//.}
 _kernelname=-MANJARO
 _commit=
-_rc=rc7
+_rc=
 pkgbase=linux${_basever}
-pkgver=7.4.0rc7
-pkgrel=2
+pkgver=7.4.0
+pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=(GPL-2.0-only)
@@ -38,15 +38,14 @@ options=(
   !debug
   !strip
 )
-source=(#https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${_basekernel}.tar.xz
+source=(https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${_basekernel}.tar.xz
         #https://github.com/torvalds/linux/archive/refs/tags/v${_basekernel}.tar.gz
-        https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
+        #https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         #linux-${_basekernel}-${_rc}.tar.gz::https://github.com/torvalds/linux/archive/${_commit}.tar.gz
         #https://cdn.kernel.org/pub/linux/kernel/v7.x/patch-${pkgver}.xz
         config
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
-        0002-drivers-firmware-skip-simpledrm-if-nvidia-drm.modese.patch
         # Upstream Patches
         # From Valve for Upstream (fixes suspend on deck target in inputplumber)
         # 0000-usb-vhci-hcd-Unconditionally-allow-system-suspend.patch
@@ -71,10 +70,9 @@ else
   _srcdir="linux-${_basekernel}"
 fi
 
-sha256sums=('cd2dcf0b09e287d82d400897db820882f87e7a3b4824d8ea58513e0d41a0f0e4'
-            'e13b929097c21ed6f5290f1efade0e1a6662bd7dab5dfc317232175d55f4f023'
+sha256sums=('59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6'
+            'd80e5a8b5f85bd284ec035851a27e070e52ae296fed6d58b41a2a85e39b9ed15'
             '50fab29230e2901740e315a6b63a1477fca4994409c9aa084e5d007b92f438c9'
-            'c21170eba77438abb8b8ab02aeccf16bfb2467a01303509945aa6b3a0fd16d31'
             '103688f3fceff664c919d94faab7a6948880710641110eaa71fe107ee06c37e9'
             '9628a67ac23beaf2de7194d2934386944adc64cb2a4a90e4c38b867b868654b4')
 

@@ -4,7 +4,7 @@
 
 pkgname=nvidia-driver-assistant
 pkgver=0.68.70.10
-pkgrel=1
+pkgrel=2
 _deb_rel=1
 pkgdesc="Detect and install the best NVIDIA driver packages for the system"
 arch=('any')

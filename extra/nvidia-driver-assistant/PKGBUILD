@@ -1,4 +1,5 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Stefano Capitani <stefano at manjaro dot org>
 # Contributor: Philip Müller <philm[at]manjaro[dot]org>
 
 pkgname=nvidia-driver-assistant

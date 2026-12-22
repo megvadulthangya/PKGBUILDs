@@ -1,24 +1,21 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dot]org>
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Philip Müller <philm[at]manjaro[dot]org>
 
 pkgname=nvidia-driver-assistant
-pkgver=0.23.48.01
-pkgrel=7
+pkgver=0.68.70.10
+pkgrel=1
 _pkgrel=1
 pkgdesc="Detect and install the best NVIDIA driver packages for the system"
 arch=('any')
-url="http://www.nvidia.com/"
-license=('MIT AND LicenseRef-custom')
+url="https://www.nvidia.com"
+license=('LicenseRef-NVIDIA-Driver-License-Agreement')
 depends=('python')
-source=("https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/${pkgname}_${pkgver}-${_pkgrel}_all.deb"
+source=("https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/${pkgname}_${pkgver}-${_pkgrel}_all.deb"
         'show-driver'
-        'manjaro.patch'
-        'fix-db.patch'
-        'change-db-to-580xx.patch')
-sha256sums=('63b7eb75805530914f723213af8ec6070089d60782bece179dd6fc22caf914a9'
+        'manjaro.patch')
+sha256sums=('5f7b258e0730ed6eb30b539238623ee7bf7d1f85ef7a0e3556f1c92d9620d5e9'
             'a0db80df56df5e4a34befb4689d97cdb2322ae09c7bb7a4e1680165da6eae3f7'
-            '071e7d3428cc16b8af6ce1f52fcc3677089a9fd97c1ba8cc3f2504c7935e398f'
-            '6317eaf8a568d523c0d62877e5ae30dc99ecfec862d27ba92eeececb0248c724'
-            '85abf629c9dc8b3bd7106b15b675e7451614cee6e01b397391ecc407e27ddadf')
+            '38c78b4374534f5948e89224f3a65f02d52fc5b1a388297b481d420227d9f57a')
 
 prepare() {
   mkdir -p "${pkgname}-${pkgver}"
@@ -26,8 +23,6 @@ prepare() {
 
   cd "${pkgname}-${pkgver}"
   patch -Np1 -i "${srcdir}/manjaro.patch"
-  patch -Np1 -i "${srcdir}/fix-db.patch"
-  patch -Np1 -i "${srcdir}/change-db-to-580xx.patch"
 }
 
 package() {

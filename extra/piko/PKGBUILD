@@ -6,7 +6,7 @@ pkgname=(
 )
 pkgbase=piko
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
 url="https://github.com/guinux/piko"
@@ -32,6 +32,10 @@ sha256sums=('c126caec490efab7ee08be18c2909d87d6440d54207096a696db9fdc000fe2b4')
 
 prepare() {
   cd "$pkgbase"
+
+  # fix: update the translations and remove unused files
+  git cherry-pick -n 6510c0bc66e489e24366f2611b6916d6729ecf9f
+
   cargo fetch --locked --target host-tuple
 }
 

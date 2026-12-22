@@ -5,13 +5,13 @@
 pkgname=nvidia-driver-assistant
 pkgver=0.68.70.10
 pkgrel=1
-_pkgrel=1
+_deb_rel=1
 pkgdesc="Detect and install the best NVIDIA driver packages for the system"
 arch=('any')
 url="https://www.nvidia.com"
 license=('LicenseRef-NVIDIA-Driver-License-Agreement')
 depends=('python')
-source=("https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/${pkgname}_${pkgver}-${_pkgrel}_all.deb"
+source=("https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/${pkgname}_${pkgver}-${_deb_rel}_all.deb"
         'show-driver'
         'manjaro.patch')
 sha256sums=('5f7b258e0730ed6eb30b539238623ee7bf7d1f85ef7a0e3556f1c92d9620d5e9'

@@ -1,6 +1,5 @@
-diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nvidia-driver-assistant
---- a/usr/bin/nvidia-driver-assistant	2026-11-13 23:29:20.000000000 -0700
-+++ b/usr/bin/nvidia-driver-assistant	2026-12-22 13:30:55.673075272 -0700
+--- a/usr/bin/nvidia-driver-assistant
++++ b/usr/bin/nvidia-driver-assistant
 @@ -77,6 +77,8 @@
      "opensuse",
      "sles",
@@ -77,7 +76,7 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
              else:
                  # This should not happen
                  # Broken flags in the json file?
-@@ -218,6 +254,22 @@
+@@ -218,6 +254,20 @@
                      "device %s support level not flagged as %s" % (self.id, open_supported)
                  )
  
@@ -94,13 +93,11 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
 +                % (dev.name, dev.legacy_branch)
 +            )
 +            return dev.legacy_branch.split('.')[0]
-+        else:
-+            return None
 +    return None
  
  def get_distro(path=None):
      """Get the linux distribution from /etc/os-release"""
-@@ -246,6 +298,8 @@
+@@ -246,6 +296,8 @@
                      )
          if distro_id and version_id and name:
              system_info = SystemInfo(distro_id, version_id, name)
@@ -109,7 +106,7 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
          else:
              logging.error(
                  "failed to detect Linux distribution: cannot extract valid values from %s"
-@@ -367,28 +421,35 @@
+@@ -367,28 +419,35 @@
          return None
  
  
@@ -150,7 +147,7 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
          if details:
              if details.group(1) == "pci":
                  vendor = details.group(2)[4:]
-@@ -417,6 +478,10 @@
+@@ -417,6 +476,10 @@
                          device = Device(
                              dev_id, gpu["name"], gpu["features"], gpu.get("legacybranch")
                          )
@@ -161,18 +158,20 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
                          devices[dev_id] = device
      except (IOError, FileNotFoundError, PermissionError) as e:
          logging.error("failed to read read %s: %s" % (json_path, e))
-@@ -576,18 +641,24 @@
+@@ -576,18 +639,25 @@
      return legacy_branch, unsupported_devices
  
  
 -def recommend_driver(sys_path=None, supported_gpus=None, use_driver_hints=False):
-+def recommend_driver(sys_path=None, supported_gpus=None, use_driver_hints=False, simulate_gpu=None, mhwd=False) -> tuple[str, dict]:
++def recommend_driver(sys_path=None, supported_gpus=None, use_driver_hints=False, simulate_gpu=None, mhwd=False) -> tuple[str, str | None, list, dict]:
      """Recommend a driver using the available logic.
  
-     Returns a tuple: (driver, legacy_branch, unsupported_devices)
+-    Returns a tuple: (driver, legacy_branch, unsupported_devices)
++    Returns a tuple: (driver, legacy_branch, unsupported_devices, devices)
      - driver: "open" or "closed"
      - legacy_branch: The legacy branch to use (e.g., "580"), or None
      - unsupported_devices: List of devices with unsupported legacy branches
++    - devices: Dictionary of detected devices
 +    :param mhwd:
 +    :param use_driver_hints:
 +    :param sys_path:
@@ -186,39 +185,43 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
 +        print_pretty_gpu_summary(devices)
      if not devices:
 -        return None, None, []
-+        return '', {}
++        return '', None, [], {}
  
      # Check for legacy devices first
      legacy_branch, unsupported_devices = check_legacy_devices(devices)
-@@ -596,10 +667,10 @@
- 
-     if use_driver_hints:
-         logging.debug("recommend_driver(): using json logic")
--        driver = get_driver_from_json_hints(devices)
-+        driver = get_driver_from_json_hints(devices), devices
-     else:
+@@ -601,7 +671,7 @@
          logging.debug("recommend_driver(): using VDPAU logic")
--        driver = get_driver_from_vdpau_feat(devices)
-+        driver = get_driver_from_vdpau_feat(devices), devices
+         driver = get_driver_from_vdpau_feat(devices)
  
-     return driver, legacy_branch, unsupported_devices
+-    return driver, legacy_branch, unsupported_devices
++    return driver, legacy_branch, unsupported_devices, devices
  
-@@ -685,6 +756,14 @@
+ 
+ ####
+@@ -685,7 +755,21 @@
              print("Error: failed to get the latest driver branch", file=sys.stderr)
              return 1
  
-+    if distro_id =="manjaro":
-+        # Check for the currently running kernel
+-    if branch_id and not uses_pinning:
++    if distro_id == "manjaro":
 +        _kernel_id = manjaro_get_kernel_package()
-+        it = 0
-+        for line in candidates:
-+            candidates[it] = line.replace("KERNEL", _kernel_id)
-+            it += 1
-+
-     if branch_id and not uses_pinning:
++        if branch_id:
++            candidates = [
++                line.replace("KERNEL", _kernel_id).replace("BRANCH", branch_id)
++                for line in candidates
++            ]
++        else:
++            candidates = [
++                line.replace("KERNEL", _kernel_id)
++                .replace("-nvidia-BRANCHxx-open", "-nvidia-open")
++                .replace("-nvidia-BRANCHxx", "-nvidia")
++                for line in candidates
++            ]
++    elif branch_id and not uses_pinning:
          it = 0
          for line in candidates:
-@@ -696,6 +775,7 @@
+             candidates[it] = line.replace("BRANCH", branch_id)
+@@ -696,6 +780,7 @@
              "Installing the following package%s for the %s kernel module flavour:"
              % ("s" if len(candidates) > 1 else "", "legacy" if driver == "closed" else "open")
          )
@@ -226,7 +229,7 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
          for line in candidates:
              print("  %s\n" % line)
              status = os.system(line)
-@@ -787,6 +867,19 @@
+@@ -787,6 +872,19 @@
          help='Specify a kernel module flavor; "open" and "closed" are accepted values. Useful for testing',
      )
      parser.add_argument(
@@ -246,7 +249,7 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
          "--verbose", action="store_true", help="[OPTIONAL] Verbose output", default=False
      )
      args = parser.parse_args()
-@@ -800,6 +893,8 @@
+@@ -800,6 +898,8 @@
      module_override = args.module_flavor
      print_supported_distros = args.list_supported_distros
      system_info = None
@@ -255,11 +258,13 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
  
      if print_supported_distros:
          print("The following are the currently accepted distribution aliases:")
-@@ -829,10 +924,10 @@
+@@ -828,11 +928,11 @@
+     if args.verbose:
          logging.getLogger().setLevel(logging.DEBUG)
  
-     driver, legacy_branch, unsupported_devices = recommend_driver(
+-    driver, legacy_branch, unsupported_devices = recommend_driver(
 -        sys_path=sys_path, supported_gpus=supported_gpus, use_driver_hints=True
++    driver, legacy_branch, unsupported_devices, devices = recommend_driver(
 +        sys_path=sys_path, supported_gpus=supported_gpus, use_driver_hints=True, simulate_gpu=simulate_gpu, mhwd=mhwd
      )
      if not driver:
@@ -268,7 +273,7 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
          exit(1)
  
      # Handle unsupported legacy devices
-@@ -860,6 +955,10 @@
+@@ -860,6 +960,10 @@
  
      logging.debug("Recommended driver: %s" % driver)
  
@@ -279,7 +284,7 @@ diff --unified --recursive --text a/usr/bin/nvidia-driver-assistant b/usr/bin/nv
      if module_override:
          driver = module_override.lower()
          if driver not in ("open", "closed"):
-@@ -879,6 +978,8 @@
+@@ -879,6 +983,8 @@
          # print("Error: unsupported Linux distribution", file=sys.stderr)
          exit(1)
      logging.debug("OS detected: %s" % system_info.id)

@@ -15,7 +15,7 @@ source=("https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86
         'manjaro.patch')
 sha256sums=('5f7b258e0730ed6eb30b539238623ee7bf7d1f85ef7a0e3556f1c92d9620d5e9'
             'a0db80df56df5e4a34befb4689d97cdb2322ae09c7bb7a4e1680165da6eae3f7'
-            '38c78b4374534f5948e89224f3a65f02d52fc5b1a388297b481d420227d9f57a')
+            '1a953d4f9e24ef8671d50ebcbc0ff3720a83292f0734f4de318c3e38acd21d4e')
 
 prepare() {
   mkdir -p "${pkgname}-${pkgver}"

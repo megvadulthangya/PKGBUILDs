@@ -1,4 +1,4 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dot]org>
+# Contributor: Philip Müller <philm[at]manjaro[dot]org>
 # Contributor: Bernhard Landauer <bernhard@manjaro.org>
 # Contributor: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 
@@ -8,7 +8,7 @@ _kernelname=-MANJARO
 _commit=
 _rc=
 pkgbase=linux${_basever}
-pkgver=7.3.10
+pkgver=7.3.11
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
@@ -77,8 +77,8 @@ else
 fi
 
 sha256sums=('87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953'
-            '433a91c26996e24831ce8524a755ead152493adc8e3c50398b709775dd53d444'
-            '576f5be78c8c2f395bf5fdac8673862e5da0473248aee62f0765b1621da67893'
+            '7a7aae6b19978e8131960787c1d12beaede28143abb5885ecef5bc9e9104a7ee'
+            '7934e1beecf9aeaae809a0f04b8ec2262ab7a82f06caee8ffdc1040bd1c0b6e4'
             '798a5e6f880b742748420a39d06b5c8b3632eb61d4bba43032d1e5ad3ac38049'
             '70fa06c09c5a3648e9b8e04e6576803cc8e04d8d49bdb3e884e34561c2e1f00a'
             '103688f3fceff664c919d94faab7a6948880710641110eaa71fe107ee06c37e9'

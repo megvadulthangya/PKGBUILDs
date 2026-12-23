@@ -4,14 +4,14 @@
 
 pkgname=base
 pkgver=3
-pkgrel=5
+pkgrel=6
 pkgdesc='Minimal package set to define a basic Manjaro Linux installation'
 url='https://manjaro.org'
 arch=('any')
 license=('GPL')
 depends=(
   # very very base
-  'filesystem' 'gcc-libs' 'glibc' 'bash'
+  'filesystem' 'libgcc' 'glibc' 'bash'
 
   # POSIX tools
   'coreutils' 'file' 'findutils' 'gawk' 'grep' 'procps-ng' 'sed' 'tar'

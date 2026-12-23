@@ -1,10 +1,10 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dog]org>
+# Contributor: Philip Müller <philm[at]manjaro[dog]org>
 
 pkgname=calamares-dev
-pkgver=3.4.3.r12440.73fc7c33b
+pkgver=3.4.3.r4082.19eaf9d
 _ver=3.4.3
-pkgrel=7
-pkgdesc='Distribution-independent installer framework'
+pkgrel=1
+pkgdesc="Distribution-independent installer framework"
 arch=('x86_64')
 url="https://code.manjaro.org/applications/calamares"
 license=(
@@ -51,22 +51,24 @@ backup=(
   'usr/share/calamares/modules/initcpio.conf'
   'usr/share/calamares/modules/unpackfs.conf'
 )
-source=("git+https://code.manjaro.org/applications/calamares.git#branch=development")
-sha256sums=('SKIP')
+_commit=c19d82cd01565bf815762a0b1d5f39519b8985c7
+source=("git+https://code.manjaro.org/applications/calamares.git#commit=${_commit}") # branch/development
+sha256sums=('e08c6b2c1e75c205956ab43bdd91790fb0142a78764b1ceefd5c4c4bc318e663')
+
+# _version="$(cat CMakeLists.txt | grep -m3 -e "  VERSION" | grep -o "[[:digit:]]*" | xargs | sed s'/ /./g')"
+_version=$_ver
+_git=".r$(git rev-list --count HEAD).$(git rev-parse --short=7 HEAD)"
 
 pkgver() {
   cd calamares
-#  _version="$(cat CMakeLists.txt | grep -m3 -e "  VERSION" | grep -o "[[:digit:]]*" | xargs | sed s'/ /./g')"
-  _version=$_ver
-  _git=".r$(git rev-list --count HEAD).$(git rev-parse --short HEAD)"
   printf '%s%s' "${_version}" "${_git}"
-  sed -i -e "s|\${CALAMARES_VERSION_MAJOR}.\${CALAMARES_VERSION_MINOR}.\${CALAMARES_VERSION_PATCH}|${_version}${_git}|g" CMakeLists.txt
-  sed -i -e "s|CALAMARES_RELEASE_MODE OFF|CALAMARES_RELEASE_MODE ON|g" CMakeLists.txt
-  # The pkgver function needs the .git folder, don't remove it
 }
 
 prepare() {
   cd calamares
+
+  sed -i -e "s|\${CALAMARES_VERSION_MAJOR}.\${CALAMARES_VERSION_MINOR}.\${CALAMARES_VERSION_PATCH}|${_version}${_git}|g" CMakeLists.txt
+  sed -i -e "s|CALAMARES_RELEASE_MODE OFF|CALAMARES_RELEASE_MODE ON|g" CMakeLists.txt
 
   # change branding
   sed -i -e "s/default/manjaro/g" src/branding/CMakeLists.txt

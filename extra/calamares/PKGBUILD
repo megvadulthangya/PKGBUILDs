@@ -3,7 +3,7 @@
 pkgname=calamares
 pkgver=3.4.2
 _pkgver=3.4.2
-pkgrel=7
+pkgrel=8
 _commit=6ff1f97aa4db51ad1231d754c85027d8533687e0
 pkgdesc='Distribution-independent installer framework'
 arch=('x86_64')
@@ -50,8 +50,10 @@ backup=(
   'usr/share/calamares/modules/initcpio.conf'
   'usr/share/calamares/modules/unpackfs.conf'
 )
-source=("git+https://code.manjaro.org/applications/calamares.git#commit=${_commit}")
-sha256sums=('0fdbb63fd220f6bb34191786eabe0bf515d6f23b239a1d250b1f98063194bc50')
+source=("git+https://code.manjaro.org/applications/calamares.git#commit=${_commit}"
+        'add-support-for-kpmcore-26.12.patch')
+sha256sums=('0fdbb63fd220f6bb34191786eabe0bf515d6f23b239a1d250b1f98063194bc50'
+            'd83f86b3ae87d21ed842576b4a6bc9dc12a58419acb5f904283c0dfc5622a4a3')
 
 prepare() {
   cd calamares
@@ -68,15 +70,9 @@ prepare() {
   # change branding
   sed -i -e "s/default/manjaro/g" src/branding/CMakeLists.txt
 
-  # Apply patches
-  local src
-  for src in "${source[@]}"; do
-    src="${src%%::*}"
-    src="${src##*/}"
-    [[ $src = *.patch ]] || continue
-    echo "Applying patch: $src..."
-    patch -Np1 < "../$src"
-  done
+  # [partition] Add support for kpmcore 26.12
+  # https://codeberg.org/Calamares/calamares/pulls/2560
+  patch -Np1 -i ../add-support-for-kpmcore-26.12.patch
 }
 
 build() {

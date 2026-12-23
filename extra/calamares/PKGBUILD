@@ -50,10 +50,8 @@ backup=(
   'usr/share/calamares/modules/initcpio.conf'
   'usr/share/calamares/modules/unpackfs.conf'
 )
-source=("git+https://code.manjaro.org/applications/calamares.git#commit=${_commit}"
-        'add-support-for-kpmcore-26.12.patch')
-sha256sums=('0fdbb63fd220f6bb34191786eabe0bf515d6f23b239a1d250b1f98063194bc50'
-            '55e82361575f92f05b23a2de61e832fb697f1c33a3588547fc2ddfb7c407385c')
+source=("git+https://code.manjaro.org/applications/calamares.git#commit=${_commit}")
+sha256sums=('0fdbb63fd220f6bb34191786eabe0bf515d6f23b239a1d250b1f98063194bc50')
 
 prepare() {
   cd calamares

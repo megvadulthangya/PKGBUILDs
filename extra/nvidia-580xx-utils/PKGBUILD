@@ -76,18 +76,18 @@ prepare() {
     # Fix nvidia_uvm NULL pointer dereference on suspend on GPUs without
     # replayable fault support (Maxwell)
     # https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1340
-    patch -Np1 -i "${srcdir}/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
     patch -Np1 -i "${srcdir}/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch" -d "${srcdir}/${_pkg}/kernel/"
 
-    # Fix for https://bugs.archlinux.org/task/74886
+    # Linux 7.4
+    patch -Np1 -i "${srcdir}/Fix-build-on-Linux-7.4.patch" -d "${srcdir}/${_pkg}/kernel/"
 
+    # Fix for https://bugs.archlinux.org/task/74886
     # NVIDIA-open
     patch -Np1 -i "${srcdir}/0001-Enable-atomic-kernel-modesetting-by-default.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
     patch -Np1 -i "${srcdir}/0002-Add-IBT-support.patch" -d "${srcdir}/${_pkg_open}/"
 
     # Linux 7.4
     patch -Np1 -i "${srcdir}/Fix-build-on-Linux-7.4.patch" -d "${srcdir}/${_pkg_open}/kernel-open/"
-    patch -Np1 -i "${srcdir}/Fix-build-on-Linux-7.4.patch" -d "${srcdir}/${_pkg}/kernel/"
 
     # Attempt to make builds reproducible
     sed -i "s/^NV_BUILD_HOST.*/NV_BUILD_HOST ?= manjaro/" "${srcdir}/${_pkg_open}/utils.mk"

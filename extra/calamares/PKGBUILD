@@ -1,10 +1,9 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dog]org>
+# Contributor: Philip Müller <philm[at]manjaro[dog]org>
 
 pkgname=calamares
 pkgver=3.4.2
 _pkgver=3.4.2
 pkgrel=8
-_commit=6ff1f97aa4db51ad1231d754c85027d8533687e0
 pkgdesc='Distribution-independent installer framework'
 arch=('x86_64')
 url="https://code.manjaro.org/applications/calamares"
@@ -50,6 +49,7 @@ backup=(
   'usr/share/calamares/modules/initcpio.conf'
   'usr/share/calamares/modules/unpackfs.conf'
 )
+_commit=6ff1f97aa4db51ad1231d754c85027d8533687e0
 source=("git+https://code.manjaro.org/applications/calamares.git#commit=${_commit}"
         'add-support-for-kpmcore-26.12.patch')
 sha256sums=('0fdbb63fd220f6bb34191786eabe0bf515d6f23b239a1d250b1f98063194bc50'

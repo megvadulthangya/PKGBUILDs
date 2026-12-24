@@ -5,8 +5,8 @@ pkgname=(
   'app-adw-ding'
 )
 pkgbase=gnome-shell-extension-gtk4-desktop-icons-ng
-pkgver=100.34
-pkgrel=2
+pkgver=100.35
+pkgrel=1
 epoch=1
 pkgdesc="Desktop Icons NG fork with Desktop Widget support"
 arch=('any')
@@ -30,7 +30,7 @@ makedepends=(
 )
 checkdepends=('desktop-file-utils')
 source=("git+https://gitlab.com/smedius/desktop-icons-ng.git#tag=Gtk4-$pkgver")
-sha256sums=('c2ce84c78a89f119d269422f9fe28b54d21a1a70088f003269272fadf6bb750f')
+sha256sums=('2ebee4647cb40787aa23ea0a707ed4eecfef00f196b1e40a1a31301053f73d5e')
 
 build() {
   arch-meson desktop-icons-ng build-extension -Dinstall_mode=extension
@@ -72,10 +72,11 @@ package_app-adw-ding() {
   optdepends=(
     'file-roller: Work with compressed files'
     'poppler-glib: Fallback PDF thumbnails'
+    'python-gobject: Omarchy GTK theme synchronization'
     'sushi: File previews'
-    'zip: ZIP attachments'
     'xdg-terminal-exec: Terminal integration'
     'xdg-utils: Email integration'
+    'zip: ZIP attachments'
   )
   provides=('gnome-shell-extension-gtk4-desktop-icons-ng')
   conflicts=('gnome-shell-extension-gtk4-desktop-icons-ng')

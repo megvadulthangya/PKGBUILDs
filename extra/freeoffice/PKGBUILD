@@ -8,9 +8,9 @@
 ## https://www.freeoffice.com/download/servicepacks
 
 pkgname=freeoffice
-_revision=1238
-pkgver=2024.${_revision}
-pkgrel=2
+_revision=1509
+pkgver=2026.${_revision}
+pkgrel=1
 pkgdesc="A complete, reliable, lightning-fast and Microsoft Office-compatible office suite with a word processor, spreadsheet, and presentation graphics software."
 arch=('x86_64')
 url="https://www.freeoffice.com/"
@@ -32,14 +32,14 @@ depends=(
 makedepends=('chrpath')
 checkdepends=('desktop-file-utils')
 install="${pkgname}.install"
-source=("https://www.softmaker.net/down/softmaker-${pkgname}-2024-${_revision}-amd64.tgz"
+source=("https://www.softmaker.net/down/softmaker-${pkgname}-2026-${_revision}-amd64.tgz"
         "${pkgname}-textmaker"
         "${pkgname}-planmaker"
         "${pkgname}-presentations"
         "${pkgname}-textmaker.desktop"
         "${pkgname}-planmaker.desktop"
         "${pkgname}-presentations.desktop")
-sha256sums=('60e421c691355760f33ecc5717ad9d112425f575d5037a478d821375d8765b5f'
+sha256sums=('12e44b2e010fc9ac6abbc9eac2fe8d5e9a6f76f48ac7a3c14899401990c87274'
             '491577d73d1dad9e9b5b2e0e067881d8d291baf5f9825482996e9309c5ade422'
             'db9cb24a40d3025c89ae4b952b5ebf537661f731716f09099d915793406548c4'
             '81b29a332975a5b96da00d14627dbaafc1c7d1beefacce5e77bdb68f98c1a3c6'
@@ -48,10 +48,10 @@ sha256sums=('60e421c691355760f33ecc5717ad9d112425f575d5037a478d821375d8765b5f'
             '54870af45d374fd04c79150142860891bba8ecf908d28d4ae6151edf5b68d21f')
 
 prepare() {
-  mkdir -p "${pkgname}-2024_${_revision}"
-  bsdtar xvf "freeoffice2024.tar.lzma" -C "${pkgname}-2024_${_revision}"
+  mkdir -p "${pkgname}-2026_${_revision}"
+  bsdtar xvf "freeoffice2026.tar.lzma" -C "${pkgname}-2026_${_revision}"
 
-  cd "${pkgname}-2024_${_revision}"
+  cd "${pkgname}-2026_${_revision}"
 
   # Remove insecure RPATH
   chrpath --delete "textmaker"
@@ -64,7 +64,7 @@ check() {
 }
 
 package() {
-  cd "${pkgname}-2024_${_revision}"
+  cd "${pkgname}-2026_${_revision}"
 
   # Install package files
   install -d "${pkgdir}/usr/share/${pkgname}"
@@ -77,7 +77,7 @@ package() {
 
   # Symlink affiliate link
   install -d "${pkgdir}/usr/share/doc/${pkgname}"
-  echo "freeoffice-2024-l-manjaro" > "${pkgdir}/usr/share/${pkgname}/affiliate.txt"
+  echo "freeoffice-2026-l-manjaro" > "${pkgdir}/usr/share/${pkgname}/affiliate.txt"
   ln -s "/usr/share/${pkgname}/affiliate.txt" "$pkgdir/usr/share/doc/${pkgname}/"
 
   # Symlink user manuals
@@ -114,9 +114,9 @@ package() {
 
   # Install mime files
   install -Dm 644 -t "${pkgdir}/usr/share/mime/packages/" \
-    "${pkgdir}/usr/share/${pkgname}/mime/softmaker-freeoffice24.xml"
-  install -Dm 644 "${pkgdir}/usr/share/${pkgname}/mime/softmaker-freeoffice24.mime" \
-    "${pkgdir}/usr/lib/mime/packages/softmaker-freeoffice24"
+    "${pkgdir}/usr/share/${pkgname}/mime/softmaker-freeoffice26.xml"
+  install -Dm 644 "${pkgdir}/usr/share/${pkgname}/mime/softmaker-freeoffice26.mime" \
+    "${pkgdir}/usr/lib/mime/packages/softmaker-freeoffice26"
 
   # Cleanup
   rm -rfv "${pkgdir}/usr/share/${pkgname}/mime/"

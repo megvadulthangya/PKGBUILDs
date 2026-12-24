@@ -9,7 +9,7 @@ _pkgbasename=systemd
 # Upstream versioning is incompatible with pacman's version comparisons, one
 # way or another. We use proper version for pacman here (no dash for rc
 # release!), and change in source array below.
-pkgver=262.3
+pkgver=263
 pkgrel=1
 pkgdesc='system and service manager (32-bit)'
 arch=('x86_64')
@@ -30,7 +30,7 @@ validpgpkeys=('63CDA1E5D3FC22B998D20DD6327F26951A015CC4'  # Lennart Poettering <
 # For pacman's version comparisons $pkgver is missing the dash that would be
 # in an upstream rc version so add it back when fetching the tag from github.
 source=("git+https://github.com/systemd/systemd#tag=v${pkgver/rc/-rc}?signed")
-sha512sums=('78e8e7092464959d4b9d10633f1c941cb6f4ecc3cb4e9a96ac5d67735d35e08ae7139703d00c44b37790f68d23e3305147d47ab01a941ef4d8594cf7f1877262')
+sha512sums=('37a59de78dc0b27b5a21e5ff0c747f30b11887ca07ce119cea3b2c80faf44e6b579d4ea05344757286654a826c2528784d92cfef7216ca74327e58b9113f2b23')
 
 _backports=(
 )
@@ -99,6 +99,7 @@ build() {
     -Dhwdb=false
     -Dima=false
     -Dimportd=disabled
+    -Dintegritysetup=disabled
     -Dkmod=disabled
     -Dldconfig=false
     -Dlibarchive=disabled
@@ -111,6 +112,7 @@ build() {
     -Dlz4=disabled
     -Dmachined=true
     -Dman=disabled
+    -Dmeasure=disabled
     -Dmicrohttpd=disabled
     -Dnetworkd=false
     -Dnss-myhostname=true
@@ -130,6 +132,7 @@ build() {
     -Drepart=disabled
     -Dresolve=true
     -Drfkill=false
+    -Drust=disabled
     -Dseccomp=disabled
     -Dselinux=disabled
     -Dsysext=false
@@ -144,7 +147,9 @@ build() {
     -Dukify=disabled
     -Duserdb=false
     -Dutmp=false
+    -Dvalidatefs=disabled
     -Dvconsole=false
+    -Dveritysetup=disabled
     -Dxdg-autostart=false
     -Dxenctrl=disabled
     -Dxkbcommon=disabled

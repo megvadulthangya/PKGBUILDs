@@ -3,7 +3,7 @@
 
 pkgname=dwarfs
 pkgver=0.15.10
-pkgrel=1
+pkgrel=2
 pkgdesc="A fast high compression read-only file system"
 arch=('x86_64' 'aarch64')
 url="https://github.com/mhx/dwarfs"

@@ -6,7 +6,7 @@
 
 pkgname=slimbook-qc71-dkms
 pkgver=1.3.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Slimbook service implementation and adaptation of pobrn/qc71_laptop"
 arch=('x86_64')
 url="https://github.com/Slimbook-Team/slimbook-qc71-dkms"
@@ -32,6 +32,9 @@ prepare() {
 
   sed -i "s/MODVER = 0.0/MODVER = "$pkgver"/g" slimbook-qc71-0.0/Makefile
   sed -i "s/0.0/"$pkgver"/g" slimbook-qc71-0.0/dkms.conf
+
+  # Remove deprecated DKMS CLEAN
+  sed -i '/CLEAN/d' slimbook-qc71-0.0/dkms.conf
 }
 
 package() {

@@ -3,7 +3,7 @@
 
 pkgname=coreboot-configurator
 pkgver=11
-pkgrel=5
+pkgrel=6
 pkgdesc="Graphical interface to change settings available in coreboot CBFS"
 arch=('x86_64')
 url="https://github.com/StarLabsLtd/coreboot-configurator"
@@ -17,15 +17,37 @@ depends=(
   'yaml-cpp'
 )
 makedepends=(
+  'desktop-file-utils'
   'inkscape'
   'meson'
 )
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('9c846caae40baf2273440313444f540a6c7ce4add04abb39cd18fe29b3ebac57')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
+        'polkit-policy-cmd.patch')
+sha256sums=('9c846caae40baf2273440313444f540a6c7ce4add04abb39cd18fe29b3ebac57'
+            '0de27aa6fa44a98331c54e1030944d0443d9379d15fffc2cc2f7e9e7620c868a')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+
+  # Make the polkit policy match the cmd launched in src/application/MainWindow.cpp
+  # https://github.com/StarLabsLtd/coreboot-configurator/pull/19
+  patch -Np1 -i ../polkit-policy-cmd.patch
+
+  # Remove invalid key
+  sed -i '/StartupWMCLass/d' "src/resources/$pkgname.desktop"
+
+  # Remove icon filename extension
+  desktop-file-edit --set-icon="$pkgname" "src/resources/$pkgname.desktop"
+}
 
 build() {
   arch-meson "$pkgname-$pkgver" build
   meson compile -C build
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  desktop-file-validate src/resources/$pkgname.desktop
 }
 
 package() {

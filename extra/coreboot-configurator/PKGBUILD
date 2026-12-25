@@ -3,13 +3,16 @@
 
 pkgname=coreboot-configurator
 pkgver=11
-pkgrel=6
+pkgrel=7
 pkgdesc="Graphical interface to change settings available in coreboot CBFS"
 arch=('x86_64')
 url="https://github.com/StarLabsLtd/coreboot-configurator"
 license=('GPL-2.0-only')
 groups=('coreboot-utils')
 depends=(
+  'hicolor-icon-theme'
+  'libgcc'
+  'libstdc++'
   'nvramtool'
   'polkit'
   'qt5-base'

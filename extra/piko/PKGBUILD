@@ -5,8 +5,8 @@ pkgname=(
   'piko-gui'
 )
 pkgbase=piko
-pkgver=1.2.0
-pkgrel=2
+pkgver=1.2.1
+pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
 url="https://github.com/guinux/piko"
@@ -28,14 +28,10 @@ makedepends=(
 )
 checkdepends=('desktop-file-utils')
 source=("git+https://github.com/guinux/piko.git#tag=v$pkgver")
-sha256sums=('c126caec490efab7ee08be18c2909d87d6440d54207096a696db9fdc000fe2b4')
+sha256sums=('563ca5b24f22345b2db529a5d8ec2ad4895b307669091bd10e162254930c258a')
 
 prepare() {
   cd "$pkgbase"
-
-  # fix: update the translations and remove unused files
-  git cherry-pick -n 6510c0bc66e489e24366f2611b6916d6729ecf9f
-
   cargo fetch --locked --target host-tuple
 }
 

@@ -9,7 +9,6 @@ binutils
 boost-libs
 
 - calamares
-- calamares-git
 - dwarfs
 
 
@@ -48,7 +47,6 @@ icu
 - boxit
 - boxit-arm
 - calamares
-- calamares-git
 - manjaro-settings-manager
 - manjaro-settings-manager-qt6
 
@@ -56,7 +54,6 @@ icu
 hwinfo
 
 - calamares
-- calamares-git
 - manjaro-settings-manager
 - manjaro-settings-manager-qt6
 - mhwd
@@ -64,7 +61,6 @@ hwinfo
 kpmcore
 
 - calamares
-- calamares-git
 
 
 libjxl
@@ -146,7 +142,6 @@ python (libpython3.so)
 - kernels
 - backintime
 - calamares
-- calamares-git
 - gdm-settings
 - thunarx-python
 
@@ -173,7 +168,6 @@ qt5-base
 qt6-base
 
 - calamares
-- calamares-git
 - manjaro-settings-manager-qt6
 - octopi
 - qt-sudo
@@ -202,5 +196,4 @@ rust-bindgen
 yaml-cpp
 
 - calamares
-- calamares-git
 - coreboot-configurator

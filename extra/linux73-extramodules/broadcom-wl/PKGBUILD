@@ -1,4 +1,5 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dot]org>
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Philip Müller <philm[at]manjaro[dot]org>
 # Contributor: Bernhard Landauer <bernhard@manjaro.org>
 # Contributor: Eli Schwartz <eschwartz@archlinux.org>
 
@@ -7,10 +8,10 @@ _linuxprefix=linux73
 _module=broadcom-wl
 pkgname="${_linuxprefix}-${_module}"
 pkgver=6.30.223.271
-pkgrel=16
+pkgrel=17
 pkgdesc='Broadcom 802.11 Linux STA wireless driver'
 arch=('x86_64')
-url='https://www.broadcom.com/support/download-search/?pf=Wireless+LAN+Infrastructure'
+url='https://www.broadcom.com/site-search?filters[pages][content_type][values][]=Downloads&q=802.11%20linux%20sta%20wireless%20driver'
 license=('custom')
 groups=("${_linuxprefix}-extramodules")
 depends=("${_linuxprefix}")

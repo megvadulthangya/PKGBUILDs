@@ -1,0 +1,22 @@
+From c0557389451b45b2cc65d060592ab92733ddd201 Mon Sep 17 00:00:00 2001
+From: R-VdP <141248+R-VdP@users.noreply.github.com>
+Date: Thu, 23 Feb 2023 14:51:58 +0100
+Subject: [PATCH] Make the polkit policy match the cmd launched in
+ src/application/MainWindow.cpp
+
+---
+ src/resources/org.coreboot.reboot.policy | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/resources/org.coreboot.reboot.policy b/src/resources/org.coreboot.reboot.policy
+index 5364c8c..025c462 100644
+--- a/src/resources/org.coreboot.reboot.policy
++++ b/src/resources/org.coreboot.reboot.policy
+@@ -7,6 +7,6 @@
+     <defaults>
+       <allow_active>yes</allow_active>
+     </defaults>
+-    <annotate key="org.freedesktop.policykit.exec.path">/usr/sbin/reboot</annotate>
++    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/systemctl reboot</annotate>
+   </action>
+ </policyconfig>

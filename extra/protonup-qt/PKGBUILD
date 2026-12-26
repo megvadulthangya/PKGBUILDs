@@ -32,18 +32,9 @@ checkdepends=(
 )
 optdepends=(
   'dosbox: required for Boxtron'
-  'git: required for SteamTinkerLaunch'
   'inotify-tools: required for Boxtron & Roberta'
   'scummvm: required for Roberta'
   'timidity++: required for Boxtron'
-  'unzip: required for SteamTinkerLaunch'
-  'wget: required for SteamTinkerLaunch'
-  'xdotool: required for SteamTinkerLaunch'
-  'xorg-xprop: required for SteamTinkerLaunch'
-  'xorg-xrandr: required for SteamTinkerLaunch'
-  'xorg-xwininfo: required for SteamTinkerLaunch'
-  'xxd: required for SteamTinkerLaunch'
-  'yad: required for SteamTinkerLaunch'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/DavidoTek/ProtonUp-Qt/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('e09435bdec57818af41fedbe17eac4a838bb33915eeff95c13302de37df5ab89')

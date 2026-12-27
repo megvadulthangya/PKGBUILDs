@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark at manjaro dot org>
 
 pkgname=manjaro-settings
-pkgver=1.0.2
-pkgrel=2
+pkgver=1.0.3
+pkgrel=1
 pkgdesc="Manjaro configuration files and scripts"
 arch=('any')
 url="https://code.manjaro.org/applications/manjaro-settings"
@@ -18,7 +18,7 @@ depends=(
 makedepends=('git')
 install="$pkgname.install"
 source=("git+https://code.manjaro.org/applications/manjaro-settings.git#tag=${pkgver}?signed")
-sha256sums=('b242c01a02fbad9298c3b40c98364a0ca8b0c74bc859386e8c18f107657d9efa')
+sha256sums=('f4e689a3568c9357ed8c85c4911c192d01d5e90f3f2503702d1a87e79b2ee183')
 validpgpkeys=('688E8F82879D0E25CE541426150C200743ED46D8') # Mark Wagie <mark@manjaro.org>
 
 package() {
@@ -35,5 +35,7 @@ package() {
   install -Dm644 10-oomd-per-slice-defaults.conf -t \
     "$pkgdir/usr/lib/systemd/system/system.slice.d/"
   install -Dm644 10-oomd-per-slice-defaults.conf -t \
+    "$pkgdir/usr/lib/systemd/user/slice.d/"
+  install -Dm644 10-oomd-app-slice-swap-defaults.conf -t \
     "$pkgdir/usr/lib/systemd/user/slice.d/"
 }

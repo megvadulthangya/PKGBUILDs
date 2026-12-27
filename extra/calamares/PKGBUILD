@@ -3,7 +3,7 @@
 pkgname=calamares
 pkgver=3.4.2
 _pkgver=3.4.2
-pkgrel=9
+pkgrel=10
 pkgdesc='Distribution-independent installer framework'
 arch=('x86_64')
 url="https://code.manjaro.org/applications/calamares"
@@ -73,6 +73,9 @@ prepare() {
   # [partition] Add support for kpmcore 26.12
   # https://codeberg.org/Calamares/calamares/pulls/2560
   patch -Np1 -i ../add-support-for-kpmcore-26.12.patch
+
+  # Disable apparmor
+  git cherry-pick -n aeb191214c04522062f8d49e94cf94e29c303eb0
 }
 
 build() {

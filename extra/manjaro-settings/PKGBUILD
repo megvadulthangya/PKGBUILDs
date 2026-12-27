@@ -2,7 +2,7 @@
 
 pkgname=manjaro-settings
 pkgver=1.0.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Manjaro configuration files and scripts"
 arch=('any')
 url="https://code.manjaro.org/applications/manjaro-settings"

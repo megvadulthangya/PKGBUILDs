@@ -13,6 +13,6 @@ post_upgrade() {
 pre_remove() {
   if systemctl is-active systemd-oomd.service >/dev/null; then
     "echo Disabling Manjaro Settings services..."
-    systemctl disable --now systemd-oomd.service iw-set-regdomain.path
+    systemctl disable --now systemd-oomd.service
   fi
 }

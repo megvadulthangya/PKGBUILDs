@@ -1,23 +1,29 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dog]org>
+# Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Philip Müller <philm[at]manjaro[dog]org>
 # Maintainer: Roland Singer <roland[at]manjaro[dog]org>
 
-pkgname=('mhwd-ati')
-pkgver=19.1.0
+pkgname=mhwd-ati
+pkgver=22.0.0
 pkgrel=1
-
-pkgdesc="MHWD module-ids for ati $pkgver"
+pkgdesc="MHWD module-ids for ATI"
 arch=('any')
-url="http://xorg.freedesktop.org/"
-license=('custom')
-source=(${url}/releases/individual/driver/xf86-video-ati-${pkgver}.tar.bz2 mhwd-ati)
-
-sha256sums=('659f5a1629eea5f5334d9b39b18e6807a63aa1efa33c1236d9cc53acbb223c49'
+url="https://xorg.freedesktop.org/"
+license=('MIT')
+source=("${url}/releases/individual/driver/xf86-video-ati-${pkgver}.tar.xz"{,.sig}
+        "$pkgname")
+sha256sums=('c8c8bb56d3f6227c97e59c3a3c85a25133584ceb82ab5bc05a902a743ab7bf6d'
+            'SKIP'
             '98ff6b7a8cc0b69ebf1e7b6b04a15717e9d8aae43d9b771b3ac83a5f4d44e157')
+#validpgpkeys=('B09FAF35BE914521980951145A81AF8E6ADBB200') # Michel Daenzer <michel@daenzer.net>
+validpgpkeys=('3BB639E56F861FA2E86505690FDD682D974CA72A') # Matt Turner <mattst88@gmail.com>
 
 package() {
-    install -d -m755 "${pkgdir}/var/lib/mhwd/ids/pci/"
-    # Generate mhwd database
-    sh -e ${srcdir}/mhwd-ati \
-    ${srcdir}/xf86-video-ati-$pkgver/src/pcidb/ati_pciids.csv \
-    > ${pkgdir}/var/lib/mhwd/ids/pci/ati.ids
+  cd "xf86-video-ati-$pkgver"
+  install -d "$pkgdir/var/lib/mhwd/ids/pci"
+
+  # Generate mhwd database
+  sh -e "$srcdir/$pkgname" src/pcidb/ati_pciids.csv > \
+    "$pkgdir/var/lib/mhwd/ids/pci/ati.ids"
+
+  install -Dm644 COPYING -t "$pkgdir/usr/share/licenses/$pkgname/"
 }

@@ -4,8 +4,15 @@ post_install() {
 }
 
 post_upgrade() {
-  echo "Restarting Manjaro Settings services..."
   if systemctl is-active systemd-oomd.service >/dev/null; then
+    echo "Restarting Manjaro Settings services..."
     systemctl restart systemd-oomd.service
+  fi
+}
+
+pre_remove() {
+  if systemctl is-active systemd-oomd.service >/dev/null; then
+    "echo Disabling Manjaro Settings services..."
+    systemctl disable --now systemd-oomd.service
   fi
 }

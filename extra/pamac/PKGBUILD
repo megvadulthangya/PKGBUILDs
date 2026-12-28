@@ -9,7 +9,7 @@ pkgname=(
 )
 pkgbase=pamac
 pkgver=12.0.1
-pkgrel=3
+pkgrel=4
 pkgdesc="Graphical Package Manager with ALPM, AUR, AppStream, Flatpak and Snap support"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/pamac"
@@ -40,6 +40,7 @@ source=("git+https://github.com/manjaro/pamac.git#tag=$pkgver")
 sha256sums=('fc19a87be6d51081e6fb835e6bc949ba88872850ab5af2b33eb65cbc29489503')
 
 _backports=(
+  87623bb593e2ff2afc8e5fe7aff1052052ff3a75
 )
 
 _reverts=(

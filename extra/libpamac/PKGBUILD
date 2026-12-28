@@ -10,7 +10,7 @@ pkgname=(
 )
 pkgbase=libpamac
 pkgver=12.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Library for Pamac package manager based on libalpm"
 arch=('x86_64' 'aarch64')
 url="https://github.com/manjaro/libpamac"
@@ -41,6 +41,7 @@ sha256sums=('c2cd792f5f0ca4147a5ee9675b7a72b9f1c38ea9b7808dec4833996556bf15aa'
             'f7ea8afdcfa42787511033f22c6892565d68df1106cb779b19927c4283f5b154')
 
 _backports=(
+  6c5f4be4d89f8d6debe636fbb03fa17cda6f15e7
 )
 
 _reverts=(

@@ -10,7 +10,7 @@
 
 pkgname=cinnamon
 pkgver=6.8.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Desktop environment which provides advanced innovative features and a traditional user experience'
 arch=(x86_64)
 url='https://github.com/linuxmint/cinnamon'
@@ -29,7 +29,6 @@ depends=(
   cinnamon-translations
   cjs
   dconf
-  evolution-data-server
   gcr
   gdk-pixbuf2
   glib2
@@ -88,10 +87,12 @@ depends=(
 )
 optdepends=(
   'blueman: Bluetooth support'
-  'gnome-keyring: Secrets service backend'
+  'clockenstein: Default calendar event backend'
+  'evolution-data-server: Alternative calendar event backend'
+  'gnome-keyring: Secrets service backend option'
   'gnome-online-accounts-gtk: for the online accounts module'
   'ibus: input method support'
-  'oo7: Secrets service backend'
+  'oo7: Secrets service backend option'
   'switcheroo-control: GPU offloading'
   'system-config-printer: printer settings'
   'touchegg: touch gestures'
@@ -113,7 +114,7 @@ source=(
 )
 b2sums=('e8ee4b8bdf05cac74eba3e7f77b162ad070e4a1576a5a6c83fc6cff861c2c3f021d631cdbc95529bb221ed6d37db90de797a89f8f1f72b156da8f2d5176b7616'
         '3becf1f40068fc629109e6e7d464c3c484296afacc9ab6328b2ccbb3c9735bcbfa9550f9f73b430ede178ae668e37c660ce322b5b4d1873526de3d3d41185160'
-        '97582a7734c1282c0c2f879e6b0ebe9acb2591592431702aff1557b08189d47f40bebfd10e1fae001546bfc87dea847bd33f64fd7a496f878a442651b255ea00'
+        '7e2520e78c1d877340ef9ea708fb26bfbfeba7e38ecd528e88fce9343978ebe768e0931b9f6d1340ad1845958e2eaa93a3e36f43b92cd99f92249b3ae4695361'
         'eba1c9660c68916e70ca68c4de73d6f170c534cbdc71c7a11ae4f7c86d73e210d703967c63bb76c3c0a331384c6b928076f284c3c7de1560d561b8eb0dd7bc79')
 
 prepare() {

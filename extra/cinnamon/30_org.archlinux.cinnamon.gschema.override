@@ -1,5 +1,5 @@
 [org.cinnamon]
-favorite-apps=[ 'org.gnome.Calculator.desktop', 'org.gnome.Calendar.desktop', 'org.x.editor.desktop', 'org.manjaro.pamac.manager.desktop', 'cinnamon-settings.desktop' ]
+favorite-apps=[ 'org.gnome.Calculator.desktop', 'org.x.clockenstein.Calendar.desktop', 'org.x.editor.desktop', 'org.manjaro.pamac.manager.desktop', 'cinnamon-settings.desktop' ]
 system-icon="/usr/share/icons/manjaro/2022/2022.svg"
 
 [org.cinnamon.desktop.background]

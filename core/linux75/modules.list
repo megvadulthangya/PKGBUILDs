@@ -1,0 +1,12 @@
+acpi_call
+bbswitch
+broadcom-wl
+nvidia
+nvidia-580xx
+nvidia-580xx-open
+nvidia-open
+r8168
+tp_smapi
+vhba-module
+virtualbox
+zfs

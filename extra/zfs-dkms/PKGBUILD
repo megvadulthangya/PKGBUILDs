@@ -6,7 +6,7 @@
 
 pkgname=zfs-dkms
 pkgver=2.4.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Kernel modules for the Zettabyte File System."
 arch=('x86_64')
 url="https://zfsonlinux.org/"
@@ -16,13 +16,34 @@ provides=("ZFS-MODULE=${pkgver}")
 # ambiguous, provided for backwards compat, pls don't use
 provides+=('zfs')
 source=("https://github.com/zfsonlinux/zfs/releases/download/zfs-${pkgver/_/-}/zfs-${pkgver/_/-}.tar.gz"{,.asc}
-        '0001-only-build-the-module-in-dkms.conf.patch')
+        '0001-only-build-the-module-in-dkms.conf.patch'
+        'linux-7.4-pg-private.patch'
+        'linux-7.4-include-umh.patch'
+        'linux-7.4-pagewriteback.patch'
+        'linux-7.4-const-zidmap.patch'
+        'linux-7.4-const-mnt-idmap-vfs.patch'
+        'linux-7.4-arc-reclaim-thread.patch'
+        'bump-Linux-Maximum-7.4.patch')
 sha256sums=('d67b9492c4457e0825fe9265e5a5fd4d7563b0d0a75ca91e5bcf9674f1d3dfec'
             'SKIP'
-            '8d5c31f883a906ab42776dcda79b6c89f904d8f356ade0dab5491578a6af55a5')
+            '8d5c31f883a906ab42776dcda79b6c89f904d8f356ade0dab5491578a6af55a5'
+            'cea7156fbdc8e0365b98b20d88f806c57b646709c5e22cfae61d20eb76a80d44'
+            'ce4e138e491c395b768539e5b3a1e862474e9a309f408de890b4d9d7ac483140'
+            'ae366a94e184922bd43202d4bc34c66c4312b726f4cbd5a6f37c5c680cb9e8ea'
+            'f93cc4e68d3228eab84a2ec9496781c5ede365914770eb4d78c280d72d649430'
+            '977d08ffa11736f578b999988091a576de71e9e4c84288a9c6034b05b5298d73'
+            '23d85a852348b13b5afd6e1a6a34682f6f2642cfa864bcdbd4cec9c884a39581'
+            '1f524af85d54dc65ad598325e46d293f60951c7c3e9b6d264588f6b83ee6200d')
 b2sums=('a518496fe67a16fba91269644aaf28c8de0fb9d28b55e370ff7035bc003671e3ed66790e881b7e4988c01cf45b9595353c9771679485fff525676415d5b3ac05'
         'SKIP'
-        '58dc2494e71b50833d44c126b72acad52e9817626542afbc245b7ba82009e8c8252ebde6023592aac42d9942207e7655c0a421da9067fbdd619746ebc372d791')
+        '58dc2494e71b50833d44c126b72acad52e9817626542afbc245b7ba82009e8c8252ebde6023592aac42d9942207e7655c0a421da9067fbdd619746ebc372d791'
+        'e8833f0e4fae6a50b73972b1056aa62057c8d395b2826f4976d8c5e1a480f7d032740eb01d4d217dd0cfcbb12454d4e9e5a0ea16636ffe183046bdbad44a9e7c'
+        '92b2ccdbe4760c54d0579ce3521a2e76ce7954fa5b7fa4e5646e23c5870810c0b77d16ad1550aa1bf07c9e8f990d0294f1caa2d06aa02c7006b314639342343b'
+        '8abf7b1d87d57696fe8a60d1343ea1201a7ed24947e65be5e8cf30ed7992488d302b703dd57bb3650b382fb49e57f3dc1f8fbb7d8aed10c9ddac0e5b08ad2c9c'
+        'a49b43957376e2c659e2737f80a58e0999b74e78ddb38eb8b59f533970a46e8ee0e6f1f8d687c42b1d27acf4ce311b70e93c73672c4fe2b7206422511adc530d'
+        '29d867ada676133c61271e42fe069ec0cf47fdc2460a6b803d77fcce73d622ab58ccc1c7bedfa470e6d3467b268d1904289ab2e19825c78798b40150473a17b3'
+        '286b5e880d8933b993792fd2aa06d21372719724816879d9ea6bd09b8947165b2dcd2be1bb589bf2dc7541e498969387806b3ec88af7121f9e3ee5ed2c369605'
+        '4c5651f181f1ec3305ec01b55de093c45a14b6af0fca181bc155ce5fd4442af59437857974c1bd75c7d8eb518caaa2dbfcd5ad7254e898c6511eba63b1c6b1fa')
 validpgpkeys=('4F3BA9AB6D1F8D683DC2DFB56AD860EED4598027'  # Tony Hutter (GPG key for signing ZFS releases) <hutter2@llnl.gov>
               'C33DF142657ED1F7C328A2960AB9E991C6AF658B') # Brian Behlendorf <behlendorf1@llnl.gov>
 
@@ -30,6 +51,15 @@ prepare() {
   cd "${pkgname%-dkms}-${pkgver}"
 
   patch -p1 -i ../0001-only-build-the-module-in-dkms.conf.patch
+
+  # Add 7.4 support
+  patch -p1 -i ../linux-7.4-pg-private.patch
+  patch -p1 -i ../linux-7.4-include-umh.patch
+  patch -p1 -i ../linux-7.4-pagewriteback.patch
+  patch -p1 -i ../linux-7.4-const-zidmap.patch
+  patch -p1 -i ../linux-7.4-const-mnt-idmap-vfs.patch
+  patch -p1 -i ../linux-7.4-arc-reclaim-thread.patch
+  patch -p1 -i ../bump-Linux-Maximum-7.4.patch
 
   # remove unneeded sections from module build
   sed -ri "/^AC_CONFIG_FILES\(\[$/,/^\]\)$/{

@@ -5,7 +5,7 @@
 
 _pkgname=brave
 pkgname=$_pkgname-browser-beta
-pkgver=1.103.57
+pkgver=1.103.58
 pkgrel=1
 pkgdesc='Web browser that blocks ads and trackers by default (beta binary release).'
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=("https://github.com/brave/brave-browser/releases/download/v${pkgver}/bra
         'MPL2::https://raw.githubusercontent.com/brave/browser-laptop/master/LICENSE.txt'
         brave-beta.sh)
 options=(!strip)
-sha512sums=('180427a42e74075b1505edb448c63621025fb165e37d9dd016727f224617676db490b6da82696d430c8b3c895220dd178f2ef0cc939373f5dda4115fe60cd604'
+sha512sums=('2a7c155a7380ac1cd576e1c7acf1cc81ba3ec7a19476619752d84debc8887e46e7c2ca852423b70ac3a29c73f86d1f530b305c2ba493167fb10589120f4ee8c4'
             'b8823586fead21247c8208bd842fb5cd32d4cb3ca2a02339ce2baf2c9cb938dfcb8eb7b24c95225ae625cd0ee59fbbd8293393f3ed1a4b45d13ba3f9f62a791f'
             'b4aa6d6faf2b879d14310141dd92dc7144ff5b45a1075ee54451427029a01812a25f8249540d6bc9f0e9bbe6efc4d8913cc90d4c9546566b19fd1f605cf1a883')
 

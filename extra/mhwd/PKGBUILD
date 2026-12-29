@@ -1,16 +1,20 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dog]org>
 # Maintainer: Mark Wagie <mark at manjaro dot org>
+# Contributor: Philip Müller <philm[at]manjaro[dog]org>
 # Contributor: Roland Singer
 
 pkgname=mhwd
 pkgver=0.6.6
-pkgrel=8
+pkgrel=9
 pkgdesc="Manjaro Linux Hardware Detection library and application"
 arch=('x86_64')
 url="https://code.manjaro.org/applications/mhwd"
 license=('GPL-3.0-or-later')
 depends=(
+  'bash'
+  'glibc'
   'hwinfo'
+  'libgcc'
+  'libstdc++'
   'mesa'
   'mhwd-db>=20250929'
   'pacman'
@@ -20,20 +24,19 @@ makedepends=(
   'git'
 )
 optdepends=(
-  'grub: for choosing kernels'
-  'lib32-mesa: for 32bit libgl support'
+  'grub: For choosing kernels'
+  'lib32-mesa: 32-bit OpenGL support'
 )
 provides=('libmhwd.so')
 install="$pkgname.install"
-_commit=6ddcc6072c28a067ecebe6d38245dd0748f59c0f
+_commit=b4bc5c5e4ef5d7443a2170fe157bfd0e2b022442
 source=("git+https://code.manjaro.org/applications/mhwd.git#commit=${_commit}")
-sha256sums=('5450b471ae6bb6a716b4a29cdc8e68014f0be585338de95d05a1bcf1a7c08a92')
+sha256sums=('20dc17d89a280906780f82abc36c2b20e339ace1fa12a9e2c8de750d67410149')
 
 build() {
   cmake -B build -S "$pkgname" \
     -DCMAKE_BUILD_TYPE='RelWithDebInfo' \
-    -DCMAKE_INSTALL_PREFIX='/usr' \
-    -DCMAKE_POLICY_VERSION_MINIMUM='3.5'
+    -DCMAKE_INSTALL_PREFIX='/usr'
   cmake --build build
 }
 

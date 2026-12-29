@@ -5,7 +5,7 @@
 # https://build.opensuse.org/package/show/home:Slimbook/libslimbook
 
 pkgname=libslimbook
-pkgver=1.29.0
+pkgver=1.29.1
 pkgrel=1
 pkgdesc="Core functionality for Slimbook apps"
 arch=('x86_64')
@@ -18,11 +18,11 @@ depends=(
   'lsb-release'
 )
 makedepends=('meson')
-provides=('libslimbook.so=1')
+provides=('libslimbook.so')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 #source=("https://launchpad.net/~slimbook/+archive/ubuntu/slimbook/+sourcefiles/$pkgname/$pkgver/${pkgname}_${pkgver}.tar.xz")
 #noextract=("${pkgname}_${pkgver}.tar.xz")
-sha256sums=('44eec14a0b547ec04cf7af134329ef572949bdca87758df0374db7495193e6ad')
+sha256sums=('10f96755bbaaca74361809d3328f2b81360530ef923db82758685942438c51ba')
 
 prepare() {
 #  mkdir -p "$pkgname-$pkgver"

@@ -4,8 +4,8 @@
 pkgbase=linux612-rt
 pkgname=("$pkgbase" "$pkgbase-headers")
 _basekernel=6.12
-_sub=122
-_rtpatchver=rt27
+_sub=123
+_rtpatchver=rt28
 _basever=${pkgbase//linux}
 _kernelname=-MANJARO
 if [[ "$_sub" == "0" ]]; then
@@ -13,7 +13,7 @@ if [[ "$_sub" == "0" ]]; then
 else
     _pkgver=${_basekernel}.${_sub}
 fi
-pkgver=6.12.122_rt27
+pkgver=6.12.123_rt28
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
@@ -29,7 +29,6 @@ source=("https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${_basekernel}.tar.x
 
         # ARCH Patches
         0101-ZEN_Add_sysctl_and_CONFIG_to_disallow_unprivileged_CLONE_NEWUSER.patch
-        0102-drivers-firmware-skip-simpledrm-if-nvidia-drm.modese.patch
 
         # Realtek patch
         0999-patch_realtek.patch
@@ -40,12 +39,11 @@ source=("https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${_basekernel}.tar.x
 _srcdir="linux-${_basekernel}"
 
 sha256sums=('b1a2562be56e42afb3f8489d4c2a7ac472ac23098f1ef1c1e40da601f54625eb'
-            '5bc7eaddbbfe24776b282072fc006cf156ef5dfe7664f69e18fafe895a3c7313'
+            '4b87c4f3b1aa28fbf6dde9f0e6fb9b036471e507d6d28502388949c7fa0dbf05'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
-            '934bc233684c45860251bb75433d671b23fa784c891ab3a1ef10d5bc761156b6'
             'b88d42565ce771cb6c8f98b7c05aada6b8024578a1985e5772dc5a2d07facee0'
-            '9a9480553683204ded942fe7e6c71fec8fdf01078762542d9d8d6ae062e4bd14'
-            'ff8e9f391b84bcd5a5f8a15cfd85caf1fc5c59c97d3d4fc13268889f97d4f02a')
+            'e2df2ab117f013e83947a5144302ba7be3f782df8b580e599ca0f93154e10def'
+            'c62fbb777dd8375b4a815ed2097837d0a3529c7952512c7954fdce32ebcc3a8e')
 if [[ ! "$_sub" == "0" ]]; then
   source+=("$url/pub/linux/kernel/v6.x/patch-${_pkgver}.xz")
 fi

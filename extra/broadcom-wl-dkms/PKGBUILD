@@ -7,7 +7,7 @@
 
 pkgname=broadcom-wl-dkms
 pkgver=6.30.223.271
-pkgrel=51
+pkgrel=52
 pkgdesc='Broadcom 802.11 Linux STA wireless driver'
 arch=(x86_64)
 url='https://www.broadcom.com/site-search?filters[pages][content_type][values][]=Downloads&q=802.11%20linux%20sta%20wireless%20driver'
@@ -41,6 +41,7 @@ source=(broadcom-wl-dkms.conf
         022-linux701.patch
         023-linux702.patch
         024-linux704.patch
+        025-linux705.patch
         "https://docs.broadcom.com/docs-and-downloads/docs/linux_sta/hybrid-v35_64-nodebug-pcoem-${pkgver//./_}.tar.gz")
 b2sums=('7c4eaa825a37358509a08e5105665eeabc9f097945b6fa163cd5722b00638da5889f5466bd2c5f1b01172f2d0c9fb195f6e18329f2880adb2774406684cbc4c0'
         '2d9d5cf410b74c9eb9238a469ff04cd3c4223716c51fa6431abb36c3d31e13ce2bea7179df392e92c23e615ee9d4f34ff156aefa2ea9bf6a2754b2079fcad5db'
@@ -68,6 +69,7 @@ b2sums=('7c4eaa825a37358509a08e5105665eeabc9f097945b6fa163cd5722b00638da5889f546
         '747c62eb4b1da55138defd91a427963e4e9f007894b459f07e2741fd32fc330d22414a5bca2eea5ee858d0bdffb53e980550396c0ed94d52c5ebca514a151c08'
         '392869ceef508c47f5fcc548fd17dd318d0e81f4d143099a3606e3b5a3f9344f7bb3aafb7447fc9fd2544693fa65e8155af7368908e08bfdaa05a0e73553b43b'
         '4ff43ea0f6ff3c373fff3195cedcdc39235d56772e058103d9214af20804c8bc1055c48e0d090d033a769feeb5e7a359588c300cdf93075474cb32079f7f03c8'
+        'a99c102bf772da7ee22e5c05690b839ed755ea4c1c7627f8bfdc0bf44cb1646c082b09a9fef2ac482e733edf4e9ea629623f66e01d4deab211f9e35f7473fd0d'
         'e9d01c1a1a63c07f720e3ee53ee3ef634ab12694135300cb0ce47ade0e9e0084967a0b6df64d983e8184240eb3defb128f650bddb7727e901d50315307f3398a')
 
 prepare() {

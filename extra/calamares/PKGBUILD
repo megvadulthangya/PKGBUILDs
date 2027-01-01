@@ -3,7 +3,7 @@
 pkgname=calamares
 pkgver=3.4.2
 _pkgver=3.4.2
-pkgrel=10
+pkgrel=11
 pkgdesc='Distribution-independent installer framework'
 arch=('x86_64')
 url="https://code.manjaro.org/applications/calamares"
@@ -51,9 +51,11 @@ backup=(
 )
 _commit=6ff1f97aa4db51ad1231d754c85027d8533687e0
 source=("git+https://code.manjaro.org/applications/calamares.git#commit=${_commit}"
-        'add-support-for-kpmcore-26.12.patch')
+        'add-support-for-kpmcore-26.12.patch'
+        'use-typeForUntranslatedName.patch')
 sha256sums=('0fdbb63fd220f6bb34191786eabe0bf515d6f23b239a1d250b1f98063194bc50'
-            'd83f86b3ae87d21ed842576b4a6bc9dc12a58419acb5f904283c0dfc5622a4a3')
+            'd83f86b3ae87d21ed842576b4a6bc9dc12a58419acb5f904283c0dfc5622a4a3'
+            'cbf2f9414a2817fe05b79ec70527f3c19be83892e93201e2c1157dd55d27d7fc')
 
 prepare() {
   cd calamares
@@ -70,12 +72,14 @@ prepare() {
   # change branding
   sed -i -e "s/default/manjaro/g" src/branding/CMakeLists.txt
 
-  # [partition] Add support for kpmcore 26.12
-  # https://codeberg.org/Calamares/calamares/pulls/2560
-  patch -Np1 -i ../add-support-for-kpmcore-26.12.patch
-
   # Disable apparmor
   git cherry-pick -n aeb191214c04522062f8d49e94cf94e29c303eb0
+
+  # Add support for kpmcore 26.12
+  # https://codeberg.org/Calamares/calamares/pulls/2560
+  # https://codeberg.org/Calamares/calamares/commit/d6d0b2b0f0b8b900b31d960c7afb9d20e6848aab
+  patch -Np1 -i ../add-support-for-kpmcore-26.12.patch
+  patch -Np1 -i ../use-typeForUntranslatedName.patch
 }
 
 build() {

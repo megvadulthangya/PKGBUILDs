@@ -20,7 +20,7 @@ source=("git+https://github.com/lassekongo83/adw-gtk3.git#tag=v$pkgver"
         'maia-accent-support.patch')
 sha256sums=('0d942152e7b7f16bf9de62829e24be54f7c3866b8e6bf58068f08af7fef93bda'
             '0d4a63b50e3e603723efaffd888967a77fbc7491f5b468a0fbd8b776423f243a'
-            'b3347b803afa7e53f7b07a6a5ce3258e73779552e40df82a3bfaf3a1c43f8283')
+            'f5b49461e8becc6a89e23bb0df133a90c13dfb60704eb517116f7629b7890fbc')
 
 prepare() {
   cd adw-gtk3
@@ -28,7 +28,7 @@ prepare() {
   # revert(libadwaita-tweaks): remove hard-coded --accent-bg-color
   patch -Np1 -i ../336.patch
 
-  # accent colors
+  # Add Maia accent color
   patch -Np1 -i ../maia-accent-support.patch
 }
 

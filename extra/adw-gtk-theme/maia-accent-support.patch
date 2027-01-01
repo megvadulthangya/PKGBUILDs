@@ -1,7 +1,6 @@
-diff --git a/src/sass/gtk4/libadwaita-tweaks.scss b/src/sass/gtk4/libadwaita-tweaks.scss
-index ad847f6..39727df 100644
---- a/src/sass/gtk4/libadwaita-tweaks.scss
-+++ b/src/sass/gtk4/libadwaita-tweaks.scss
+diff -Npur a/src/sass/gtk4/libadwaita-tweaks.scss b/src/sass/gtk4/libadwaita-tweaks.scss
+--- a/src/sass/gtk4/libadwaita-tweaks.scss	2027-01-01 15:30:06.962373000 -0700
++++ b/src/sass/gtk4/libadwaita-tweaks.scss	2027-01-01 15:40:13.503832506 -0700
 @@ -7,7 +7,7 @@
  @use '../functions' as *;
  
@@ -17,12 +16,16 @@ index ad847f6..39727df 100644
    --accent-slate: #6f8396;
 +  --accent-maia: #16a085;
  
-   --accent-bg-color: @accent_bg_color;
+   --accent-bg-color: var(--accent-blue);
    --accent-fg-color: @accent_fg_color;
-diff --git a/src/theme-light/gtk4/libadwaita.css b/src/theme-light/gtk4/libadwaita.css
-index 2ff0127..29b592b 100644
---- a/src/theme-light/gtk4/libadwaita.css
-+++ b/src/theme-light/gtk4/libadwaita.css
+@@ -95,4 +96,3 @@ headerbar {
+ tooltip.background.chromium {
+   background-color: RGB(0 0 6 / 80%);
+ }
+-
+diff -Npur a/src/theme-light/gtk4/libadwaita.css b/src/theme-light/gtk4/libadwaita.css
+--- a/src/theme-light/gtk4/libadwaita.css	2027-01-01 15:30:06.963699196 -0700
++++ b/src/theme-light/gtk4/libadwaita.css	2027-01-01 15:32:25.540437768 -0700
 @@ -97,7 +97,7 @@
  
  @media (prefers-color-scheme: dark) { :root { --standalone-color-oklab: max(l, 0.85) a b; } }

@@ -24,8 +24,7 @@ sha256sums=('9aad4e6439567680b9535e21ce230eb1a7fbd3d1b9022a8c74e66249d1bbf862'
 prepare() {
   cd "${_pkgname}"
 
-  # Based on 
-  # https://gitlab.manjaro.org/Chrysostomus/timeshift-autosnap/-/commit/ab06ec8cbc5ec724567e74cb744ce01c6733fec8
+  # Skip on filesystems other than btrfs
   patch -Np1 -i ../skipRsyncAutosnap.patch
 }
 

@@ -1,6 +1,15 @@
-diff --unified --recursive --text a/src/sass/gtk4/libadwaita-tweaks.scss b/src/sass/gtk4/libadwaita-tweaks.scss
---- a/src/sass/gtk4/libadwaita-tweaks.scss	2025-09-22 12:03:51.513837082 -0600
-+++ b/src/sass/gtk4/libadwaita-tweaks.scss	2025-09-22 12:04:56.146552381 -0600
+diff -Npur a/src/sass/gtk4/libadwaita-tweaks.scss b/src/sass/gtk4/libadwaita-tweaks.scss
+--- a/src/sass/gtk4/libadwaita-tweaks.scss	2027-01-01 15:30:06.962373000 -0700
++++ b/src/sass/gtk4/libadwaita-tweaks.scss	2027-01-01 15:40:13.503832506 -0700
+@@ -7,7 +7,7 @@
+ @use '../functions' as *;
+ 
+ // https://github.com/lassekongo83/adw-gtk3/issues/272
+-@define-color accent_bg_color @blue_3;
++@define-color accent_bg_color #16a085;
+ @define-color accent_fg_color white;
+ 
+ :root {
 @@ -20,6 +20,7 @@
    --accent-pink: #d56199;
    --accent-purple: #9141ac;
@@ -9,9 +18,14 @@ diff --unified --recursive --text a/src/sass/gtk4/libadwaita-tweaks.scss b/src/s
  
    --accent-bg-color: var(--accent-blue);
    --accent-fg-color: @accent_fg_color;
-diff --unified --recursive --text a/src/theme-light/gtk4/libadwaita.css b/src/theme-light/gtk4/libadwaita.css
---- a/src/theme-light/gtk4/libadwaita.css	2025-09-22 12:03:51.513837082 -0600
-+++ b/src/theme-light/gtk4/libadwaita.css	2025-09-22 12:06:47.877320787 -0600
+@@ -95,4 +96,3 @@ headerbar {
+ tooltip.background.chromium {
+   background-color: RGB(0 0 6 / 80%);
+ }
+-
+diff -Npur a/src/theme-light/gtk4/libadwaita.css b/src/theme-light/gtk4/libadwaita.css
+--- a/src/theme-light/gtk4/libadwaita.css	2027-01-01 15:30:06.963699196 -0700
++++ b/src/theme-light/gtk4/libadwaita.css	2027-01-01 15:32:25.540437768 -0700
 @@ -97,7 +97,7 @@
  
  @media (prefers-color-scheme: dark) { :root { --standalone-color-oklab: max(l, 0.85) a b; } }
